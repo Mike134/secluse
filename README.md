@@ -61,6 +61,14 @@ newer version is out.
   for what to expect.
 - **Security problems:** report them privately, as described in [SECURITY.md](SECURITY.md).
 
+## Supporting Secluse
+
+Secluse is free, with no ads and no paid version. If it's useful to you and you'd like to
+say thanks, you can [buy me a coffee](https://buymeacoffee.com/secluse), support it on
+[Ko-fi](https://ko-fi.com/secluse), or donate through
+[PayPal](https://www.paypal.com/donate/?hosted_button_id=WA2YZSKGV4LZ6). It's never
+expected, and it doesn't change what you get.
+
 ## About
 
 Secluse was built by Mike Nichols, a retired global information technologist, in
