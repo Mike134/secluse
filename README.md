@@ -36,6 +36,10 @@ Early versions are not code-signed yet, so Windows SmartScreen may say the publi
 unknown. Choose **More info → Run anyway** if you downloaded it from here. On Android,
 allow installing from your browser when asked.
 
+**Android only?** Secluse works fully on a single phone or tablet. But two or more Android
+devices can't share data with each other on their own: syncing always goes through
+**Secluse Hub**, and the Hub runs only on a Windows PC.
+
 Once installed, **Settings → About and updates → Check for updates** tells you when a
 newer version is out.
 
