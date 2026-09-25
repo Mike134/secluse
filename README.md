@@ -20,6 +20,8 @@ service**.
 - **Your data is safe.** Automatic daily backups, one-step restore, and a Health screen that
   explains any problem in plain words.
 
+![How Secluse devices sync through the hub](secluse_overview_image.png)
+
 ## Download
 
 Get the newest version from **[Releases](../../releases/latest)**:
