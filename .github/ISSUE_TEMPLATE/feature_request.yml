@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest something Secluse could do, or do better.
+title: "[Idea] "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. The most useful requests describe **what you are trying to do**,
+        not only the feature you have in mind: there may be a simpler way to get there.
+        **Issues are public**, so please leave out anything personal.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: The task or situation, in your own words.
+      placeholder: "I keep a list of my medications and want to be reminded to reorder…"
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today (if at all)?
+      description: Any workaround you use in Secluse or elsewhere.
+    validations:
+      required: false
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What Secluse could do. Sketches and screenshots are welcome.
+    validations:
+      required: false
+  - type: dropdown
+    id: where
+    attributes:
+      label: Which part of Secluse?
+      multiple: true
+      options:
+        - Secluse on Windows
+        - Secluse on Android
+        - Secluse Hub
+        - Documentation (User Guide)
+    validations:
+      required: false

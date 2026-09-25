@@ -1,0 +1,84 @@
+name: Bug report
+description: Something in Secluse or Secluse Hub doesn't work the way it should.
+title: "[Bug] "
+labels: ["bug"]
+assignees: ["Mike134"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. **Issues are public**: please leave out
+        anything personal (real names, addresses, the contents of your records).
+
+        Security problems don't belong here. See
+        [SECURITY.md](https://github.com/Mike134/secluse-releases/blob/main/SECURITY.md)
+        to report one privately.
+  - type: input
+    id: version
+    attributes:
+      label: Secluse version
+      description: Settings → About and updates, e.g. "1.0.1 (build 3)".
+      placeholder: "1.0.1 (build 3)"
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Secluse on Windows
+        - Secluse on Android
+        - Secluse Hub
+    validations:
+      required: true
+  - type: dropdown
+    id: hub
+    attributes:
+      label: Do you use a hub?
+      options:
+        - "No, just one device on its own"
+        - "Yes, several devices synced through Secluse Hub"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the exact wording of any message Secluse showed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: |
+        1. Open the "Books" table
+        2. Add a record with ...
+        3. ...
+    validations:
+      required: false
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics file (optional, but very helpful)
+      description: |
+        Settings → Health → **Save a diagnostics file…** writes a text file you can drag
+        into this box. It has no record contents, but it does list your table names and
+        device names, and recent log lines. **Read it first** and remove anything you
+        don't want public.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I've checked that nothing personal is included in this report.
+          required: true

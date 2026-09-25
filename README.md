@@ -1,0 +1,63 @@
+<img src="secluse_icon_flat.png" alt="Secluse" width="160">
+
+# Secluse
+
+**A private database app for your own devices.** Build tables your way (contacts, books,
+expenses, appointments, anything), view them as a grid, list, Kanban board or calendar,
+and keep them in sync across your Windows PCs and Android phones, **without any cloud
+service**.
+
+*Secluse* is pronounced seh-KLOOS.
+
+- **Private by design.** No account, no cloud, no analytics. Your data stays on your own
+  devices and travels only across your own home network, encrypted. See the
+  [privacy statement](PRIVACY.md).
+- **Works on one device, or many.** Secluse runs fully on a single PC or phone. To keep
+  several devices in sync, install the optional **Secluse Hub** on one Windows PC.
+- **Your own tables.** Many field formats, including dates, dropdowns, links between
+  tables, formulas, ratings, images, barcodes and timers. Also recurring reminders,
+  scripts, full-text search, CSV import and export, and templates.
+- **Your data is safe.** Automatic daily backups, one-step restore, and a Health screen that
+  explains any problem in plain words.
+
+## Download
+
+Get the newest version from **[Releases](../../releases/latest)**:
+
+| File | For |
+|---|---|
+| `Secluse-Setup-<version>.exe` | Windows 11 (64-bit). Installs Secluse and, optionally, Secluse Hub. |
+| `Secluse-<version>.apk` | Android 10 or later. |
+| `SHA256SUMS.txt` | Checksums, to confirm a download is intact. |
+
+Early versions are not code-signed yet, so Windows SmartScreen may say the publisher is
+unknown. Choose **More info → Run anyway** if you downloaded it from here. On Android,
+allow installing from your browser when asked.
+
+Once installed, **Settings → About and updates → Check for updates** tells you when a
+newer version is out.
+
+## Documentation
+
+- **[Secluse User Guide](Secluse%20User%20Guide.md)**: installing, getting started, and
+  every feature.
+- **[Privacy](PRIVACY.md)**
+- **[Getting help](SUPPORT.md)** and **[Security](SECURITY.md)**
+- **[Third-party notices](THIRD-PARTY-NOTICES.txt)**: the open-source software Secluse is
+  built with.
+
+## Getting help and giving feedback
+
+- **Questions:** start with the [User Guide](Secluse%20User%20Guide.md), and the
+  **Settings → Health** screen in Secluse if something seems wrong.
+- **Bugs and ideas:** [open an issue](../../issues/new/choose). See [SUPPORT.md](SUPPORT.md)
+  for what to expect.
+- **Security problems:** report them privately, as described in [SECURITY.md](SECURITY.md).
+
+## About
+
+Secluse was built by Mike Nichols, a retired global information technologist, in
+collaboration with Claude (Anthropic). It is written in Flutter and Dart, with one code
+base for Windows and Android. It is not available for Apple devices.
+
+This repository holds releases and documentation only.

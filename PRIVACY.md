@@ -1,0 +1,42 @@
+# Secluse privacy statement
+
+Secluse is built so that your data is yours alone.
+
+**What Secluse doesn't do:**
+- no account and no sign-in;
+- no cloud storage or cloud sync;
+- no analytics, telemetry, crash reporting or advertising;
+- nothing is sent to the developer, ever.
+
+**Where your data lives.** Your data is stored only on the devices where you install
+Secluse and, if you use one, on the PC running the Secluse Hub:
+- Windows: `%LOCALAPPDATA%\Secluse`, and `%LOCALAPPDATA%\Secluse Hub` on the hub PC.
+- Android: Secluse's private app storage.
+
+Backups go only to folders you choose.
+
+**How it travels.** Devices sync only with a Secluse Hub they have been paired with on your
+own network, over an encrypted connection. The hub accepts no device that hasn't been
+paired.
+
+**When Secluse uses the internet.** Only when you ask it to:
+- **Check for updates:** one request to GitHub, where Secluse is published, when you press
+  the button. It carries nothing about you, your devices or your data. GitHub sees an
+  ordinary web request, as it does for any visit.
+- **Links you open** from a Link field, the User Guide button, or a download. These open
+  in your browser or the app that handles them.
+- **Location capture on Android, only with a Map Location field.** Capture current
+  location reads the phone's GPS on the phone. If the table also has a *Map Location*
+  field, Android's own location service turns the coordinates into a street address, which
+  may involve Google's servers, as for any Android app that does this. Without a Map
+  Location field, nothing leaves the phone.
+
+**Permissions** Secluse may ask for, only when you use the feature:
+- camera (Image and Barcode fields);
+- location (location capture);
+- notifications (reminders and scheduled scripts);
+- exact alarms on Android (on-time reminders).
+
+**Your control.** Everything Secluse stores is in the folders above. Uninstalling Secluse
+keeps your data on Windows, so you don't lose it by accident; delete those folders to
+remove it. On Android, uninstalling deletes it, so back it up first.
