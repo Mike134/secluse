@@ -3,3 +3,6 @@ contact_links:
   - name: Secluse User Guide
     url: https://github.com/Mike134/secluse-releases/blob/main/Secluse%20User%20Guide.md
     about: How to install, get started and use every feature. Many questions are answered here.
+  - name: Questions and ideas
+    url: https://github.com/Mike134/secluse-releases/discussions
+    about: Ask how to do something, or talk through an idea before it's a feature request.

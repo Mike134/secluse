@@ -5,15 +5,17 @@
    deliberately doesn't do yet.
 2. **If something seems wrong, open Settings → Health** in Secluse. It checks sync, the
    database and backups, explains any problem in plain words, and offers a fix where it can.
-3. **Still stuck, or found a bug? [Open an issue](../../issues/new/choose).** Pick
-   **Bug report** or **Feature request** and fill in the form.
+3. **Have a question, or an idea to talk through? Ask in [Discussions](../../discussions).**
+   Use **Q&A** for "how do I…?" and **Ideas** for suggestions. Other users may answer too.
+4. **Found a bug, or want a specific feature? [Open an issue](../../issues/new/choose).**
+   Pick **Bug report** or **Feature request** and fill in the form.
    - Issues are public: leave out anything personal.
    - A security problem is reported privately instead; see [SECURITY.md](SECURITY.md).
 
 ## What to expect
 
 Secluse is built and maintained by one person, in his own time.
-- Issues are read regularly, at least once a day for now. There is no
+- Issues and discussions are read regularly, at least once a day for now. There is no
   guaranteed response time and no guaranteed fix.
 - Bugs that can lose or damage data come first, then other bugs, then ideas.
 - A fix or feature arrives in a **new release**. Its release notes name the issue, and the

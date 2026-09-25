@@ -54,9 +54,10 @@ newer version is out.
 
 ## Getting help and giving feedback
 
-- **Questions:** start with the [User Guide](Secluse%20User%20Guide.md), and the
-  **Settings → Health** screen in Secluse if something seems wrong.
-- **Bugs and ideas:** [open an issue](../../issues/new/choose). See [SUPPORT.md](SUPPORT.md)
+- **Questions and ideas:** start with the [User Guide](Secluse%20User%20Guide.md), and
+  **Settings → Health** in Secluse if something seems wrong. Then ask in
+  [Discussions](../../discussions).
+- **Bugs and feature requests:** [open an issue](../../issues/new/choose). See [SUPPORT.md](SUPPORT.md)
   for what to expect.
 - **Security problems:** report them privately, as described in [SECURITY.md](SECURITY.md).
 
