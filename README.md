@@ -82,3 +82,18 @@ collaboration with Claude (Anthropic). It is written in Flutter and Dart, with o
 base for Windows and Android. It is not available for Apple devices.
 
 This repository holds releases and documentation only.
+
+## Copyright and trademarks
+
+© 2026 Mike Nichols, doing business as SCEARP. All rights reserved.
+
+- You may download, install, use and share the **unmodified** Secluse installers and app,
+  free of charge.
+- The app, this documentation and the images here are otherwise not licensed for copying,
+  modification or redistribution. If Secluse's source code is published later, it will come
+  with its own license.
+- **Secluse™** and the Secluse logo are trademarks of Mike Nichols (SCEARP). No license, now
+  or later, grants the right to use them, so a modified or redistributed version must use a
+  different name and logo.
+- Secluse includes open-source software, each part under its own license; see
+  [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
