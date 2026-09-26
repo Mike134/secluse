@@ -1537,6 +1537,10 @@ it actually matters depends on *which* device is on the VPN:
 Deliberate scope decisions and real, still-open limitations — not bugs,
 just things to know before you go looking for them.
 
+- **No password and no encryption of stored data.** Secluse has no password of its own,
+  and your data and backups aren't encrypted, so they're as safe as the device they're on.
+  Don't use Secluse for passwords, bank or card numbers, or government ID numbers. See the
+  [security policy](SECURITY.md).
 - **"Set column footer..." doesn't work on Rating columns** — Whole
   number/Decimal/Currency/Percentage all support it; Rating's grid cell
   isn't a real number-typed column under the hood, so it's not offered

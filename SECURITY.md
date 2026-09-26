@@ -3,6 +3,25 @@
 Secluse is built to keep your data on your own devices. If you find a way that it could be
 read, changed or stolen by someone who shouldn't have it, please report it **privately**.
 
+## What Secluse does and doesn't protect
+
+**Secluse is not a vault.** It has no password or PIN of its own, and it doesn't encrypt your
+data on the device or in backups. Anyone who can use your device, sign in to your Windows
+account, or open one of your backup files can read what's in Secluse. Your Secluse data is
+only as safe as the device it's on.
+
+- **Don't use Secluse as a password manager,** and don't store highly sensitive information
+  in it: bank or card numbers, Social Security or other government ID numbers, passwords or
+  PINs. Use a dedicated password manager for those.
+- **Protecting your devices is up to you:** a screen lock or Windows sign-in, drive
+  encryption (BitLocker on Windows; Android encrypts storage when a screen lock is set), and
+  care over where your backups are kept.
+- **What Secluse does protect:** data travelling between your devices and the hub is
+  encrypted, and the hub only accepts devices you've paired with it.
+
+So "someone with my unlocked device, my Windows account or a backup file can read my Secluse
+data" isn't a security flaw in Secluse, and isn't something to report.
+
 ## How to report
 
 Use GitHub's private reporting form:
@@ -42,4 +61,6 @@ updates** tells you if you're behind.
 
 Out of scope:
 - problems that need someone to already control your device or Windows account;
-- the security of your own network, devices, or the folders you choose for backups.
+- the security of your own network, devices, or the folders you choose for backups;
+- reading Secluse's data from a device, account or backup file someone already has access to
+  (Secluse doesn't encrypt stored data; see above).
