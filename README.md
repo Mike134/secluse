@@ -7,6 +7,8 @@ expenses, appointments, anything), view them as a grid, list, Kanban board or ca
 and keep them in sync across your Windows PCs and Android phones, **without any cloud
 service**.
 
+**[⬇ Download Secluse](../../releases/latest)**: Windows 11 installer and Android app, free.
+
 *Secluse* is pronounced seh-KLOOS.
 
 - **Private by design.** No account, no cloud, no analytics. Your data stays on your own
@@ -31,6 +33,10 @@ Get the newest version from **[Releases](../../releases/latest)**:
 | `Secluse-Setup-<version>.exe` | Windows 11 (64-bit). Installs Secluse and, optionally, Secluse Hub. |
 | `Secluse-<version>.apk` | Android 10 or later. |
 | `SHA256SUMS.txt` | Checksums, to confirm a download is intact. |
+
+On the download page, pick the file for your device from **Assets**. Ignore **Source code
+(zip)** and **Source code (tar.gz)**: GitHub adds them to every release, and here they only
+contain these documents, not the app.
 
 Early versions are not code-signed yet, so Windows SmartScreen may say the publisher is
 unknown. Choose **More info → Run anyway** if you downloaded it from here. On Android,
