@@ -2,7 +2,7 @@
 
 Secluse is built so that your data is yours alone.
 
-**What Secluse doesn't do:**
+**How Secluse protects your privacy:**
 - no account and no sign-in;
 - no cloud storage or cloud sync;
 - no analytics, telemetry, crash reporting or advertising;
