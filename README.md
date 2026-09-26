@@ -53,6 +53,8 @@ newer version is out.
 
 - **[Secluse User Guide](Secluse%20User%20Guide.md)**: installing, getting started, and
   every feature.
+- **[Advanced topics FAQ](ADVANCED-FAQ.md)**: less common setups, such as private off-device
+  backups or running two hubs.
 - **[Privacy](PRIVACY.md)**
 - **[Getting help](SUPPORT.md)** and **[Security](SECURITY.md)**
 - **[Third-party notices](THIRD-PARTY-NOTICES.txt)**: the open-source software Secluse is
