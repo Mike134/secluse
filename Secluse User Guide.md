@@ -101,10 +101,28 @@ compares it with the newest published Secluse release. The Secluse Hub has the s
 Install the signed `Secluse-<version>.apk`. Android 10 or later is required. Android asks
 you to allow installing apps from the browser or file manager you opened it with.
 
+**Android only?** Secluse works fully on a single phone or tablet. But two or more Android
+devices can't share data with each other on their own: syncing always goes through
+**Secluse Hub**, and the Hub runs only on a Windows PC. See
+[Getting started](#getting-started), step 4.
+
 ## Getting started
 
-**1. The first screen.** A new install opens to three choices:
+**1. The first screen.** A new install opens to four choices:
 - **Create your first table**: start using Secluse on this device on its own.
+- **Explore with sample data**: adds three sample tables in a sidebar group called
+  **Demo Group**, so you can try things before building your own:
+  - *Demo All Fields* has one field of every format, with three sample records. Its
+    **Say hello** button runs a small script.
+  - *Demo Child* holds the records that *Demo All Fields* links to. The *Child names* and
+    *Children total* fields show values from those links.
+  - *Demo Lookup* is the list behind the *Category* dropdown.
+
+  They are ordinary tables: edit them freely, and delete them when you're done
+  (**Settings → Manage tables**). Deleted tables move to the **Deleted** section at the
+  bottom of that screen, where you can restore them or delete them permanently. Deleting
+  the tables leaves the button's script behind: delete it too, under **Scripts** in the
+  sidebar, named *Demo: say hello*.
 - **Connect to a hub…**: join devices you already keep in sync (see step 4).
 - **Restore from a backup file…**: bring back data you backed up earlier.
 
@@ -184,7 +202,9 @@ it.
   compares against the value you'd actually read, not its underlying id).
   It doesn't get the Today/Tomorrow/This week keyword treatment below —
   on a date/dateTime column it's a literal not-equal-to-this-exact-value
-  comparison. **Save as
+  comparison. **Is Empty** and **Is Not Empty** need no value: leave the
+  value box blank. For example, *Received Date* **Is Empty** shows only
+  the rows with no received date yet. **Save as
   Filter Set** names and saves the current conditions so they can be
   reused later — from this same Grid, or (see "Views → Calendar" below)
   applied to a table shown on the Calendar. A column with an active
@@ -421,6 +441,18 @@ Untick it for values that should start fresh each time: a Timer's total, a
 status, a "done" checkbox. A Timer's hidden "timer started" companion field
 follows whatever its Timer field is set to. Changing the setting only
 affects copies made afterward; it never changes existing records.
+
+**Save as soon as this changes:** dropdown and Yes/No fields (Add field /
+Edit field) have this checkbox, off by default. When it's on, picking a new
+value in the form saves the record straight away, so the field's
+**Field changed** scripts run without pressing Save. (In the grid every edit
+already saves at once.) If a required field is still empty, nothing is saved
+until you fill it in and press Save. Together with `closeForm()` it turns a
+several-step routine into one pick. For example, on an Agenda table, tick it
+on Status and bind a **Field changed** script to Status that creates the next
+occurrence when Status becomes *closed* and then calls `closeForm()`: setting
+Status to *closed* in the form saves, creates the next occurrence and closes
+the form.
 
 **Typing directly into a Date/Date & time/Whole number/Decimal number
 field on the form is checked, live and at Save.** These four are kept
@@ -671,7 +703,7 @@ record — no per-session history. Add four fields to the table:
 | Start Timer | Button (runs a script) | Label it "Start" |
 | Stop Timer | Button (runs a script) | Label it "Stop" |
 
-Then create these two scripts (Settings → Scripts) and bind each to
+Then create these two scripts (**Scripts** in the sidebar) and bind each to
 `button_clicked` on its button field (Manage Events). The script uses the
 fields' physical names, `timer_started` and `time_spent` — check Manage
 Fields if yours came out different (e.g. with a `_2` suffix).
@@ -768,6 +800,7 @@ notify('message')   // SnackBar (foreground) or a real OS notification (backgrou
 
 navigate.to('Table Name')     // open a table's list
 navigate.toRecord(record)     // open a specific record's form
+closeForm()                   // close the form this script was started from, once it finishes (nothing in the grid)
 
 deviceId()        // the real device name this script is running on right now (e.g. "OFFICE-PC")
 localTime()       // the device's real local time, 12-hour display ("2:53:03 PM")
@@ -1086,7 +1119,26 @@ syncs here (same as anywhere else in the app) — nothing extra to wait on.
 
 ## Settings
 
-Theme preset, font family, font size (per device), font/background color
+Settings is split into categories. On Windows they're listed down the left,
+and the chosen one shows on the right. On Android the list is the first page:
+tap a category to open it, and Back returns to the list. The **Search
+settings** box at the top narrows the list as you type ("font", "backup",
+"hub", "stripe"…).
+
+| Category | What's in it |
+|---|---|
+| **General** | Health, the version, and Check for updates |
+| **Appearance** | Theme, fonts, row heights, sidebar dividers, colors and row stripes (below) |
+| **Tables and fields** | New table, Add a field, Manage fields, Manage tables |
+| **Automation** | Manage events, Scheduled events, Background processes |
+| **Hub and sync** | Connecting to a hub, and leaving or repairing |
+| **Backup and restore** | Automatic backups, Restore, and a manual backup |
+| **Maintenance** | Rebuild the search index, Data maintenance |
+
+Elsewhere in this guide, "Settings → Automatic backups" and the like name the
+setting itself; it's in the category above.
+
+**Appearance:** theme preset, font family, font size (per device), font/background color
 overrides (reset-to-theme available once set), grid row heights
 (no-wrap/wrapped, per device), sidebar divider height/thickness (per
 device — the bar separating your tables/groups from Search/Calendar/
