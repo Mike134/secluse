@@ -1,0 +1,152 @@
+# Scripts and Events
+Last Reviewed: 2026-09-28
+
+Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
+is saved, a button is pressed, a schedule comes round.
+
+- **Writing scripts:** **Scripts** in the sidebar.
+- **Running them:** bind a script to an event in **Settings → Automation** (see
+  [Binding a script](#binding-a-script)).
+- Scripts and their bindings reach every device.
+
+## The language
+
+Scripts are ordinary JavaScript: `Math`, `JSON`, `Date`, string, array and object methods,
+regular expressions, `if`, loops and functions all work as usual. For the language itself, see
+MDN's [JavaScript reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference).
+
+Secluse adds the commands below. There's nothing else: no internet access, no `console.log`,
+no calling other scripts. A script runs for at most **5 seconds** and can't wait for anything
+(no `setTimeout`, no promises). Changes a script makes are saved only if it finishes without
+an error.
+
+## What a script can do
+
+```javascript
+// The record the script was started from (a form, a button or a record event);
+// null for a scheduled script, or a button with no record.
+record.get('field_name')        // read a field (its internal name, not its label)
+record.set('field_name', value) // change a field
+record.save()                   // save the changes
+record.delete()                 // delete the record (it can be restored)
+record.fields()                 // the fields to copy into a new record, as an object:
+                                //   skips fields with "Carry value forward" turned off; includes id
+record.fields({all: true})      // every field
+record.nextOccurrence('start_field', 'timeframe_field', 'when_field', 'end_field')
+                                // {start, end} of the next occurrence, or null if there isn't one;
+                                //   end_field is optional (see Reminders and Timers)
+
+// Any table, by the name shown in the sidebar or its internal name.
+table('Table Name').all()              // every record
+table('Table Name').find({field: v})   // records whose fields equal these values
+table('Table Name').create({field: v}) // add a record (saved when the script finishes)
+
+notify('message')              // a message on screen, or a Windows/Android notification
+                               //   when Secluse is in the background
+navigate.to('Table Name')      // open a table
+navigate.toRecord(record)      // open a record's form
+closeForm()                    // close the form the script was started from, when it finishes
+
+deviceId()                     // this device's name, e.g. "OFFICE-PC"
+localTime()                    // the local time, e.g. "2:53:03 PM"
+localTime.iso()                // the same moment as "YYYY-MM-DD HH:MM:SS"
+
+readFileFirstLine('C:\\some\\path.txt')          // a file's first line
+readFileLines('C:\\some\\path.txt', 5)           // its first 5 lines, as an array (0 = all)
+writeFile('C:\\some\\path.txt', 'one\ntwo')      // replace a file's contents
+```
+
+**Use `localTime()` for the current time,** never `new Date()` or `Date.now()`: the script
+engine doesn't know your time zone, so they can be hours out. `Date` is fine for calculations
+on a date you already have.
+
+**`deviceId()`** lets one script behave differently per device, for example
+`notify('Ran on ' + deviceId() + ' at ' + localTime())`.
+
+### Files
+
+The three file commands use exactly the path given, on the device the script runs on, with
+the same permissions as any other program there.
+
+- `writeFile` always replaces the whole file (it never adds to it). To add a line, read the
+  lines with `readFileLines`, add yours, and write them all back joined with `\n`.
+- **On success,** `writeFile` returns nothing. **On any failure** (a missing file, no
+  permission, a missing folder…), all three return the error message inside `<<` and `>>`,
+  for example `<<PathNotFoundException: …>>`:
+
+  ```javascript
+  var result = writeFile(path, text);
+  if (result) {
+    // failed: result is the error message
+  } else {
+    // succeeded
+  }
+  ```
+
+  For the read commands, check `result.startsWith('<<')`. An empty file gives `''` or `[]`,
+  not an error.
+
+## Binding a script
+
+- **Manage events** (**Settings → Automation**): for one table. Choose the table, then the
+  event; for **Field changed** also the field, and for **Button clicked** the button field.
+- **Scheduled events** (**Settings → Automation**): not tied to a table.
+  - **When Secluse opens** (`app_launch`), or
+  - **A repeating schedule:** every N minutes, hours, days or weeks (at least 5 minutes),
+    optionally from a starting date and time (for example *every day starting at 8:00*).
+    Without a start, it counts from when the binding was created or last ran.
+- **Each scheduled binding has a device checklist:** *All*, or a box per device. **A binding
+  with no device ticked does nothing anywhere.** This is on purpose: otherwise a script that
+  changes data would run once on every device, instead of once.
+- **If a schedule falls far behind** (the device was off), it doesn't run every missed time: it
+  jumps to the current one and tells you it skipped ahead.
+
+## When each event happens
+
+| Event | Happens when | Notes |
+|---|---|---|
+| Form opened (`form_opened`) | A record's form opens | Every time, before anything is changed |
+| Form closed (`form_closed`) | The form closes | Saved or not |
+| Record created (`record_created`) | A new record is saved for the first time | Only for new records |
+| Record updated (`record_updated`) | An existing record is saved | From the form or a grid edit; even if nothing changed |
+| Field changed (`field_changed`) | A field's new value is saved | Per field. In the form, only when the value really changed; in the grid, whenever you edit that cell. Not for new records. With **Save as soon as this changes**, it happens the moment you pick a value |
+| Record saved (`record_saved`) | Any save | After *created* or *updated*: the one event every save has |
+| Record deleted (`record_deleted`) | A record is deleted from the grid | After the deletion |
+| Button clicked (`button_clicked`) | A button field is pressed | Unsaved changes in the form are saved first, so the script sees them; a new record is created first. If a required field is empty, the script doesn't run |
+| When Secluse opens (`app_launch`) | Secluse starts | A scheduled event |
+| A repeating schedule | The interval comes round | A scheduled event |
+
+**The order, when one save sets off several:** saving an existing record gives *Record
+updated*, then *Field changed* for each changed field (in field order), then *Record saved*.
+Saving a new record gives *Record created*, then *Record saved*.
+
+## Running in the background
+
+Scheduled scripts and [recurring reminders](Reminders_and_Timers.md) also run when Secluse
+isn't open. That needs a one-time setup on each device:
+
+- **Android:** reminders use an exact alarm, to the second. The permission for it is asked for
+  the first time Secluse starts; on most phones it's already allowed and nothing appears. If an
+  *Alarms & reminders* screen opens, allow it. (Some phones don't show the small alarm icon in
+  the status bar that normally appears; that's only cosmetic.)
+- **Windows:** **Settings → Automation → Background processes → Run scheduled events while
+  Secluse is closed.** It creates a Windows scheduled task, for your account only, that checks
+  every minute, so a Windows event can be up to about a minute late. If Secluse is moved or
+  updated to another folder, it points the task at the new copy by itself (or shows **Fix**).
+- **Alerts:** with a hub, the Hub shows a Windows notification when a device's background
+  checks fail twice or more in a row (see the Hub's **Alerts** card). Without a hub, look at
+  **Background processes** now and then.
+
+### Checking that it works
+
+**Settings → Automation → Background processes** shows each device's recent background
+checks: the last attempt, the last success, how many bindings it ran, and any error. *0
+bindings applied* is normal: nothing was due. Each device shows one of three states:
+
+- **Healthy:** it ran recently and succeeded.
+- **Failing:** it ran and failed repeatedly, or stopped running while something was due.
+- **Idle:** no scheduled binding targets this device, so there's nothing to check. Its history
+  can look old; that's expected.
+
+On Android, a separate check every 12 hours makes sure the alarm is still set, and sets it
+again if not.

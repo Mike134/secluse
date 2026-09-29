@@ -1,4 +1,4 @@
-# Secluse privacy statement
+# Secluse Privacy Statement
 
 Secluse is built so that your data is yours alone.
 
@@ -6,7 +6,7 @@ Secluse is built so that your data is yours alone.
 - no account and no sign-in;
 - no cloud storage or cloud sync;
 - no analytics, telemetry, crash reporting or advertising;
-- nothing is sent to the developer, ever.
+- nothing is sent to the developer or a third-party ever.
 
 **Where your data lives.** Your data is stored only on the devices where you install
 Secluse and, if you use one, on the PC running the Secluse Hub:
@@ -20,6 +20,7 @@ own network, over an encrypted connection. The hub accepts no device that hasn't
 paired.
 
 **When Secluse uses the internet.** Only when you ask it to:
+
 - **Check for updates:** one request to GitHub, where Secluse is published, when you press
   the button. It carries nothing about you, your devices or your data. GitHub sees an
   ordinary web request, as it does for any visit.
@@ -37,6 +38,5 @@ paired.
 - notifications (reminders and scheduled scripts);
 - exact alarms on Android (on-time reminders).
 
-**Your control.** Everything Secluse stores is in the folders above. Uninstalling Secluse
-keeps your data on Windows, so you don't lose it by accident; delete those folders to
+**Under Your control.** Everything Secluse stores is in the folders mentioned above. Uninstalling Secluse keeps your data on Windows, so you don't lose it by accident; delete those folders to
 remove it. On Android, uninstalling deletes it, so back it up first.

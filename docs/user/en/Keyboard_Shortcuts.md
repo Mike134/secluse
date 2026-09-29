@@ -1,0 +1,30 @@
+# Keyboard Shortcuts
+Last Reviewed: 2026-09-28
+
+## In the grid (Windows)
+
+| Key | Does |
+|---|---|
+| Arrow keys | Move to the next cell |
+| Shift + arrow keys | Extend the selection |
+| Tab / Shift + Tab | Next / previous cell |
+| Enter | Finish editing, or move down |
+| Escape | Cancel editing |
+| F2 | Edit the selected cell |
+| F3 | Go to that column's filter |
+| F4 | Sort by that column |
+| Home / End | First / last column of the row |
+| Ctrl + Home / Ctrl + End | First / last cell of the grid |
+| Shift + Home / End (with Ctrl) | Extend the selection to that edge |
+| Page Up / Page Down | Up / down a page |
+| Ctrl + C | Copy the selected cells |
+| Ctrl + V | Paste into the selected cells |
+| Ctrl + A | Select everything |
+
+## In the form
+
+- **Tab** moves to the next field, and the usual text-editing keys work in each field.
+- **Enter** adds a new line in a text field. Date, time and number fields stay on one line.
+- **Suggestions:** in a text field that offers suggestions, the arrow keys highlight one, and
+  **Enter** or **Tab** picks it; **Escape** closes the list. In the grid, pick a suggestion by
+  clicking it (the arrow keys move between cells there).

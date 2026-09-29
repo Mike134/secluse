@@ -1,10 +1,8 @@
-# Secluse advanced topics FAQ
+# Secluse Advanced Topics
+Last Reviewed: 2026-09-28
 
 Questions about less common ways of using Secluse, for people who like to set things up
-their own way. For everyday use, start with the [User Guide](Secluse%20User%20Guide.md).
-
----
-
+their own way. For everyday use, start with the [User Guide](Secluse_User_Guide.md).
 ## Can I keep an off-device copy of my backups without giving up privacy?
 
 Yes: back up into an **encrypted folder** that syncs to your cloud drive, such as a
@@ -27,11 +25,9 @@ Things to know:
 - **Test it once:** make a backup into the vault and check that it restores.
 
 ---
+## What happens if two PCs on the same network have a Hub?
 
-## What happens if the Hub runs on two PCs on the same network?
-
-You get two separate, independent groups of devices. That can be what you want, for
-example in a household where different people keep separate data.
+You get two separate, independent groups of devices. That might be what you want in a household where different people keep separate data.
 
 - **Each hub is self-contained,** with its own data, pairing codes and Restore ID. The two
   hubs never talk to each other.
@@ -40,3 +36,21 @@ example in a household where different people keep separate data.
 - **Data from two hubs never mixes.** A hub refuses to sync with a device that belongs to
   another hub. Moving a device to a different hub means it takes that hub's data (Secluse
   offers **Back up this device first**); its old data stays in that backup.
+- A device can only have **one hub** on it. 
+---
+## Can I open or edit Secluse's database with another tool?
+
+**Safe:** 
+Make a copy of a backup file and open the copy with a SQLite tool, to look at your data or build reports. Nothing you do to it affects Secluse.
+
+Once a file has been opened in another tool, don't use it with Secluse again. Tools such as DBeaver, Letos and others can make small changes to a database just by opening it, whether or not you save anything. 
+
+**Keep the original backup untouched for restoring, and treat the copy of the backup as yours for anything else.**
+
+**Not safe:**
+- editing the live database;
+- copying the database file from one device to another (that's what pairing and restore are for);
+- deleting the extra `-wal` or `-shm` files next to it;
+- editing a backup and restoring it.
+
+**Why, briefly:** every row carries hidden version stamps that sync depends on. An edit from outside doesn't carry them, so the change never syncs, or gets silently overwritten.

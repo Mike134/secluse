@@ -1,19 +1,20 @@
-<img src="secluse_icon_flat.png" alt="Secluse" width="160">
+<img src="docs/user/images/secluse_icon_flat.png" alt="Secluse" width="160">
 
 # Secluse
+Last Reviewed: 2026-09-28
 
 **A private database app for your own devices.** Build tables your way (contacts, books,
 expenses, appointments, anything), view them as a grid, list, Kanban board or calendar,
 and keep them in sync across your Windows PCs and Android phones, **without any cloud
 service**.
 
-**[⬇ Download Secluse](../../releases/latest)**: Windows 11 installer and Android app, free.
+**[⬇ Download Secluse](https://github.com/Mike134/secluse-releases/releases/latest)**: Windows 11 installer and Android app, free.
 
 *Secluse* is pronounced seh-KLOOS.
 
 - **Private by design.** No account, no cloud, no analytics. Your data stays on your own
   devices and travels only across your own home network, encrypted. See the
-  [privacy statement](PRIVACY.md).
+  [privacy statement](docs/user/en/Privacy_Statement.md).
 - **Works on one device, or many.** Secluse runs fully on a single PC or phone. To keep
   several devices in sync, install the optional **Secluse Hub** on one Windows PC.
 - **Your own tables.** Many field formats, including dates, dropdowns, links between
@@ -22,11 +23,11 @@ service**.
 - **Your data is safe.** Automatic daily backups, one-step restore, and a Health screen that
   explains any problem in plain words.
 
-![How Secluse devices sync through the hub](secluse_overview_image.png)
+![How Secluse devices sync through the hub](docs/user/images/secluse_overview_image.png)
 
 ## Download
 
-Get the newest version from **[Releases](../../releases/latest)**:
+Get the newest version from **[Releases](https://github.com/Mike134/secluse-releases/releaseslatest)**:
 
 | File | For |
 |---|---|
@@ -51,31 +52,31 @@ newer version is out.
 
 ## Documentation
 
-- **[Secluse User Guide](Secluse%20User%20Guide.md)**: installing, getting started, and
-  every feature.
-- **[Advanced topics FAQ](ADVANCED-FAQ.md)**: less common setups, such as private off-device
+- **[Secluse User Guide](docs/user/en/Secluse_User_Guide.md)**: This is your starting point for the user guide.
+- **[Advanced Topics](docs/user/en/Advanced_Topics.md)**: less common setups, such as private off-device
   backups or running two hubs.
-- **[Privacy](PRIVACY.md)**
-- **[Getting help](SUPPORT.md)** and **[Security](SECURITY.md)**
-- **[Third-party notices](THIRD-PARTY-NOTICES.txt)**: the open-source software Secluse is
+- **[Privacy Statement](docs/user/en/Privacy_Statement.md)**
+- **[Getting help](SUPPORT.md)** and **[Security Policy](SECURITY.md)**
+- **[Third-party notices](https://github.com/Mike134/secluse-releases/blob/main/THIRD-PARTY-NOTICES.txt)**: the open-source software Secluse is
   built with.
 
 ## Getting help and giving feedback
 
-- **Questions and ideas:** start with the [User Guide](Secluse%20User%20Guide.md), and
-  **Settings → Health** in Secluse if something seems wrong. Then ask in
-  [Discussions](../../discussions).
-- **Bugs and feature requests:** [open an issue](../../issues/new/choose). See [SUPPORT.md](SUPPORT.md)
-  for what to expect.
+- **Questions and ideas:** start with the [User Guide](docs/user/en/Secluse_User_Guide.md), and
+  **Settings → Health** in Secluse if something seems wrong. Then ask in [Discussions](https://github.com/Mike134/secluse-releases/discussions).
+- **Bugs and feature requests:** [open an issue](https://github.com/Mike134/secluse-releases/issues/new/choose). See [SUPPORT.md](SUPPORT.md) for what to expect.
 - **Security problems:** report them privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Supporting Secluse
 
 Secluse is free, with no ads and no paid version. If it's useful to you and you'd like to
-say thanks, you can [buy me a coffee](https://buymeacoffee.com/secluse), support it on
-[Ko-fi](https://ko-fi.com/secluse), or donate through
-[PayPal](https://www.paypal.com/donate/?hosted_button_id=WA2YZSKGV4LZ6). It's never
-expected, and it doesn't change what you get.
+say thanks and help provide for on-going development and support by - 
+
+[buy me a coffee](https://buymeacoffee.com/secluse)
+[Ko-fi](https://ko-fi.com/secluse)
+[PayPal](https://www.paypal.com/donate/?hosted_button_id=WA2YZSKGV4LZ6)
+
+It's never expected, and it doesn't change what you get.
 
 ## About
 
@@ -98,4 +99,4 @@ This repository holds releases and documentation only.
   or later, grants the right to use them, so a modified or redistributed version must use a
   different name and logo.
 - Secluse includes open-source software, each part under its own license; see
-  [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+  [THIRD-PARTY-NOTICES.txt](https://github.com/Mike134/secluse-releases/blob/main/THIRD-PARTY-NOTICES.txt).

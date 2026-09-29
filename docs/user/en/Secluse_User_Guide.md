@@ -1,0 +1,33 @@
+# Secluse User Guide
+Last Reviewed: 2026-09-28
+
+<img src="../images/secluse_icon_flat.png" alt="" width="24"> Secluse is a local-first database app for Windows and Android: you design your own tables, views and scripts, and your devices sync in real time over your home network through a small hub on your own PC.
+
+- **Private by design.** No account, no cloud, no analytics.
+- **Your data stays on your devices,** and travels only within your own network, encrypted.
+- **Works on one device, or many.** The Secluse Hub is used to sync multiple devices.
+
+![How Secluse devices sync through the hub](../images/secluse_overview_image.png)
+
+## Contents
+
+| Page                                                        | What it covers                                                              |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Getting Started](Getting_Started.md)                       | Installing, the first screen, sample data, a first table                    |
+| [Tables and Records](Tables_and_Records.md)                 | The grid and the form, adding and copying records, sorting, filters, groups |
+| [Field Formats](Field_Formats.md)                           | Every kind of field and its options                                         |
+| [Views](Views.md)                                           | List, Kanban and Calendar views, and Filter Sets                            |
+| [Reminders and Timers](Reminders_and_Timers.md)             | Recurring records and the Timer field                                       |
+| [Scripts and Events](Scripts_and_Events.md)                 | Writing scripts and running them on events or a schedule                    |
+| [Search](Search.md)                                         | Searching every table at once                                               |
+| [Import and Export](Import_and_Export.md)                   | CSV import and export                                                       |
+| [Hub and Sync](Hub_and_Sync.md)                             | Setting up Secluse Hub, pairing devices, how sync behaves                   |
+| [Backup and Restore](Backup_and_Restore.md)                 | Who backs up, checking a backup, restoring and rolling back                 |
+| [Settings](Settings.md)                                     | Every Settings category                                                     |
+| [Health and Troubleshooting](Health_and_Troubleshooting.md) | The Health screen and fixing problems                                       |
+| [Keyboard Shortcuts](Keyboard_Shortcuts.md)                 | Shortcuts on Windows                                                        |
+| [Templates](Templates.md)                                   | The built-in templates and how to use them                                  |
+| [Advanced Topics](Advanced_Topics.md)                       | Less common setups                                                          |
+| [Known Limitations](Known_Limitations.md)                   | What Secluse doesn't do (yet)                                               |
+| [About](About.md)   | About Secluse |
+| [README](README.md) | Readme file|
