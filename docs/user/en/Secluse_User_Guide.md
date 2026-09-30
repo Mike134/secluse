@@ -14,7 +14,8 @@ Last Reviewed: 2026-09-28
 | Page                                                        | What it covers                                                              |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [Getting Started](Getting_Started.md)                       | Installing, the first screen, sample data, a first table                    |
-| [Tables and Records](Tables_and_Records.md)                 | The grid and the form, adding and copying records, sorting, filters, groups |
+| [Tables and Records](Tables_and_Records.md)                 | Adding, changing and deleting tables and records; the grid, filters, groups |
+| [Forms](Forms.md)                                           | A record's form: saving, Cancel, deleting, every kind of field              |
 | [Field Formats](Field_Formats.md)                           | Every kind of field and its options                                         |
 | [Views](Views.md)                                           | List, Kanban and Calendar views, and Filter Sets                            |
 | [Reminders and Timers](Reminders_and_Timers.md)             | Recurring records and the Timer field                                       |

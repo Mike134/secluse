@@ -98,8 +98,8 @@ total), add a field with the format **Timer (Start/Stop)**. It keeps a running t
 record, without a history of each session.
 
 - **In the form:** the total, in minutes (*1.1 min*), with **Start**/**Stop**. While it runs,
-  it shows the time so far, updated every 30 seconds. Save a new record before starting its
-  timer.
+  it shows the time so far, updated every 30 seconds. On a new record, **Start** saves the
+  record first.
 - **In the grid:** the total, with a play/stop button.
 - **It keeps running while Secluse is closed.** Stopping adds the time since it started.
 - **It's stored in minutes,** so formulas, column footers and linked-record calculations can

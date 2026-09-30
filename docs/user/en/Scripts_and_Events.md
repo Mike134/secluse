@@ -28,7 +28,7 @@ an error.
 record.get('field_name')        // read a field (its internal name, not its label)
 record.set('field_name', value) // change a field
 record.save()                   // save the changes
-record.delete()                 // delete the record (it can be restored)
+record.delete()                 // delete the record, as the grid's trash can does
 record.fields()                 // the fields to copy into a new record, as an object:
                                 //   skips fields with "Carry value forward" turned off; includes id
 record.fields({all: true})      // every field
@@ -111,7 +111,7 @@ the same permissions as any other program there.
 | Record updated (`record_updated`) | An existing record is saved | From the form or a grid edit; even if nothing changed |
 | Field changed (`field_changed`) | A field's new value is saved | Per field. In the form, only when the value really changed; in the grid, whenever you edit that cell. Not for new records. With **Save as soon as this changes**, it happens the moment you pick a value |
 | Record saved (`record_saved`) | Any save | After *created* or *updated*: the one event every save has |
-| Record deleted (`record_deleted`) | A record is deleted from the grid | After the deletion |
+| Record deleted (`record_deleted`) | A record is deleted, from the grid or the form | After the deletion |
 | Button clicked (`button_clicked`) | A button field is pressed | Unsaved changes in the form are saved first, so the script sees them; a new record is created first. If a required field is empty, the script doesn't run |
 | When Secluse opens (`app_launch`) | Secluse starts | A scheduled event |
 | A repeating schedule | The interval comes round | A scheduled event |

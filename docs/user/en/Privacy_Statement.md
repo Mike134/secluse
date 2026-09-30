@@ -31,6 +31,11 @@ paired.
   field, Android's own location service turns the coordinates into a street address, which
   may involve Google's servers, as for any Android app that does this. Without a Map
   Location field, nothing leaves the phone.
+- **Location capture on Windows.** A PC has no GPS, so Capture current location asks the
+  Windows location service, which works out where the PC is from the Wi-Fi networks it can
+  see (or its internet connection) and may send those to Microsoft, as it does for any
+  Windows app that uses location. It happens only when you press the button, and only if
+  location is allowed in Windows Settings. No street address is looked up on Windows.
 
 **Permissions** Secluse may ask for, only when you use the feature:
 - camera (Image and Barcode fields);

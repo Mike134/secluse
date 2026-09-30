@@ -40,7 +40,8 @@ record alone.
 
 ## Field options
 
-- **Required:** the form won't save without a value.
+- **Required:** the record can't be saved without a value. The form stays open until you
+  fill it in or press **Cancel** (see [Forms](Forms.md#required-fields-and-values-that-arent-valid)).
 - **Default value:** filled in for new records. Every format that isn't read-only can have
   one. A required field can't be added without a default.
 - **Carry value forward when copying** (on by default): whether the value is copied by
@@ -50,8 +51,8 @@ record alone.
   only affects copies made afterward.
 - **Save as soon as this changes** (dropdowns and Yes/No, off by default): picking a new value
   in the form saves the record straight away, so the field's **Field changed** scripts run
-  without pressing Save. If a required field is still empty, nothing is saved until you fill
-  it in and press Save. With the `closeForm()` script command, this turns a routine into one
+  without leaving the form. If a required field is still empty, nothing is saved until you
+  fill it in. With the `closeForm()` script command, this turns a routine into one
   pick. For example, on an Agenda table: turn it on for Status, and bind a **Field changed**
   script to Status that creates the next occurrence when Status becomes *closed* and then
   calls `closeForm()`.
@@ -86,12 +87,21 @@ shows nothing.
 
 A table with **Latitude**, **Longitude**, **Altitude** and **Accuracy** fields (added together
 with **Geo Location**) shows a **Capture current location** button on its form, right after
-them. On Android, it fills all four from the phone's GPS. On Windows, the button is shown but
-not available.
+them.
 
-If the table also has a text field named exactly **Map Location**, the same button fills it
-with the street address. That uses Android's location service, which may involve Google's
-servers; without a Map Location field, nothing leaves the phone.
+- **On Android,** it fills all four from the phone's GPS.
+- **On Windows,** it fills them from the **Windows location service**, which works out where
+  the PC is from the Wi-Fi networks it can see (or, without Wi-Fi, from its internet
+  connection), so no GPS is needed. It's less exact than a phone: **Accuracy** (in meters)
+  shows how close it is, often a street or a building with Wi-Fi, a town without. Altitude is usually
+  left empty, since Windows doesn't measure it this way. Location must be allowed in **Windows
+  Settings → Privacy & security → Location**, including **Let desktop apps access your
+  location**; if it isn't, the button says so.
+
+If the table also has a text field named exactly **Map Location**, the button fills it with
+the street address, **on Android only**. That uses Android's location service, which may
+involve Google's servers; without a Map Location field, nothing leaves the phone. On Windows,
+Map Location is left as it is: type the address yourself if you want one.
 
 The fields are recognized by their names: rename one, and the button disappears until the name
 matches again.
