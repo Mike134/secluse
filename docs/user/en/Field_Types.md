@@ -1,13 +1,14 @@
-# Field Formats
+# Field Types
 Last Reviewed: 2026-09-28
 
-A field's format is chosen when you add it (**Settings → Tables and fields → Manage fields →
-Add a field**, or in **New table**) and can be changed later in **Manage fields**. The format
-decides how a value is shown and entered; changing it later never loses the data.
+A field's **type** is chosen when you add it (**Settings → Tables and fields → Manage fields →
+Add a field**, or in **New table**) and can be changed later in **Manage fields**. The field
+type decides what the field holds and how a value is entered; changing it later never loses
+the data.
 
-## The formats
+## The field types
 
-| Format | What it does |
+| Field type | What it does |
 |---|---|
 | Text | Plain text. As you type, it suggests values already used in the same column (turn *Autocomplete suggestions* off per field). |
 | Whole number | A number without decimals. |
@@ -18,9 +19,11 @@ decides how a value is shown and entered; changing it later never loses the data
 | Time (24-hour) | `HH:MM`, with a 24-hour clock picker. `9:5` becomes `09:05`. |
 | Choose one (dropdown lookup) | Picks one record from another table. You choose the table, the field to show, and what happens when that record is deleted (see below). |
 | Fixed list of options | A dropdown with a short list you type in yourself, such as Low / Medium / High. |
-| Link to record(s) in another table | Links one or several records in another table, with the same delete choice. A link icon and picker in the grid, a list in the form. |
-| Show a value from a linked record | Read-only: shows a field from the records a link points to. |
-| Calculate from linked records | Read-only: the sum, average, minimum, maximum or count of a field across the linked records. |
+| Belongs to (parent record) | Goes in a **child** table and picks its one parent record in another table: each Task belongs to one Project. The main way to relate tables; see [Relating tables](Tables_and_Records.md#relating-tables-parents-and-children). A link icon and picker in the grid, a dropdown in the form. |
+| Show a value from a linked record | Read-only: shows a field from the record a *Belongs to* (or *Link to several records*) field points to, for example the Project's due date on each Task. |
+| Calculate from child records | Read-only, on the **parent**: the sum, average, minimum, maximum or count of a field across its children, for example a Project's total hours. |
+| Link to several records (advanced) | Links a record to several records in another table, each of which can be linked from other records too (many-to-many). A link icon and picker in the grid, a checkbox list in the form. |
+| Calculate from linked records (advanced) | Read-only: the sum, average, minimum, maximum or count of a field across the records a *Link to several records* field points to. |
 | Currency | A number shown with a currency symbol and decimal places you choose. |
 | Percentage | Typed and shown as a percentage (15), kept as a fraction (0.15) so calculations work. |
 | Rating | Stars you tap, with a maximum you choose. |
@@ -32,17 +35,18 @@ decides how a value is shown and entered; changing it later never loses the data
 | Calculated (formula) | Read-only: calculated from other fields. See [Formulas](#formulas). |
 | Button (runs a script) | A button in the form and the grid that runs a script. See [Scripts and Events](Scripts_and_Events.md). |
 | Timer (Start/Stop) | A running total of time spent. See [Reminders and Timers](Reminders_and_Timers.md#timer-field). |
-| Geo Location | Not a format itself: it adds four decimal fields at once, Latitude, Longitude, Altitude and Accuracy. See [Location capture](#location-capture). |
+| Geo Location | Not a field type itself: it adds four decimal fields at once, Latitude, Longitude, Altitude and Accuracy. See [Location capture](#location-capture). |
 
-**When a linked record is deleted** (dropdown lookups and links): **Block** stops the deletion
-while something still points to it; **Cascade** deletes this record too; **Ignore** leaves this
-record alone.
+**When the linked record is deleted** (dropdown lookups and links; for *Belongs to*, **when a
+parent is deleted**): **Block** stops the deletion while something still points to it;
+**Cascade** deletes the records pointing to it too; **Ignore** keeps them, with the link cleared.
+See [When a parent is deleted](Tables_and_Records.md#when-a-parent-is-deleted).
 
 ## Field options
 
 - **Required:** the record can't be saved without a value. The form stays open until you
   fill it in or press **Cancel** (see [Forms](Forms.md#required-fields-and-values-that-arent-valid)).
-- **Default value:** filled in for new records. Every format that isn't read-only can have
+- **Default value:** filled in for new records. Every field type that isn't read-only can have
   one. A required field can't be added without a default.
 - **Carry value forward when copying** (on by default): whether the value is copied by
   **Copy Record**, and by scripts that copy a record with `record.fields()` (such as the
@@ -96,7 +100,8 @@ them.
   shows how close it is, often a street or a building with Wi-Fi, a town without. Altitude is usually
   left empty, since Windows doesn't measure it this way. Location must be allowed in **Windows
   Settings → Privacy & security → Location**, including **Let desktop apps access your
-  location**; if it isn't, the button says so.
+  location**. If it isn't, Windows usually offers to turn it on when you press the button;
+  otherwise Secluse says where to turn it on.
 
 If the table also has a text field named exactly **Map Location**, the button fills it with
 the street address, **on Android only**. That uses Android's location service, which may

@@ -121,7 +121,7 @@ A VPN can only pause sync; it never puts data at risk.
 | What | Notes |
 |---|---|
 | Your records | Merged field by field |
-| Tables and fields | Including formats, defaults, required flags and hidden fields |
+| Tables and fields | Including field types, defaults, required flags and hidden fields |
 | Table names, descriptions, icons, calendar settings, *Sort by* | Manage tables |
 | Sidebar groups | Which tables are in which group, and the order |
 | Theme, font family, font color, background color | Settings; the font *size* is per device |

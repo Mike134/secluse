@@ -84,7 +84,7 @@ Pressing the button:
 - leaves the original record as it is. Keeping or deleting old records is up to you.
 
 Fields with **Carry value forward when copying** turned off start empty in the new record
-(see [Field Formats](Field_Formats.md#field-options)).
+(see [Field Types](Field_Types.md#field-options)).
 
 **Doing it when you close an item:** with **Save as soon as this changes** on the Status field,
 the same code can run from a **Field changed** script on Status, followed by `closeForm()`:
@@ -94,7 +94,7 @@ form in one pick.
 ## Timer field
 
 For "how long did I spend on this" across several sessions (10 minutes now, 20 later: 30 in
-total), add a field with the format **Timer (Start/Stop)**. It keeps a running total on the
+total), add a field of the type **Timer (Start/Stop)**. It keeps a running total on the
 record, without a history of each session.
 
 - **In the form:** the total, in minutes (*1.1 min*), with **Start**/**Stop**. While it runs,

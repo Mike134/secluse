@@ -11,5 +11,5 @@ record.
   nothing to manage.
 - Each device keeps its own index. It's built the first time Secluse starts, and a table
   created on another device appears in search as soon as it syncs here.
-- **If results look out of date** after you change a field's format or add a field, rebuild
+- **If results look out of date** after you change a field's type or add a field, rebuild
   the index: **Settings → Maintenance → Rebuild search index**.

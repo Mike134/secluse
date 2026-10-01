@@ -29,7 +29,7 @@ Things Secluse doesn't do, or does differently, so you know before you look for 
   a phone's GPS, and without altitude. Its fields,
   and the optional *Map Location* field, are recognized by their names: renaming one stops the
   button appearing.
-- **A CSV import that creates a new table** offers plain formats only. Add fields that link to
+- **A CSV import that creates a new table** offers plain field types only. Add fields that link to
   other tables afterward, in **Manage fields**.
 - **Suggestions while typing** can be picked with the keyboard in the form; in the grid, click
   them.

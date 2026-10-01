@@ -41,7 +41,7 @@ even if you changed nothing, since making a copy is what you asked for.
 
 **A few things save straight away, without leaving the form:**
 - a field with **Save as soon as this changes** turned on (dropdowns and Yes/No; see
-  [Field Formats](Field_Formats.md#field-options)), when you pick a new value;
+  [Field Types](Field_Types.md#field-options)), when you pick a new value;
 - a **Button** field, which saves your changes before its script runs, so the script sees
   them;
 - a **Timer**'s **Start**, or adding an **Image**, on a new record: they need the record to
@@ -67,7 +67,7 @@ asks first.
 - **A required field that's empty** keeps the form open when you try to leave. A message names
   the field: fill it in, or press **Cancel**. Those are the only two ways out. (Closing the
   Secluse window is refused the same way until you do one or the other.)
-- **Some formats only accept characters that belong in them:** Date and Date & time (digits,
+- **Some field types only accept characters that belong in them:** Date and Date & time (digits,
   `-`, `:` and a space), Whole number (digits and `-`) and Decimal number (digits, `-` and `.`).
   That applies to pasting too.
 - **A value that's still not valid** (for example `2026-09-16 7:00` instead of `07:00`) shows a
@@ -82,10 +82,11 @@ looking at.
 
 - It asks first: *"Delete record?"*, naming the record. **Delete** deletes it and closes the
   form; **Cancel** leaves everything as it was.
-- **If other records still point to this one** through a link or dropdown set to **Block**
-  (see [Field Formats](Field_Formats.md)), it says *"Can't delete"* and names the tables
-  involved. Remove or change those links first.
-- Links set to **Cascade** delete the records that point to this one as well.
+- **A parent with children** follows the children's *Belongs to* choice (see
+  [When a parent is deleted](Tables_and_Records.md#when-a-parent-is-deleted)): with **Block** it
+  says *"Can't delete"* and names the table that still has children, so move or delete them
+  first; **Cascade** deletes the children too; **Ignore** keeps them, without a parent.
+  Dropdown lookups and links to several records work the same way.
 - **Record deleted** scripts run afterward, the same as when you delete from the grid.
 - Because every view opens this form, this is how you delete from a List, Kanban or Calendar
   view, or straight from a Search result.
@@ -99,20 +100,20 @@ From top to bottom:
 2. **The table's fields, in their order** from **Settings → Tables and fields → Manage fields**
    (reorder them there). Each field's label is above its value.
 3. **Capture current location**, right after the Latitude, Longitude, Altitude and Accuracy
-   fields, if the table has them (see [Location capture](Field_Formats.md#location-capture)).
+   fields, if the table has them (see [Location capture](Field_Types.md#location-capture)).
 4. **Linked records**, at the bottom of an existing record, if other records link to it (see
    [Linked records](#linked-records)).
 
-**Read-only fields** (formulas, *Show a value from a linked record*, *Calculate from linked
-records*) are shown greyed out. A formula updates as you type into the fields it uses, so you
+**Read-only fields** (formulas, *Show a value from a linked record*, *Calculate from child
+records*, *Calculate from linked records*) are shown greyed out. A formula updates as you type into the fields it uses, so you
 see the result before leaving.
 
 ## Entering values
 
-How each format looks and works on the form (more about each in
-[Field Formats](Field_Formats.md)):
+How each field type looks and works on the form (more about each in
+[Field Types](Field_Types.md)):
 
-| Format | On the form |
+| Field type | On the form |
 |---|---|
 | Text | Grows as you type. **Enter** adds a new line. With *Autocomplete suggestions* on (the default), it suggests values already used in this column, and stays on one line: see [the keyboard](#the-keyboard). |
 | Whole number, Decimal number, Currency, Percentage | A number box; Android shows the number keyboard. |
@@ -121,7 +122,8 @@ How each format looks and works on the form (more about each in
 | Date & time | Typed as `YYYY-MM-DD HH:MM`, or **Set to now** and **Pick a date and time**. |
 | Time (24-hour) | `HH:MM`, with a clock picker. |
 | Choose one (dropdown lookup), Fixed list of options | A dropdown. **-** at the top leaves it empty (not offered on a required field). A value that isn't one of the options any more is kept and shown as *(not a listed option)*, so it's never lost by accident. |
-| Link to record(s) in another table | One record: a dropdown. Several: a checkbox for each record you can link to (*Nothing to link to yet* if there are none). |
+| Belongs to (parent record) | A dropdown of the parent table's records. **-** leaves it without a parent (not offered on a required field). |
+| Link to several records | A checkbox for each record you can link to (*Nothing to link to yet* if there are none). |
 | Rating | Stars: tap or click one. |
 | Link (URL) | Blue and underlined; **Open link** (the icon on the right) opens it. |
 | Link to a file | **Browse...** (the folder icon) to choose a file, **Open file** to open it with its usual app. |
@@ -135,16 +137,19 @@ How each format looks and works on the form (more about each in
 ## Linked records
 
 At the bottom of an existing record's form, Secluse lists **the records in other tables that
-link to this one**, grouped by table: for example *Tasks (3)*, *via Project*. Expand a group to
-see its records (each shows its ID and first field), and tap or click one to open its own form.
+link to this one**, grouped by table: a parent's children, for example *Tasks (3)*, *via
+Project*. Expand a group to see its records (each shows its ID and first field), and tap or
+click one to open its own form. Coming back, the list and the parent's child totals are
+brought up to date.
 
-This list is for looking only. To change or remove a link, open the record that holds it and
-change its link field there.
+This list is for looking only. To give a child another parent, or none, open the child and
+change its *Belongs to* field there. Adding a child from the parent's form isn't possible yet:
+add it in the child table and pick its parent.
 
 ## New records and copies
 
 - **A new record** starts with each field's **Default value**, if it has one (see
-  [Field options](Field_Formats.md#field-options)); otherwise empty.
+  [Field options](Field_Types.md#field-options)); otherwise empty.
 - **A copy** starts with the values of the record it was copied from, except fields with
   **Carry value forward when copying** turned off, which start at their default or empty.
   The copy is a new record, created when you leave the form (see [Saving](#saving)); the

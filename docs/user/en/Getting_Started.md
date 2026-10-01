@@ -79,8 +79,9 @@ A new install opens to four choices:
   **Demo Group**, so you can try things before building your own:
   - *Demo All Fields* has one field of every kind, with three sample records. Its
     **Say hello** button runs a small script.
-  - *Demo Child* holds the records that *Demo All Fields* links to. The *Child names* and
-    *Children total* fields show values from those links.
+  - *Demo Child* holds the children of *Demo All Fields* records: each belongs to one parent
+    through its *Parent* field, and *Parent name* shows that parent's name. *Children total*
+    in *Demo All Fields* adds up its children's amounts.
   - *Demo Lookup* is the list behind the *Category* dropdown.
 
   They're ordinary tables: change them freely, and delete them when you're done
@@ -93,11 +94,12 @@ A new install opens to four choices:
 
 ## Your first table
 
-1. **Plan it.** Think about which other tables your new one will link to (for example, a
-   *Tasks* table that links to a *Projects* table), and create those first.
+1. **Plan it.** Think about which other tables your new one belongs to (for example, a
+   *Tasks* table whose tasks each belong to a project in a *Projects* table), and create those
+   first (see [Relating tables](Tables_and_Records.md#relating-tables-parents-and-children)).
 2. **Create it:** **Settings → Tables and fields → New table**. Give it a name, add fields,
-   and choose a format for each: text, date, number, dropdown, a link to another table and so
-   on (see [Field Formats](Field_Formats.md)). Or choose **Start from a template** for a
+   and choose a field type for each: text, date, number, dropdown, a parent record and so
+   on (see [Field Types](Field_Types.md)). Or choose **Start from a template** for a
    ready-made table such as Contacts, Books or Expenses (see [Templates](Templates.md)).
    Fields can be added, renamed and reordered later.
 3. **Add records.** Pick the table in the sidebar (Windows) or the drawer (Android), then

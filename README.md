@@ -17,7 +17,7 @@ service**.
   [privacy statement](docs/user/en/Privacy_Statement.md).
 - **Works on one device, or many.** Secluse runs fully on a single PC or phone. To keep
   several devices in sync, install the optional **Secluse Hub** on one Windows PC.
-- **Your own tables.** Many field formats, including dates, dropdowns, links between
+- **Your own tables.** Many field types, including dates, dropdowns, links between
   tables, formulas, ratings, images, barcodes and timers. Also recurring reminders,
   scripts, full-text search, CSV import and export, and templates.
 - **Your data is safe.** Automatic daily backups, one-step restore, and a Health screen that
