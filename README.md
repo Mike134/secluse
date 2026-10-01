@@ -27,7 +27,7 @@ service**.
 
 ## Download
 
-Get the newest version from **[Releases](https://github.com/Mike134/secluse-releases/releaseslatest)**:
+Get the newest version from **[Releases](https://github.com/Mike134/secluse-releases/releases/latest)**:
 
 | File | For |
 |---|---|
