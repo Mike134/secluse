@@ -9,7 +9,7 @@ returns to the list. The **Search settings** box narrows the list as you type ("
 | Category | What's in it |
 |---|---|
 | **General** | **Health**, and **About and updates**: the version, **Check for updates**, the User Guide and the open-source licences |
-| **Appearance** | Theme, fonts, colors, row heights, sidebar dividers, row stripes and the Calendar's text |
+| **Appearance** | Theme, accent color, fonts, colors, row heights, the sidebar, row stripes and the Calendar's text |
 | **Tables and fields** | **New table**, **Manage tables**, **Manage fields** (see [Tables and Records](Tables_and_Records.md#tables)) |
 | **Automation** | **Manage events**, **Scheduled events**, **Background processes** (see [Scripts and Events](Scripts_and_Events.md)) |
 | **Hub and sync** | Pairing with a hub, leaving it, pairing again (see [Hub and Sync](Hub_and_Sync.md)) |
@@ -18,11 +18,31 @@ returns to the list. The **Search settings** box narrows the list as you type ("
 
 ## Appearance
 
-- **Theme:** a preset that sets the app's colors and default font.
-- **Font family** and **font size.** The size is per device, so a phone and a large monitor
-  can differ.
+- **Theme:** a ready-made look. Your own colors and font (below) stay on top of whichever you
+  choose.
+  - **Light** and **Dark**: teal on white, or on dark grey.
+  - **System**: Light or Dark, following the device's own setting as it changes.
+  - **Slate**, **Forest**, **Ocean**, **Warm** and **Midnight**: an accent, background and sidebar
+    color chosen to go together.
+  - **High contrast light** and **High contrast dark**: black on white or white on black, with
+    strong highlights, for easier reading.
+- **Accent color:** the color of buttons, highlights and selected items across the whole app;
+  the rest of the colors are worked out from it. **Reset to theme** goes back to the theme's.
+- **Font:** **Choose…** opens a searchable list, each font shown in its own letters:
+  - **Built into Secluse**, the same on every device: Atkinson Hyperlegible and Atkinson
+    Hyperlegible Next (designed for easy reading, good with the high-contrast themes), Inter,
+    Lato, Noto Sans and Nunito, Merriweather (a serif) and JetBrains Mono (a monospace font,
+    handy for scripts).
+  - **Your fonts**: fonts you add with **Add a font file…** (a `.ttf` or `.otf` file). An
+    added font reaches your other devices through the hub, and can be removed again.
+  - **Installed on this PC** (Windows): every font installed in Windows. Your other devices use
+    one of these only if it's installed there too; Android uses the default font instead.
+- **Font size:** per device, so a phone and a large monitor can differ.
 - **Font color** and **background color** override the theme's; **Reset to theme** undoes it.
 - **Row heights** for the grid, for rows without and with wrapped text (per device).
+- **Sidebar color:** the background of the sidebar (Windows) or the drawer (Android). Its text
+  and icons turn light or dark by themselves, so they stay readable.
+- **Sidebar group headers:** the text size of the group names in the sidebar (per device).
 - **Sidebar dividers:** the height and thickness of the bar between your tables and **Search**,
   **Calendar**, **Scripts** and **Settings** (per device).
 - **Row stripes:** alternating row colors, each with its own switch and color:
