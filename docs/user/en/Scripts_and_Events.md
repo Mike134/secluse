@@ -37,6 +37,9 @@ record.nextOccurrence('start_field', 'timeframe_field', 'when_field', 'end_field
                                 //   end_field is optional (see Reminders and Timers)
 
 // Any table, by the name shown in the sidebar or its internal name.
+`table('Table Name')`     // finds a table by the name you see in the sidebar, ignoring capitals. If
+two tables have the same name (possible when two devices create it while apart), the script
+stops with *"More than one table is called …"*: rename one of them in **Manage tables**.
 table('Table Name').all()              // every record
 table('Table Name').find({field: v})   // records whose fields equal these values
 table('Table Name').create({field: v}) // add a record (saved when the script finishes)

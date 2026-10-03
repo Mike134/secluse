@@ -1,5 +1,5 @@
 # Getting Started with Secluse
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-01
 
 ## System Requirements
 
@@ -120,10 +120,10 @@ Details are in [Hub and Sync](Hub_and_Sync.md#pairing-a-device).
 
 ## Protecting your data
 
-- **With a hub,** backups happen on the Hub: its daily backups hold every device's changes.
+- **When you are using a hub,** backups happen on the Hub: its daily backups hold every device's changes.
   Keep them on another disk or in a synced folder. Your devices' own backup buttons are
   switched off.
-- **With no hub,** turn on **Settings → Backup and restore → Automatic backups**. Backups are
+- **With no hub,** in the app turn on **Settings → Backup and restore → Automatic backups**. Backups are
   then the only copy of your data other than the device itself.
 
 See [Backup and Restore](Backup_and_Restore.md).

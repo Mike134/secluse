@@ -1,19 +1,39 @@
 # Views
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-03
 
-Every table has a **Grid** (see [Tables and Records](Tables_and_Records.md)). You can add
+Views provide different ways of looking at a table's records. Every table has a **Grid**; you can add
 **List** and **Kanban** views to any table, and the **Calendar** shows records from several
-tables at once. Views reach every device.
+tables at once. Views reach every device. To show only some records in a view, use
+[Filters](Filters.md).
 
-## The view bar
+## The View Bar
 
 The bar above a table shows **Grid**, its List and Kanban views, and its Filter Sets.
 
-- **Right-click** (Windows) or **long-press** (Android) a view or Filter Set button for
-  **Rename** and **Delete**.
-- **Manage views** (the icon on the bar) reorders, renames, deletes and restores views.
+- **New view** <img src="../images/icons/New_View.png" alt="" width="16"> (after the view
+  buttons) adds a List or Kanban view.
+- **Right-click** (Windows) or **long-press** (Android) a View or Filter Set button for
+  **Rename** and **Delete** options.
+- **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="16"> provides reorder, rename, delete and restore view options.
 - When there are more buttons than fit, the bar shows a scrollbar you can drag (on Android you
   can also swipe).
+
+## Grid
+
+Spreadsheet-style: one row per record, one column per field. Click a cell to select it and
+again (or double-click) to edit it; every grid edit is saved straight away (see
+[Editing a record](Tables_and_Records.md#editing-a-record)).
+
+- **The toolbar** has **Import from CSV** <img src="../images/icons/Import_from_CSV.png" alt="" width="16"> and **Export to CSV** <img src="../images/icons/Export_to_CSV.png" alt="" width="16"> (see
+  [Import and Export](Import_and_Export.md)) and **Restore default view** <img src="../images/icons/Restore_Default_View.png" alt="" width="16">, which resets column
+  widths, order, sort and filter on this device.
+- **The column menu** <img src="../images/icons/Column_Menu.png" alt="" width="16"> offers: resize, hide, freeze left
+  or right, sort, filter, **Group by this column**, **Wrap text**, **Set column footer…** (sum,
+  average, minimum, maximum or count), and, for dropdown columns, **Filter by value…**.
+
+Column layout, sort, filter, grouping and footers are kept **per device**: arranging a grid on
+your PC doesn't change it on your phone. Keyboard shortcuts for the grid are in
+[Keyboard Shortcuts](Keyboard_Shortcuts.md).
 
 ## List
 
@@ -31,18 +51,16 @@ get a column of their own, so none is hidden.
 
 ## Filters in List and Kanban views
 
-Once a table has at least one **Filter Set** (see
-[Tables and Records](Tables_and_Records.md#filter-sets)), **Configure view** (the tune icon)
-has a **Filter** choice: **None** (every record) or one of the table's Filter Sets. The choice
-belongs to the view and reaches every device, so an *Active items* view and an *All items*
-view of the same table each keep their own filter.
+**Configure view** <img src="../images/icons/Configure_View.png" alt="" width="16"> has a **Filter** choice once the table has a Filter Set:
+**None**, or one of the table's Filter Sets, kept with the view on every device. See
+[Filter Sets](Filters.md#filter-sets).
 
 ## Calendar
 
-**Calendar** in the sidebar shows records from any tables with a date or date-and-time field,
+**Calendar** <img src="../images/icons/Calendar.png" alt="" width="16"> in the sidebar shows records from any tables with a date or date-and-time field,
 by **Day**, **Week** or **Month**.
 
-- **Lists** chooses which tables appear. It stays open while you make several changes; close
+- **Lists** <img src="../images/icons/Calendar_Lists.png" alt="" width="16"> chooses which tables appear. It stays open while you make several changes; close
   it with **Done**.
 - **A Filter** appears under each chosen table that has Filter Sets: **None**, or a Filter Set
   applied as it would be in the grid. This choice is kept per device.
@@ -56,6 +74,6 @@ by **Day**, **Week** or **Month**.
   first.
 - **Text size and wrapping:** **Settings → Appearance → Calendar** sets the entry text size (in
   month view it also sizes the day numbers) and **Wrap entry text**, which shows long entries
-  on several lines instead of cutting them off. Both are per device.
-- **Colors:** an entry takes its color from the table's Color field, if it has one.
+  on several lines instead of cutting them off. *Both are per device*.
+- **Colors:** an entry takes its color from the table's Color field, if you provided one.
 - Weeks start on Monday.

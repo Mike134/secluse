@@ -1,5 +1,5 @@
 # Forms
-Last Reviewed: 2026-09-30
+Last Reviewed: 2026-10-03
 
 Every record has a **form**: one page showing all of that record's fields, where you read,
 fill in and change it. The grid is quicker for small edits to many records; the form is where
@@ -7,13 +7,13 @@ a single record gets your full attention.
 
 ## Opening a form
 
-- **Add Record** (`+` in the title bar of the grid, a List or a Kanban view) opens a blank
+- **Add Record** <img src="../images/new_record.png" alt="" width="16"> in the title bar of the grid, a List or a Kanban view opens a blank
   form for a new record.
-- **Copy Record** opens a new form filled in from an existing record (see
+- **Copy Record** <img src="../images/copy_record.png" alt="" width="16"> opens a new form filled in from an existing record (see
   [New records and copies](#new-records-and-copies)). In the grid it copies the selected row;
   in List and Kanban views each record has its own copy icon.
 - **An existing record** opens its form from:
-  - the grid: the **Open form** icon at the start of each row;
+  - the grid: the **Open form** <img src="../images/icons/Open_Form.png" alt="" width="16"> at the end of each row;
   - a List or Kanban view: tap or click the record;
   - the Calendar: tap or click an entry;
   - Search: tap or click a result;
@@ -25,7 +25,7 @@ a single record gets your full attention.
 - **Add** or **Edit** says whether this is a new record or an existing one.
 - **Cancel**, next to it, leaves without saving what you changed on this visit (see
   [Cancel](#cancel)).
-- **Delete Record**, the trash can at the far right, deletes the record (see
+- **Delete Record**, the trash can <img src="../images/icons/Delete_Record.png" alt="" width="16"> at the far right, deletes the record (see
   [Deleting a record](#deleting-a-record)). A new record doesn't have one.
 
 ## Saving
@@ -77,7 +77,7 @@ asks first.
 
 ## Deleting a record
 
-**Delete Record** (the trash can at the right of the title bar) deletes the record you're
+**Delete Record** (the trash can <img src="../images/icons/Delete_Record.png" alt="" width="16"> at the right of the title bar) deletes the record you're
 looking at.
 
 - It asks first: *"Delete record?"*, naming the record. **Delete** deletes it and closes the
@@ -89,7 +89,7 @@ looking at.
   Dropdown lookups and links to several records work the same way.
 - **Record deleted** scripts run afterward, the same as when you delete from the grid.
 - Because every view opens this form, this is how you delete from a List, Kanban or Calendar
-  view, or straight from a Search result.
+  view, or straight from a [Search](Search.md) result.
 
 ## What's on the form
 

@@ -1,10 +1,10 @@
 <img src="../images/secluse_icon_flat.png" alt="Secluse" width="160">
 
 # Secluse
-Last Reviewed: 2026-09-28
 
-**A private database app for your own devices.** Build tables your way (contacts, books,
-expenses, appointments, anything), view them as a grid, list, Kanban board or calendar,
+Last Reviewed: 2026-10-01
+
+**Secluse is a database app that runs only on your devices.** Build tables your way (contacts, books, expenses, appointments, anything), view them as a grid, list, Kanban board or calendar,
 and keep them in sync across your Windows PCs and Android phones, **without any cloud
 service**.
 
@@ -15,9 +15,9 @@ service**.
 - **Private by design.** No account, no cloud, no analytics. Your data stays on your own
   devices and travels only across your own home network, encrypted. See the
   [privacy statement](Privacy_Statement.md).
-- **Works on one device, or many.** Secluse runs fully on a single PC or phone. To keep
+- **Works on one device, or many.** Secluse runs the same on a single PC or Android device as it does on multiple. To keep
   several devices in sync, install the optional **Secluse Hub** on one Windows PC.
-- **Your own tables.** Many field types, including dates, dropdowns, links between
+- **Design your own tables.** Many field types, including dates, dropdowns, links between
   tables, formulas, ratings, images, barcodes and timers. Also recurring reminders,
   scripts, full-text search, CSV import and export, and templates.
 - **Your data is safe.** Automatic daily backups, one-step restore, and a Health screen that
@@ -29,11 +29,11 @@ service**.
 
 Get the newest version from **[Releases](https://github.com/Mike134/secluse-releases/releases/latest)**:
 
-| File | For |
-|---|---|
+| File                          | For                                                                 |
+| ----------------------------- | ------------------------------------------------------------------- |
 | `Secluse-Setup-<version>.exe` | Windows 11 (64-bit). Installs Secluse and, optionally, Secluse Hub. |
-| `Secluse-<version>.apk` | Android 10 or later. |
-| `SHA256SUMS.txt` | Checksums, to confirm a download is intact. |
+| `Secluse-<version>.apk`       | Android 10 or later.                                                |
+| `SHA256SUMS.txt`              | Checksums, to confirm a download is intact.                         |
 
 On the download page, pick the file for your device from **Assets**. Ignore **Source code
 (zip)** and **Source code (tar.gz)**: GitHub adds them to every release, and here they only
@@ -44,10 +44,10 @@ unknown. Choose **More info → Run anyway** if you downloaded it from here. On 
 allow installing from your browser when asked.
 
 **Android only?** Secluse works fully on a single phone or tablet. But two or more Android
-devices can't share data with each other on their own: syncing always goes through
+devices can't share data with each other on their own: syncing always goes through a 
 **Secluse Hub**, and the Hub runs only on a Windows PC.
 
-Once installed, **Settings → About and updates → Check for updates** tells you when a
+Once installed, **Settings → General → About and updates → Check for updates** tells you when a
 newer version is out.
 
 ## Documentation
@@ -69,12 +69,12 @@ newer version is out.
 
 ## Supporting Secluse
 
-Secluse is free, with no ads and no paid version. If it's useful to you and you'd like to
-say thanks and help provide for on-going development and support by - 
+Secluse is free, with no ads and no paid version. If it's useful to you and you'd like to say
+thanks, or help with its ongoing development and support, you can: 
 
-[buy me a coffee](https://buymeacoffee.com/secluse)
-[Ko-fi](https://ko-fi.com/secluse)
-[PayPal](https://www.paypal.com/donate/?hosted_button_id=WA2YZSKGV4LZ6)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/secluse)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/secluse)
+[![PayPal](https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=WA2YZSKGV4LZ6)
 
 It's never expected, and it doesn't change what you get.
 

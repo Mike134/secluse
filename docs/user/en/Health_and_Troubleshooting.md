@@ -11,7 +11,9 @@ beside anything that's wrong:
   device, **Pair again…**.
 - **Tables and fields:** *Up to date*, or a change that couldn't be applied here, with the
   error. **Retry** runs it again; **Repair from the hub…** replaces this device's data with the
-  hub's. Nothing retries by itself, so a problem stays visible until it's dealt with.
+  hub's. Nothing retries by itself, so a problem stays visible until it's dealt with. It also
+  warns when two tables have the same name (possible when two devices create it while apart):
+  rename one in **Manage tables**.
 - **Database:** a check that the data file is undamaged. If it finds damage: **Repair from the
   hub…** (with a hub) or **Restore from a backup file…** (on its own).
 - **Backups:** whether they're set up, the last backup and any failure. On a device paired with
@@ -66,6 +68,6 @@ arriving from devices.
 - **A picture doesn't show on another device.** It's downloaded from the hub the first time
   it's shown; open it again while connected. See [Hub and Sync](Hub_and_Sync.md#images).
 - **A Regex filter shows nothing.** The pattern may be mistyped. See
-  [Tables and Records](Tables_and_Records.md#using-regex-in-filters).
+  [Using Regex in filters](Filters.md#using-regex-in-filters).
 - **Scheduled scripts don't run in the background.** See
   [Scripts and Events](Scripts_and_Events.md#running-in-the-background).

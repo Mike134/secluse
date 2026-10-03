@@ -1,5 +1,5 @@
 # Secluse Advanced Topics
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-01
 
 Questions about less common ways of using Secluse, for people who like to set things up
 their own way. For everyday use, start with the [User Guide](Secluse_User_Guide.md).
@@ -54,3 +54,15 @@ Once a file has been opened in another tool, don't use it with Secluse again. To
 - editing a backup and restoring it.
 
 **Why, briefly:** every row carries hidden version stamps that sync depends on. An edit from outside doesn't carry them, so the change never syncs, or gets silently overwritten.
+
+## Can I run Secluse from a USB stick or another drive?
+
+Not as a portable app. You can install Secluse on another drive, but your data always stays
+on the PC you use it on, in `%LOCALAPPDATA%\Secluse` (and the Hub's in
+`%LOCALAPPDATA%\Secluse Hub`), never on the drive with the program. Plugging the drive into
+another PC gives you an empty Secluse there, and the Start-menu entry and the Hub's
+start-with-Windows setting stop working while the drive is unplugged or has a different letter.
+
+To use your data on several PCs, install Secluse on each and pair them with your Hub (see
+[Hub and Sync](Hub_and_Sync.md)). A removable drive is a good place for **backups**, though:
+see [Backup and Restore](Backup_and_Restore.md).

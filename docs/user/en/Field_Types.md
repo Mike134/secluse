@@ -1,8 +1,8 @@
 # Field Types
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-03
 
 A field's **type** is chosen when you add it (**Settings → Tables and fields → Manage fields →
-Add a field**, or in **New table**) and can be changed later in **Manage fields**. The field
+Add a field**, or during **New table** creation) and can be changed later in **Manage fields**. The field
 type decides what the field holds and how a value is entered; changing it later never loses
 the data.
 
@@ -47,7 +47,10 @@ See [When a parent is deleted](Tables_and_Records.md#when-a-parent-is-deleted).
 - **Required:** the record can't be saved without a value. The form stays open until you
   fill it in or press **Cancel** (see [Forms](Forms.md#required-fields-and-values-that-arent-valid)).
 - **Default value:** filled in for new records. Every field type that isn't read-only can have
-  one. A required field can't be added without a default.
+  one. **Date**, **Date & time** and **Time** fields can also default to a word, worked out for
+  each new record: `Today`, `Tomorrow`, `Yesterday`, `Today + 7` or `Today - 3` for a date;
+  `Now`, `Now + 2 hours`, `Now + 30 minutes` or `Tomorrow 09:00` for a date and time; `Now` for a
+  time. Existing records stay empty when such a field is added.
 - **Carry value forward when copying** (on by default): whether the value is copied by
   **Copy Record**, and by scripts that copy a record with `record.fields()` (such as the
   *Next occurrence* button in [Reminders and Timers](Reminders_and_Timers.md)). Turn it off for

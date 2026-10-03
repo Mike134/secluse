@@ -26,8 +26,10 @@ returns to the list. The **Search settings** box narrows the list as you type ("
     color chosen to go together.
   - **High contrast light** and **High contrast dark**: black on white or white on black, with
     strong highlights, for easier reading.
+- **Background color:** behind everything in the app. **Reset to theme** goes back to the theme's.
 - **Accent color:** the color of buttons, highlights and selected items across the whole app;
   the rest of the colors are worked out from it. **Reset to theme** goes back to the theme's.
+- **Font color:** the text across the whole app. **Reset to theme** goes back to the theme's.
 - **Font:** **Choose…** opens a searchable list, each font shown in its own letters:
   - **Built into Secluse**, the same on every device: Atkinson Hyperlegible and Atkinson
     Hyperlegible Next (designed for easy reading, good with the high-contrast themes), Inter,
@@ -38,7 +40,6 @@ returns to the list. The **Search settings** box narrows the list as you type ("
   - **Installed on this PC** (Windows): every font installed in Windows. Your other devices use
     one of these only if it's installed there too; Android uses the default font instead.
 - **Font size:** per device, so a phone and a large monitor can differ.
-- **Font color** and **background color** override the theme's; **Reset to theme** undoes it.
 - **Row heights** for the grid, for rows without and with wrapped text (per device).
 - **Sidebar color:** the background of the sidebar (Windows) or the drawer (Android). Its text
   and icons turn light or dark by themselves, so they stay readable.

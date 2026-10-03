@@ -1,5 +1,5 @@
 # Hub and Sync
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-03
 
 To keep several devices in step, one Windows PC runs **Secluse Hub**. Every device, including
 Secluse on the Hub PC itself, connects to it over your home network, and changes travel
@@ -116,33 +116,8 @@ A VPN can only pause sync; it never puts data at risk.
 
 ## What syncs and what stays on one device
 
-**Shared:** change it on one device, and every device gets it.
-
-| What | Notes |
-|---|---|
-| Your records | Merged field by field |
-| Tables and fields | Including field types, defaults, required flags and hidden fields |
-| Table names, descriptions, icons, calendar settings, *Sort by* | Manage tables |
-| Sidebar groups | Which tables are in which group, and the order |
-| Theme, font family, font color, background color | Settings; the font *size* is per device |
-| Row stripe colors, on or off | Settings |
-| List, Kanban and Calendar views | Including a List or Kanban view's filter, and the Calendar's *Lists* |
-| Filter Sets | |
-| Scripts, event bindings, scheduled events | Including which devices a schedule runs on |
-| Templates you saved | The built-in ones come with the app |
-| Retired devices, each device's last full sync, purges | Data maintenance |
-
-**Per device:** each device keeps its own.
-
-| What | Where |
-|---|---|
-| Grid columns (width, order, hidden, frozen, wrap), sort, filter, grouping, footers | The column menus |
-| Font size, row heights, sidebar dividers, Calendar text size and wrapping | Settings → Appearance |
-| Which sidebar groups are collapsed; the table open when you closed Secluse | Automatic |
-| The Filter the Calendar applies to each table | Calendar → Lists |
-| Backup settings (standalone devices) | Settings → Backup and restore |
-| Whether scheduled events run on this device in the background | Settings → Automation |
-| Notification, camera, location and file permissions | Windows or Android |
+Some things reach every device and some stay on the device where you set them: see
+[What Is Shared and What Is Not](What_Is_Shared.md).
 
 **Not synced at all:** the search index, the hub pairing, cached pictures, backup files and
 restore safety copies, and the Hub's own settings.
