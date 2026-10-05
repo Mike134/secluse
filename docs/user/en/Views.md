@@ -10,11 +10,12 @@ tables at once. Views reach every device. To show only some records in a view, u
 
 The bar above a table shows **Grid**, its List and Kanban views, and its Filter Sets.
 
-- **New view** <img src="../images/icons/New_View.png" alt="" width="16"> (after the view
+- **New view** <img src="../images/icons/New_View.png" alt="" width="22" align="absmiddle"> (after the view
   buttons) adds a List or Kanban view.
 - **Right-click** (Windows) or **long-press** (Android) a View or Filter Set button for
   **Rename** and **Delete** options.
-- **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="16"> provides reorder, rename, delete and restore view options.
+- **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> provides reorder, rename, delete and restore options for views and, in their own section, Filter Sets.
+- **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List and Kanban, next to Manage views) sets the open view's fields, sorting, grouping and Filter.
 - When there are more buttons than fit, the bar shows a scrollbar you can drag (on Android you
   can also swipe).
 
@@ -24,10 +25,10 @@ Spreadsheet-style: one row per record, one column per field. Click a cell to sel
 again (or double-click) to edit it; every grid edit is saved straight away (see
 [Editing a record](Tables_and_Records.md#editing-a-record)).
 
-- **The toolbar** has **Import from CSV** <img src="../images/icons/Import_from_CSV.png" alt="" width="16"> and **Export to CSV** <img src="../images/icons/Export_to_CSV.png" alt="" width="16"> (see
-  [Import and Export](Import_and_Export.md)) and **Restore default view** <img src="../images/icons/Restore_Default_View.png" alt="" width="16">, which resets column
+- **The toolbar** has **Import from CSV** <img src="../images/icons/Import_from_CSV.png" alt="" width="22" align="absmiddle"> and **Export to CSV** <img src="../images/icons/Export_to_CSV.png" alt="" width="22" align="absmiddle"> (see
+  [Import and Export](Import_and_Export.md)) and **Restore default view** <img src="../images/icons/Restore_Default_View.png" alt="" width="22" align="absmiddle">, which resets column
   widths, order, sort and filter on this device.
-- **The column menu** <img src="../images/icons/Column_Menu.png" alt="" width="16"> offers: resize, hide, freeze left
+- **The column menu** <img src="../images/icons/Column_Menu.png" alt="" width="22" align="absmiddle"> offers: resize, hide, freeze left
   or right, sort, filter, **Group by this column**, **Wrap text**, **Set column footer…** (sum,
   average, minimum, maximum or count), and, for dropdown columns, **Filter by value…**.
 
@@ -46,21 +47,32 @@ under each record, and groups you can expand or collapse.
 ## Kanban
 
 A board: one **Fixed list of options** or **dropdown lookup** field becomes the columns, and
-you drag cards between columns to change that field. Records with an empty or unknown value
-get a column of their own, so none is hidden.
+you drag cards between columns to change that field. Records with an empty value go in
+**(none)**, and a value that isn't one of the options gets a column of its own, so no record
+is hidden.
+
+- **Column order:** at first, **(none)** comes first, then the options in their own order (for a
+  lookup, the order set by the lookup table's **Sort by** in **Manage tables**).
+- **To move a column,** drag its title: on Windows, click and drag; on Android, long-press,
+  then drag. The view remembers its own order on every device; other views and the field's
+  dropdowns keep theirs. An option added later appears at the end.
+- **Reset column order** in **Configure view** goes back to the options' own order. Choosing a
+  different **Group field** starts from that field's own order.
+- **Hide empty columns** in **Configure view** shows only columns with cards. While you drag a
+  card, every column shows, so you can still drop it into an empty one.
 
 ## Filters in List and Kanban views
 
-**Configure view** <img src="../images/icons/Configure_View.png" alt="" width="16"> has a **Filter** choice once the table has a Filter Set:
+**Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> has a **Filter** choice once the table has a Filter Set:
 **None**, or one of the table's Filter Sets, kept with the view on every device. See
 [Filter Sets](Filters.md#filter-sets).
 
 ## Calendar
 
-**Calendar** <img src="../images/icons/Calendar.png" alt="" width="16"> in the sidebar shows records from any tables with a date or date-and-time field,
+**Calendar** <img src="../images/icons/Calendar.png" alt="" width="22" align="absmiddle"> in the sidebar shows records from any tables with a date or date-and-time field,
 by **Day**, **Week** or **Month**.
 
-- **Lists** <img src="../images/icons/Calendar_Lists.png" alt="" width="16"> chooses which tables appear. It stays open while you make several changes; close
+- **Lists** <img src="../images/icons/Calendar_Lists.png" alt="" width="22" align="absmiddle"> chooses which tables appear. It stays open while you make several changes; close
   it with **Done**.
 - **A Filter** appears under each chosen table that has Filter Sets: **None**, or a Filter Set
   applied as it would be in the grid. This choice is kept per device.

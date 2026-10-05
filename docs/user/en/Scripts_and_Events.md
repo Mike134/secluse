@@ -1,10 +1,10 @@
 # Scripts and Events
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-04
 
 Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.
 
-- **Writing scripts:** **Scripts** in the sidebar.
+- **Writing scripts:** open **Scripts** <img src="../images/icons/Scripts.png" alt="" width="22" align="absmiddle"> in the sidebar.
 - **Running them:** bind a script to an event in **Settings → Automation** (see
   [Binding a script](#binding-a-script)).
 - Scripts and their bindings reach every device.
@@ -90,10 +90,10 @@ the same permissions as any other program there.
   not an error.
 
 ## Binding a script
-
-- **Manage events** (**Settings → Automation**): for one table. Choose the table, then the
+In Settings → Automation
+- **Manage events**: for one table. Choose the table, then the
   event; for **Field changed** also the field, and for **Button clicked** the button field.
-- **Scheduled events** (**Settings → Automation**): not tied to a table.
+- **Scheduled events**: not tied to a table.
   - **When Secluse opens** (`app_launch`), or
   - **A repeating schedule:** every N minutes, hours, days or weeks (at least 5 minutes),
     optionally from a starting date and time (for example *every day starting at 8:00*).

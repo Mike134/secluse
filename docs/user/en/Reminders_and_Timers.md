@@ -1,5 +1,5 @@
 # Reminders and Timers
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-04
 
 ## Recurring reminders
 
@@ -116,7 +116,3 @@ record, without a history of each session.
   **Carry value forward when copying** on the Timer field.
 - An existing field can't be changed into a Timer; add a new Timer field instead.
 
-### Timers made with buttons and scripts
-
-Before the Timer field existed, a timer could be built from two date and number fields and two
-button scripts. Timers built that way keep working. For new tables, use the Timer field.

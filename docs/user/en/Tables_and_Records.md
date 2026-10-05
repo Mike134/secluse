@@ -197,7 +197,7 @@ spreadsheet-style, plus any List, Kanban or Calendar views you add (see [Views](
 
 ## Adding a record
 
-**Add Record** (<img src="../images/new_record.png" alt="" width="16"> in the title bar of the grid, a List or a Kanban view) opens a blank
+**Add Record** (<img src="../images/new_record.png" alt="" width="22" align="absmiddle"> in the title bar of the grid, a List or a Kanban view) opens a blank
 [form](Forms.md). Fill it in and leave the form: it saves itself. Fields with a **Default
 value** start filled in (see [Field options](Field_Types.md#field-options)).
 
@@ -206,7 +206,7 @@ Many records at once can be brought in from a CSV file (see
 
 ## Copying a record
 
-**Copy Record** <img src="../images/icons/Copy_Record.png" alt="" width="16"> opens a new form filled in from an existing record: in the grid, copies the selected row; in List and Kanban views, each record has its own copy icon.
+**Copy Record** <img src="../images/icons/Copy_Record.png" alt="" width="22" align="absmiddle"> opens a new form filled in from an existing record: in the grid, copies the selected row; in List and Kanban views, each record has its own copy icon.
 Change what's different and leave the form to create the copy.
 
 Fields with **Carry value forward when copying** turned off start empty, or at their default
@@ -214,7 +214,7 @@ Fields with **Carry value forward when copying** turned off start empty, or at t
 
 ## Editing a record
 
-- **In its form:** open the record (in the grid, the **Open form** <img src="../images/icons/Open_Form.png" alt="" width="16"> icon at the end of its
+- **In its form:** open the record (in the grid, the **Open form** <img src="../images/icons/Open_Form.png" alt="" width="22" align="absmiddle"> icon at the end of its
   row; in a List, Kanban or Calendar view, or a Search result, tap or click it). Changes are
   saved when you leave the form, and **Cancel** throws them away. See [Forms](Forms.md).
 - **In the grid:** click a cell to select it, click again (or double-click) to edit.
@@ -224,7 +224,7 @@ Fields with **Carry value forward when copying** turned off start empty, or at t
 ## Deleting a record
 
 - **From the grid:** the trash can at the start of the record's row.
-- **From the form:** **Delete Record** <img src="../images/icons/Delete_Record.png" alt="" width="16">, the trash can at the right of the form's title bar.
+- **From the form:** **Delete Record** <img src="../images/icons/Delete_Record.png" alt="" width="22" align="absmiddle">, the trash can at the right of the form's title bar.
   Every view opens the form, so this works from anywhere.
 
 Both ask first. **A parent with children** follows its children's *Belongs to* choice:

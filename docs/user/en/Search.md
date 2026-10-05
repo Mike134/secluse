@@ -1,7 +1,7 @@
 # Search
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-04
 
-**Search** in the sidebar looks through the text fields of every table at once. Results are
+**Search** <img src="../images/icons/Search.png" alt="" width="22" > in the sidebar looks through the text fields of every table at once. Results are
 grouped by table, with the matching words highlighted; click or tap a result to open that
 record.
 

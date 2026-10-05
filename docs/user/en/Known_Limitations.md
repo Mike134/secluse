@@ -1,5 +1,5 @@
 # Known Limitations
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-04
 
 Things Secluse doesn't do, or does differently, so you know before you look for them.
 
@@ -16,8 +16,6 @@ Things Secluse doesn't do, or does differently, so you know before you look for 
   never directly with each other.
 - **One hub per group of devices, on a Windows PC.** Android can't run the hub.
 - **No Apple devices.** Secluse runs on Windows 11 and Android 10 or later.
-- **Grid arrangements are per device:** column width, order, sort, filter, frozen and hidden
-  columns. Views and Filter Sets are shared.
 - **A Filter Set saves only filter conditions,** not sort order or column layout.
 
 ## Fields
@@ -29,21 +27,13 @@ Things Secluse doesn't do, or does differently, so you know before you look for 
   a phone's GPS, and without altitude. Its fields,
   and the optional *Map Location* field, are recognized by their names: renaming one stops the
   button appearing.
-- **A CSV import that creates a new table** offers plain field types only. Add fields that link to
-  other tables afterward, in **Manage fields**.
-- **Suggestions while typing** can be picked with the keyboard in the form; in the grid, click
-  them.
 
 ## Scripts
 
 - **On Windows, a scheduled script can run up to about a minute late;** Android runs them to the
   second.
-- **`new Date()` in a script doesn't give the right local time.** Use `localTime()` instead (see
-  [Scripts and Events](Scripts_and_Events.md)).
 - **The script editor colors your code but doesn't suggest Secluse's commands;** this guide is
   the reference.
 - **Editing a cell in the grid runs its *Field changed* scripts even if the value didn't change;**
   the form only runs them for real changes.
-- **Some Android phones don't show the status-bar alarm icon** while a scheduled event is set.
-  Scheduled scripts still run.
 - **Windows notifications from Secluse can't be listed or dismissed** by the app itself.

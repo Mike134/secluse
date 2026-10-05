@@ -17,7 +17,7 @@ Open **Filters** from a column's menu. Build one or more conditions with **Add F
 - **Not equals** is right after Equals in the type list.
 - **Is Empty** and **Is Not Empty** need no value: leave the value box blank. For example,
   *Received Date* **Is Empty** shows only the records with no received date yet.
-- A column with a filter shows a small filter icon <img src="../images/icons/Filter_Set.png" alt="" width="16"> next to its title. It's only an indicator;
+- A column with a filter shows a small filter icon <img src="../images/icons/Filter_Set.png" alt="" width="22" align="absmiddle"> next to its title. It's only an indicator;
   change the filter through the column's menu.
 
 ## Date words
@@ -43,8 +43,10 @@ button on the view bar above the grid, and can be used by List, Kanban and Calen
 **Filters**, then **Save as Filter Set…** with the **same name** (capitals don't matter). It's
 updated in place, and every view using it follows. A different name creates a new Filter Set.
 
+**To reorder, rename or delete Filter Sets:** use **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> on the view bar. Filter Sets have their own section there; drag them into the order you want their buttons to appear.
+
 **Using a Filter Set in other views:**
-- **List and Kanban:** once a table has at least one Filter Set, **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="16"> has a **Filter** choice: **None** (every record) or one of the table's Filter Sets. The
+- **List and Kanban:** once a table has at least one Filter Set, **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> has a **Filter** choice: **None** (every record) or one of the table's Filter Sets. The
   choice belongs to the view and reaches every device, so an *Active items* view and an *All
   items* view of the same table each keep their own filter.
 - **Calendar:** under each table in **Lists**, choose **None** or a Filter Set; this is kept *per

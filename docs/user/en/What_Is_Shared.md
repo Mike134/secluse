@@ -1,5 +1,5 @@
 # What Is Shared and What Is Not
-Last Reviewed: 2026-10-03
+Last Reviewed: 2026-10-04
 
 With a hub, some things you set up reach all your devices, and some stay on the device where you
 set them. **Rule of thumb:** anything about *your data and how it's organised* is shared;

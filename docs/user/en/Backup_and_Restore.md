@@ -1,16 +1,14 @@
 # Backup and Restore
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-04
 
 ## Who backs up
 
-- **With a hub, the Hub does.** The hub holds every device's changes; a device's own backup
+- **With a hub, the Hub does the backups.** The hub holds every device's changes; a device's own backup
   would only hold what that device knew. On a device paired with a hub, the backup and restore
   controls are switched off, with the note *"This device syncs with a hub; backups and
   restores happen on the Hub"*, and **Take the hub's data…** is offered instead.
 - **A device on its own** (no hub) makes its own backups and restores with the controls below.
-
-Every backup is a complete copy of the data, not just the changes, so restoring only ever
-needs one file.
+Every backup is a complete copy of the data, not just the changes, so restoring only ever needs one file. *There are no incremental backups.* To save part of your data, use [Export to CSV](Import_and_Export.md#export-to-csv): it saves one table, as the grid shows it, and isn't a backup (bring it back with Import from CSV).
 
 ## Backups on the Hub
 

@@ -1,90 +1,25 @@
 # Hub and Sync
-Last Reviewed: 2026-10-03
+Last Reviewed: 2026-10-04
 
-To keep several devices in step, one Windows PC runs **Secluse Hub**. Every device, including
-Secluse on the Hub PC itself, connects to it over your home network, and changes travel
-between devices through it, encrypted. A single device doesn't need a hub.
+Keeping several devices in sync takes two programs:
+- **Secluse**, the app you use on each device (Windows and Android).
+- **Secluse Hub** (the hub), which runs on one Windows PC. It keeps a shared copy of your data,
+  and every device, including Secluse on the Hub PC itself, connects to it over your home
+  network. Changes travel between devices through the hub, encrypted.
 
-## The hub
+A single device doesn't need a hub.
+
+## How it works
 
 - The hub keeps its own complete copy of your data, so devices don't need to be on at the
   same time: each one catches up with the hub whenever it can reach it.
 - **If the hub can't be reached** (the PC is off, or a device is away from home), nothing
   breaks: each device keeps working and keeps its changes, and everything catches up by itself
   once the hub is reachable again.
-- **Put the Hub on the PC that's on your home network the most.**
-- **If the hub server stops unexpectedly,** the Hub app restarts it. After 5 failed restarts in
-  a row it stops trying and shows a message (see [Alerts](#the-secluse-hub-app)).
 - **Only one hub per group of devices,** on a Windows PC. Android can't run the hub.
+- **Put the hub on the PC that's on your home network the most.**
 
-## Pairing a device
-
-A device only syncs with a hub it has been **paired** with; the hub refuses everything else.
-
-1. On the Hub PC, open Secluse Hub and choose **Pair a device**. It shows a **6-digit code**,
-   the hub's **address** (for example `192.168.1.50:1340`) and a **QR code**. The code works
-   once and expires after 5 minutes (**New code** makes another).
-2. On the device: **Settings → Hub and sync → Pair with a hub…** (or **Connect to a hub…** on
-   a new install's first screen). On Android you can **Scan the QR code**; otherwise type the
-   address and the code, then **Pair**.
-3. When it says **Paired with the hub**, close and reopen Secluse. The Hub lists the device
-   under **Paired devices**.
-
-**What happens to the device's data:**
-- **The first device fills the hub.** If the hub is empty, the device's tables become the
-  hub's data.
-- **Every later device takes the hub's data.** If the hub already has data, Secluse asks:
-  **Use the hub's data…** replaces what's on this device with a copy of the hub's (a safety
-  copy of this device's data is saved first); **Don't join** leaves the device as it was, on
-  its own. Two separate sets of data are never mixed. The change happens the next time
-  Secluse opens. Pictures come from the hub as they're needed, and **Undo last restore** puts
-  the device's previous data back.
-
-**Good to know:**
-- A mistyped code is caught before anything is sent. After 5 wrong tries the hub drops that
-  code; start again with **Pair a device**.
-- **Settings → Hub and sync** shows which hub a device uses. **Leave this hub** makes the
-  device work on its own again (nothing on it is deleted); **Pair again…** re-pairs it, for
-  example after the Hub was reinstalled.
-- **Remove**, next to a device in the Hub's **Paired devices** list, stops that device syncing
-  at once, until it's paired again.
-
-**If a device's data looks wrong:** **Settings → Backup and restore → Take the hub's data…**
-replaces it with the hub's. Anything on it that hadn't reached the hub yet is kept in the
-safety copy saved first. The same choice appears on the **Restore required** screen (see
-[Backup and Restore](Backup_and_Restore.md)).
-
-## The Secluse Hub app
-
-Installed by the Secluse installer (the *Secluse Hub* part). With **Start the Hub when I sign
-in to Windows** on, it starts at sign-in and waits in the system tray.
-
-- **Tray icon:** click it to open the window; right-click for **Open**, **Restart hub server**
-  and **Quit Hub**. Closing the window only hides it. **Quit Hub** closes the app but leaves
-  the hub server running; opening the Hub again reconnects to it. Opening the Hub a second
-  time just brings its window forward.
-- **Status:** whether the hub is running, its port, how long it's been up, the size of its
-  data and its **Restore ID**, with **Start**, **Stop** and **Restart**. **Change port** moves
-  it from the default 1340; Windows Firewall must allow the new port, and paired devices need
-  **Pair again** afterwards.
-- **Paired devices:** every device allowed to sync, when it was paired and last connected,
-  with **Remove**, and **Pair a device**.
-- **Connected devices:** who is connected right now, by name.
-- **Log:** the hub's own log.
-- **Hub backups** and **Restore:** see [Backup and Restore](Backup_and_Restore.md).
-- **Windows setup:** **Start the Hub when I sign in to Windows**, and whether Windows Firewall
-  lets your other devices reach the hub. If not, **Allow through Windows Firewall** fixes it
-  after one Windows permission prompt (private networks only). If this PC's network is set to
-  **Public**, the card says so: Windows blocks other devices on a public network, so set your
-  home network to *Private* in Windows Settings.
-- **Alerts:** a Windows notification when the Hub can't keep its server running, or when a
-  device's background checks keep failing (at most once every 4 hours per problem). The card
-  lists current problems, turns the notifications on or off, and **Send test notification**
-  shows what one looks like. With **Start the Hub when I sign in to Windows** on, the Hub is
-  back at the next sign-in if its app was closed.
-- **About and updates**, **User Guide** and **Open-source licences**, as in the app.
-
-## How sync behaves
+### How sync behaves
 
 - **Changes merge field by field.** Two devices changing *different* fields of the same record,
   even while offline, merge cleanly.
@@ -114,18 +49,91 @@ A VPN can only pause sync; it never puts data at risk.
   settings). While that's on, no device can reach the hub. Check that setting if you use a VPN
   on the Hub PC.
 
-## What syncs and what stays on one device
+### What syncs and what stays on one device
 
 Some things reach every device and some stay on the device where you set them: see
 [What Is Shared and What Is Not](What_Is_Shared.md).
 
 **Not synced at all:** the search index, the hub pairing, cached pictures, backup files and
-restore safety copies, and the Hub's own settings.
+restore safety copies, and Secluse Hub's own settings.
 
 **Rule of thumb:** anything about *your data and how it's organised* is shared; anything about
 *how this screen looks or what this device does* is per device.
 
-## Data maintenance
+## Pairing a device
+
+A device only syncs with a hub it has been **paired** with; the hub refuses everything else.
+Pairing is the one task that uses both programs.
+
+1. **On the Hub PC,** open Secluse Hub and choose **Pair a device**. It shows a **6-digit
+   code**, the hub's **address** (for example `192.168.1.50:1340`) and a **QR code**. The code
+   works once and expires after 5 minutes (**New code** makes another).
+2. **On the device,** in Secluse: **Settings → Hub and sync → Pair with a hub…** (or **Connect
+   to a hub…** on a new install's first screen). On Android you can **Scan the QR code**;
+   otherwise type the address and the code, then **Pair**.
+3. When it says **Paired with the hub**, close and reopen Secluse. Secluse Hub lists the device
+   under **Paired devices**.
+
+**What happens to the device's data:**
+- **The first device fills the hub.** If the hub is empty, the device's tables become the
+  hub's data.
+- **Every later device takes the hub's data.** If the hub already has data, Secluse asks:
+  **Use the hub's data…** replaces what's on this device with a copy of the hub's (a safety
+  copy of this device's data is saved first); **Don't join** leaves the device as it was, on
+  its own. Two separate sets of data are never mixed. The change happens the next time
+  Secluse opens. Pictures come from the hub as they're needed, and **Undo last restore** puts
+  the device's previous data back.
+
+**A mistyped code** is caught before anything is sent. After 5 wrong tries the hub drops that
+code; start again at **Pair a device**.
+
+## In Secluse Hub (on the Hub PC)
+
+Secluse Hub is installed by the Secluse installer (the *Secluse Hub* part). With **Start the
+Hub when I sign in to Windows** on, it starts at sign-in and waits in the system tray. It runs
+the **hub server**, the background process devices actually connect to.
+
+- **Tray icon:** <img src="../images/icons/Secluse_Hub.png" alt="" width="22" align="absmiddle">  click it to open the window; right-click for **Open**, **Restart hub server**
+  and **Quit Hub**. Closing the window only hides it. **Quit Hub** closes Secluse Hub but
+  leaves the hub server running; opening Secluse Hub again reconnects to it. Opening it a
+  second time just brings its window forward.
+- **Status:** whether the hub server is running, its port, how long it's been up, the size of
+  its data and its **Restore ID**, with **Start**, **Stop** and **Restart**. **Change port**
+  moves it from the default 1340; Windows Firewall must allow the new port, and paired devices
+  need **Pair again** afterwards.
+- **Paired devices:** every device allowed to sync, when it was paired and last connected, and
+  **Pair a device**. **Remove** stops that device syncing at once, until it's paired again.
+- **Connected devices:** who is connected right now, by name.
+- **Log:** the hub's own log.
+- **Hub backups** and **Restore:** see [Backup and Restore](Backup_and_Restore.md).
+- **Windows setup:** **Start the Hub when I sign in to Windows**, and whether Windows Firewall
+  lets your other devices reach the hub. If not, **Allow through Windows Firewall** fixes it
+  after one Windows permission prompt (private networks only). If this PC's network is set to
+  **Public**, the card says so: Windows blocks other devices on a public network, so set your
+  home network to *Private* in Windows Settings.
+- **Alerts:** if the hub server stops unexpectedly, Secluse Hub restarts it; after 5 failed
+  restarts in a row it stops trying. You get a Windows notification when that happens, or when
+  a device's background checks keep failing (at most once every 4 hours per problem). The card
+  lists current problems, turns the notifications on or off, and **Send test notification**
+  shows what one looks like. With **Start the Hub when I sign in to Windows** on, Secluse Hub
+  is back at the next sign-in if it was closed.
+- **About and updates**, **User Guide** and **Open-source licences**, as in Secluse.
+
+## In Secluse (on each device)
+
+### Settings → Hub and sync
+
+Shows which hub this device uses.
+- **Leave this hub** makes the device work on its own again (nothing on it is deleted).
+- **Pair again…** re-pairs it, for example after Secluse Hub was reinstalled.
+
+### If a device's data looks wrong
+
+**Settings → Backup and restore → Take the hub's data…** replaces it with the hub's. Anything
+on it that hadn't reached the hub yet is kept in the safety copy saved first. The same choice
+appears on the **Restore required** screen (see [Backup and Restore](Backup_and_Restore.md)).
+
+### Data maintenance
 
 **Settings → Maintenance → Data maintenance** shows how much old information could be cleaned
 out safely, and does it when you ask. Nothing is deleted until you press **Purge now**.
@@ -138,7 +146,8 @@ out safely, and does it when you ask. Nothing is deleted until you press **Purge
   stuck on a change, no backup exists, or the hub can't be reached.
 - **Hub backups:** the last hub backup and the oldest one kept.
 - **Devices:** every device that has used the data, with its last full sync, last backup and
-  progress. **Retire** a device you no longer use, so it stops holding things back (on every
+  progress. A device records its "last full sync" when it connects to the hub (at most every
+  10 minutes). **Retire** a device you no longer use, so it stops holding things back (on every
   device); **Bring back** undoes it, and should be done before that device connects again. The
   hub can't be retired.
 - **Purge now** permanently removes what the cards say is safe to remove. It asks first and
@@ -146,6 +155,3 @@ out safely, and does it when you ask. Nothing is deleted until you press **Purge
   hub apply it themselves the next time they're open and connected, then compact their data
   file to free the space. **Recent purges** shows what each device reported. A deleted table or
   field that can still be restored is never purged.
-
-Each device records its "last full sync" when it connects to the hub (at most every 10
-minutes).

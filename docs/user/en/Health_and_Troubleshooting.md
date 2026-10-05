@@ -1,5 +1,5 @@
 # Health and Troubleshooting
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-04
 
 ## The Health screen
 

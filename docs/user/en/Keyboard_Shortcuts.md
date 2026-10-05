@@ -1,5 +1,5 @@
 # Keyboard Shortcuts
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-10-04
 
 ## In the grid (Windows)
 
@@ -8,7 +8,8 @@ Last Reviewed: 2026-09-28
 | Arrow keys | Move to the next cell |
 | Shift + arrow keys | Extend the selection |
 | Tab / Shift + Tab | Next / previous cell |
-| Enter | Finish editing, or move down |
+| Enter | Finish editing, or move down; on a group's row, expand or collapse it |
+| Shift + Enter | Finish editing, or move up |
 | Escape | Cancel editing |
 | F2 | Edit the selected cell |
 | F3 | Go to that column's filter |
@@ -17,6 +18,7 @@ Last Reviewed: 2026-09-28
 | Ctrl + Home / Ctrl + End | First / last cell of the grid |
 | Shift + Home / End (with Ctrl) | Extend the selection to that edge |
 | Page Up / Page Down | Up / down a page |
+| Shift + Page Up / Page Down | Extend the selection by a page |
 | Ctrl + C | Copy the selected cells |
 | Ctrl + V | Paste into the selected cells |
 | Ctrl + A | Select everything |

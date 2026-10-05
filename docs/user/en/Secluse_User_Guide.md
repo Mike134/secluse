@@ -1,7 +1,7 @@
 # Secluse User Guide
-Last Reviewed: 2026-10-01
+Last Reviewed: 2026-10-04
 
-<img src="../images/secluse_icon_flat.png" alt="" width="24"> Secluse is a local-first database app for Windows and Android: you design your own tables, views and scripts, and your devices sync in real time over your home network through a small hub on your own PC.
+<img src="../images/secluse_icon_flat.png" alt="" width="22"> Secluse is a local-first database app for Windows and Android: you design your own tables, views and scripts, and your devices sync in real time over your home network through a small hub on your own PC.
 
 - **Private by design.** No account, no cloud, no analytics.
 - **Your data stays on your devices,** and travels only within your own network, encrypted.
