@@ -25,24 +25,21 @@ an error.
 ```javascript
 // The record the script was started from (a form, a button or a record event);
 // null for a scheduled script, or a button with no record.
-record.get('field_name')        // read a field (its internal name, not its label)
-record.set('field_name', value) // change a field
+record.get('Field Name')        // read a field
+record.set('Field Name', value) // change a field
 record.save()                   // save the changes
 record.delete()                 // delete the record, as the grid's trash can does
 record.fields()                 // the fields to copy into a new record, as an object:
                                 //   skips fields with "Carry value forward" turned off; includes id
 record.fields({all: true})      // every field
-record.nextOccurrence('start_field', 'timeframe_field', 'when_field', 'end_field')
+record.nextOccurrence('Start', 'Timeframe', 'When', 'End')
                                 // {start, end} of the next occurrence, or null if there isn't one;
-                                //   end_field is optional (see Reminders and Timers)
+                                //   the End field is optional (see Reminders and Timers)
 
-// Any table, by the name shown in the sidebar or its internal name.
-`table('Table Name')`     // finds a table by the name you see in the sidebar, ignoring capitals. If
-two tables have the same name (possible when two devices create it while apart), the script
-stops with *"More than one table is called …"*: rename one of them in **Manage tables**.
-table('Table Name').all()              // every record
-table('Table Name').find({field: v})   // records whose fields equal these values
-table('Table Name').create({field: v}) // add a record (saved when the script finishes)
+// Any table, by the name shown in the sidebar.
+table('Table Name').all()                // every record, as objects
+table('Table Name').find({Status: 'open'}) // records whose fields equal these values
+table('Table Name').create({Name: 'x'})  // add a record (saved when the script finishes)
 
 notify('message')              // a message on screen, or a Windows/Android notification
                                //   when Secluse is in the background
@@ -57,6 +54,33 @@ localTime.iso()                // the same moment as "YYYY-MM-DD HH:MM:SS"
 readFileFirstLine('C:\\some\\path.txt')          // a file's first line
 readFileLines('C:\\some\\path.txt', 5)           // its first 5 lines, as an array (0 = all)
 writeFile('C:\\some\\path.txt', 'one\ntwo')      // replace a file's contents
+```
+
+### Tables and fields by name
+
+- **Tables and fields are named the way you named them:** the table's name in the sidebar,
+  and each field's name on the form. Capitals and spaces around the name don't matter:
+  `record.get('last modified')` reads *Last Modified*.
+- **Records come back as objects with a property per field,** named the same way, plus `id`,
+  the record's number. For a name with a space in it, use brackets:
+  `rows[0]['Last Modified']`, or `rows[0].Status` for one without.
+- **Dropdowns read and write the text you see,** not a hidden number:
+  `record.get('Status')` gives `'closed'`, and `record.set('Status', 'open')` picks *open*
+  (capitals don't matter). The same goes for `find()` and `create()`. A value that isn't one of
+  the dropdown's choices stops the script with *"… isn't one of the choices for …"*.
+- **Fields that link to other records** (*Belongs to*, *Link to several records*) hold the
+  linked record's `id` (or a list of them).
+- **A name that doesn't exist** stops the script with *"This table has no field called …"*
+  (or *"No table named … found"*). Names are unique within a table and among tables, so a
+  name always means one thing. If two devices create the same name while apart, the script
+  stops with *"More than one … is called …"* instead of guessing: rename one, and Health
+  warns about it until then.
+
+**Example:** stamp the time every time a record is saved, from a **Record saved** binding:
+
+```javascript
+record.set('Last Modified', localTime.iso());
+record.save();
 ```
 
 **Use `localTime()` for the current time,** never `new Date()` or `Date.now()`: the script

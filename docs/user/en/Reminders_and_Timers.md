@@ -43,26 +43,24 @@ one occurrence without touching the others), add a **Button (runs a script)** fi
 this script to it (see [Scripts and Events](Scripts_and_Events.md)):
 
 ```javascript
-var next = record.nextOccurrence('start', 'timeframe', 'when_2', 'end_2');
+var next = record.nextOccurrence('Start', 'Timeframe', 'When', 'End');
 
 if (next === null) {
-  notify('No further occurrences for "' + record.get('description') + '".');
+  notify('No further occurrences for "' + record.get('Description') + '".');
 } else {
   var existing = table('Appointments').find({
-    description: record.get('description'),
-    start: next.start
+    Description: record.get('Description'),
+    Start: next.start
   });
 
   if (existing.length > 0) {
-    notify('Already exists: "' + record.get('description') + '" on ' + next.start + '.');
+    notify('Already exists: "' + record.get('Description') + '" on ' + next.start + '.');
   } else {
-    var noneStatus = table('status').find({status: 'none'});
-
     var copy = record.fields();
     delete copy.id;
-    copy.start = next.start;
-    copy.end_2 = next.end;
-    copy.status = noneStatus.length > 0 ? noneStatus[0].id : null;
+    copy.Start = next.start;
+    copy.End = next.end;
+    copy.Status = 'none';
 
     table('Appointments').create(copy);
     notify('Created next occurrence: ' + next.start);
@@ -71,10 +69,8 @@ if (next === null) {
 ```
 
 This example is for an *Appointments* table with the fields Description, Start, Timeframe,
-When, End and Status, and a *Status* table with a "none" record. Change the table and field
-names to yours, using each field's **internal name** (shown in **Manage fields**). A name that
-Secluse also uses for itself gets a number added, which is why *When* and *End* are `when_2`
-and `end_2` here: check yours.
+When, End and Status, where Status is a dropdown with a *none* choice. Change the table and
+field names to yours, as they appear on the form.
 
 Pressing the button:
 - creates a new record with Start (and End, if there is one) moved to the next occurrence,
@@ -103,8 +99,8 @@ record, without a history of each session.
 - **In the grid:** the total, with a play/stop button.
 - **It keeps running while Secluse is closed.** Stopping adds the time since it started.
 - **It's stored in minutes,** so formulas, column footers and linked-record calculations can
-  use it like any number. For hours, add a formula field `ROUND({time_spent} / 60, 2)` (with
-  your field's internal name).
+  use it like any number. For hours, add a formula field `ROUND({Time Spent} / 60, 2)`, with
+  your Timer field's name (see [Formulas](Field_Types.md#formulas)).
 - **Reset:** the circular arrow next to Start/Stop in the form sets the total back to 0, and
   stops the timer if it's running (it asks first). It works on a saved record, in the form
   only.

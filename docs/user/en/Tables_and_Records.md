@@ -60,6 +60,9 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
   as numbers (1, 2 … 10).
 - **Calendar field** and **Calendar title:** (*will only present if the table has Date or Date/Time field*) let's you select the date field that determines the calendar date and the field used for the entry in the calendar.
   [Calendar](Views.md#calendar).
+- **Capture the location when a new record opens:** (*only for a table with the four location
+  fields*) fills them as soon as a new record or a copy opens, as **Capture current location**
+  does (see [Location capture](Field_Types.md#location-capture)).
 - **Save as Template button:** keeps this table's design (its fields, not its records) as a template
   for new tables (see [Templates](Templates.md)).
 - **Delete button** deletes the table.(see [Deleting a table](#deleting-a-table-or-a-field)) 
@@ -91,6 +94,13 @@ PNG, JPG, WEBP, GIF and HEIC are accepted.
 - **Reorder** fields. This is the order of the form's fields, and of the grid's columns
   until you rearrange them on a device (each device keeps its own grid arrangement). To reorder the fields use the double drag bars at the right.
 - **Delete** a field: (see [Deleting a table or field](#deleting-a-table-or-a-field)).
+
+**Every field in a table needs its own name** (capitals and spaces around it don't count). No
+field can be called *id*, which Secluse uses for the record's number, and a name can't contain
+`{` or `}`, which formulas put around field names. Scripts and formulas find fields by these
+names (see [Scripts and Events](Scripts_and_Events.md#tables-and-fields-by-name) and
+[Formulas](Field_Types.md#formulas)). A deleted field can't be restored while another field
+has its name: rename that one first.
 
 ## Relating tables: parents and children
 

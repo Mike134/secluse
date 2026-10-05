@@ -69,17 +69,20 @@ See [When a parent is deleted](Tables_and_Records.md#when-a-parent-is-deleted).
 A **Calculated (formula)** field works out its value from other fields.
 
 - **Arithmetic:** `+ - * /` and parentheses.
-- **Joining text:** `||`, for example `{first} || ' ' || {last}`.
+- **Joining text:** `||`, for example `{First Name} || ' ' || {Last Name}`.
 - **Comparisons:** `= != < <= > >=`
 - **Functions:** `ROUND`, `IF`, `ABS`, `COALESCE`, `MIN`, `MAX`, `WEEKDAY`, `ELAPSED`.
-- **Refer to a field** with `{field_name}`, its internal name, shown in **Manage fields** (not
-  its label). Example: `IF({qty} = 0, 0, ROUND({total} / {qty}, 2))`.
+- **Refer to a field** by its name in braces, as it appears on the form: `{Quantity}`. Capitals
+  don't matter. Or tap the field under **Insert a field**. Example:
+  `IF({Quantity} = 0, 0, ROUND({Total} / {Quantity}, 2))`. Renaming a field later doesn't
+  break the formula: it shows the new name the next time you open it. A name the table doesn't
+  have is pointed out as you type.
 - **Result type:** Number or Text. A number result has a decimal-places setting.
 
-`WEEKDAY({field})` gives the day of the week of a date: `Mon` by default, or the full name with
-`WEEKDAY({field}, 'dddd')` (`Monday`).
+`WEEKDAY({Start})` gives the day of the week of a date: `Mon` by default, or the full name with
+`WEEKDAY({Start}, 'dddd')` (`Monday`).
 
-`ELAPSED({start}, {end}, 'minutes')` gives the time from one date or date-and-time to another:
+`ELAPSED({Start}, {End}, 'minutes')` gives the time from one date or date-and-time to another:
 `'seconds'`, `'minutes'` (the default), `'hours'` or `'days'`. It's blank if either date is
 missing, and negative if the end is before the start.
 
@@ -110,6 +113,14 @@ If the table also has a text field named exactly **Map Location**, the button fi
 the street address, **on Android only**. That uses Android's location service, which may
 involve Google's servers; without a Map Location field, nothing leaves the phone. On Windows,
 Map Location is left as it is: type the address yourself if you want one.
+
+**To capture the location automatically,** turn on **Capture the location when a new record
+opens** for the table in **Manage tables**. A new record, or a copy made with **Copy Record**,
+then fills the location as soon as its form opens, without pressing the button. If the location
+can't be read, you get the same message as from the button, and the record saves as usual. The
+location alone doesn't count as a change: leaving an otherwise untouched new record still saves
+nothing. Turn off **Carry value forward when copying** on the location fields, so a copy whose
+capture fails is left empty rather than showing the previous record's place.
 
 The fields are recognized by their names: rename one, and the button disappears until the name
 matches again.
