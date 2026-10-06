@@ -97,7 +97,8 @@ shows nothing.
 
 A table with **Latitude**, **Longitude**, **Altitude** and **Accuracy** fields (added together
 with **Geo Location**) shows a **Capture current location** button on its form, right after
-them.
+them. Which fields they are is set in **Manage tables → Location fields**, so you can rename
+them, or use decimal fields you already have.
 
 - **On Android,** it fills all four from the phone's GPS.
 - **On Windows,** it fills them from the **Windows location service**, which works out where
@@ -115,12 +116,13 @@ involve Google's servers; without a Map Location field, nothing leaves the phone
 Map Location is left as it is: type the address yourself if you want one.
 
 **To capture the location automatically,** turn on **Capture the location when a new record
-opens** for the table in **Manage tables**. A new record, or a copy made with **Copy Record**,
+opens** in **Manage tables → Location fields**. A new record, or a copy made with **Copy Record**,
 then fills the location as soon as its form opens, without pressing the button. If the location
 can't be read, you get the same message as from the button, and the record saves as usual. The
 location alone doesn't count as a change: leaving an otherwise untouched new record still saves
 nothing. Turn off **Carry value forward when copying** on the location fields, so a copy whose
 capture fails is left empty rather than showing the previous record's place.
 
-The fields are recognized by their names: rename one, and the button disappears until the name
-matches again.
+**Which fields are which:** fields added with **Geo Location** are set up already. For other
+fields, choose them in **Manage tables → Location fields** (Latitude, Longitude, Altitude,
+Accuracy and, optionally, Map Location). Until you do, fields with exactly these names are used.

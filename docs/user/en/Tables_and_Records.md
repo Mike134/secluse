@@ -60,9 +60,14 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
   as numbers (1, 2 … 10).
 - **Calendar field** and **Calendar title:** (*will only present if the table has Date or Date/Time field*) let's you select the date field that determines the calendar date and the field used for the entry in the calendar.
   [Calendar](Views.md#calendar).
-- **Capture the location when a new record opens:** (*only for a table with the four location
-  fields*) fills them as soon as a new record or a copy opens, as **Capture current location**
-  does (see [Location capture](Field_Types.md#location-capture)).
+- **Recurring reminders:** which fields are Start, Timeframe, When and Notify (and,
+  optionally, Remind and Remind Unit), for reminders and the When picker (see
+  [Recurring reminders](Reminders_and_Timers.md#recurring-reminders)). Once chosen, renaming
+  them doesn't matter.
+- **Location fields:** which decimal fields are Latitude, Longitude, Altitude and Accuracy
+  (and, optionally, which text field is Map Location) for **Capture current location**, and
+  **Capture the location when a new record opens**, which fills them as soon as a new record or
+  a copy opens (see [Location capture](Field_Types.md#location-capture)).
 - **Duplicate table button:** makes a copy of the table, with or without its records (see
   [Duplicating a table](#duplicating-a-table)).
 - **Save as Template button:** keeps this table's design (its fields, not its records) as a template
@@ -180,6 +185,16 @@ keep these tidy for you in the way it does parents and children, so use it only 
 really are shared that way. *Show a value from a linked record* and *Calculate from linked
 records* work across it.
 
+**Only records with the same parent:** when the table and the one it links to both *Belong to*
+the same parent, the link field can offer only the records with the same parent. For example, a
+*Projects* table has two children, *Images* (photos taken while walking the job) and *Tasks*.
+Give Tasks a **Photos** field, *Link to several records* to Images, and tick **Only records with
+the same Projects**: each Task's Photos then lists only its own Project's Images, never another
+job's. Choose the Task's Project first; images it already links to always stay in the list.
+
+**Pictures:** when the linked table has a picture field, each choice shows its picture (in the
+form, and in the grid's picker). Tap a picture to see it larger.
+
 **For database users:** *Belongs to* is a foreign key on the child (one-to-many, seen from
 the parent). *Choose one* is a foreign key to a lookup table. *Link to several records* is
 many-to-many, stored as a list on the field itself.
@@ -250,7 +265,8 @@ Fields with **Carry value forward when copying** turned off start empty, or at t
   Dropdown cells edit with a dropdown; linked-record cells with a picker (the link icon in the
   cell). **Date** cells take a typed date (`2026-10-05`, or `2026-10-05 09:30` with a time) or
   a date word (*Today*, *Tomorrow*, *Today + 7*, *Now*), or use the calendar button in the
-  cell; press **Enter** or **Tab**, or click elsewhere, to save it. Something that isn't a date
+  cell; press **Enter** (which stays on the cell) or **Tab** (which moves to the next one), or click
+  elsewhere, to save it. Something that isn't a date
   is outlined in red and not saved; clearing the cell clears the date. Every grid edit is saved
   straight away.
 

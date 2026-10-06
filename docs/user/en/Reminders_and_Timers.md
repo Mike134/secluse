@@ -3,8 +3,9 @@ Last Reviewed: 2026-10-04
 
 ## Recurring reminders
 
-A table gets recurring reminders automatically when it has all four of these fields, found by
-their names:
+A table gets recurring reminders when it has these four fields. Choose which fields they are in
+**Manage tables → Recurring reminders** (once chosen, renaming them doesn't matter); a table
+that hasn't had them chosen uses the fields with exactly these names:
 
 - **Start** (Date & time): when the first occurrence is.
 - **Timeframe** (a dropdown or fixed list): `Hourly`, `Daily`, `Weekly`, `Monthly`, `Yearly` or
@@ -108,6 +109,9 @@ record, without a history of each session.
 - **A hidden companion field**, *<name> (timer started)*, remembers when a running timer
   started. It never appears in the form, grid or views. **Manage fields** lists it: leave it
   alone, because deleting it stops the timer working.
+- **In a script:** the Timer field holds the total in minutes, and *<name> (timer started)* holds
+  when it started (`YYYY-MM-DD HH:MM:SS`, local time), or nothing when it's stopped. To stop it
+  from a script, add the minutes since that moment to the total and set the companion to `null`.
 - To have **Copy Record** or a *next occurrence* script start the timer at zero, turn off
   **Carry value forward when copying** on the Timer field.
 - An existing field can't be changed into a Timer; add a new Timer field instead.

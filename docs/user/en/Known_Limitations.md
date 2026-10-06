@@ -24,9 +24,7 @@ Things Secluse doesn't do, or does differently, so you know before you look for 
 - **The barcode Scan button** is on the Android form only.
 - **Capture current location** fills the street address (*Map Location*) on Android only. On
   Windows it fills the four number fields from the Windows location service, less exactly than
-  a phone's GPS, and without altitude. Its fields,
-  and the optional *Map Location* field, are recognized by their names: renaming one stops the
-  button appearing.
+  a phone's GPS, and without altitude.
 
 ## Scripts
 
