@@ -28,12 +28,35 @@ again (or double-click) to edit it; every grid edit is saved straight away (see
 - **The toolbar** has **Import from CSV** <img src="../images/icons/Import_from_CSV.png" alt="" width="22" align="absmiddle"> and **Export to CSV** <img src="../images/icons/Export_to_CSV.png" alt="" width="22" align="absmiddle"> (see
   [Import and Export](Import_and_Export.md)) and **Restore default view** <img src="../images/icons/Restore_Default_View.png" alt="" width="22" align="absmiddle">, which resets column
   widths, order, sort and filter on this device.
-- **The column menu** <img src="../images/icons/Column_Menu.png" alt="" width="22" align="absmiddle"> offers: resize, hide, freeze left
-  or right, sort, filter, **Group by this column**, **Wrap text**, **Set column footer…** (sum,
-  average, minimum, maximum or count), and, for dropdown columns, **Filter by value…**.
+### Arranging columns
 
-Column layout, sort, filter, grouping and footers are kept **per device**: arranging a grid on
-your PC doesn't change it on your phone. Keyboard shortcuts for the grid are in
+- **Sort:** click a column's title; click again to reverse, and once more to stop sorting
+  (**F4** on Windows does the same).
+- **Move a column:** drag its title left or right.
+- **Resize a column:** drag the right edge of its title. **Auto fit** in the column menu sizes
+  it to its contents.
+- **A column with a filter** shows a small filter icon next to its title (see
+  [Filters](Filters.md)).
+
+### The column menu
+
+The column menu <img src="../images/icons/Column_Menu.png" alt="" width="22" align="absmiddle"> at the right of each column's title offers:
+
+| Item | Does | Offered on |
+|---|---|---|
+| **Freeze to start** / **Freeze to end** / **Unfreeze** | Keeps the column in view at the left (or right) while the rest scrolls. | Every column |
+| **Auto fit** | Sizes the column to its contents. | Every column |
+| **Hide column** | Hides it on this device. **Set columns** brings it back. | Every column |
+| **Set columns** | A list of every column with a box to show or hide each. | Every column |
+| **Set filter** / **Reset filter** | Opens **Filters** for this column; **Reset filter** clears every filter (see [Filters](Filters.md)). | Every column |
+| **Wrap text** | Shows long values on several lines instead of cutting them off. | Text and number columns |
+| **Group by this column** / **Ungroup** | Groups the rows by this column's values, with a row per group you can expand or collapse; one column at a time. | Every column |
+| **Filter by value…** | Pick one of the dropdown's choices to show only those records. | Dropdowns |
+| **Set column footer…** | Adds a line under the column with its **Sum**, **Average**, **Min**, **Max** or **Count** (of the records showing, after any filter); **None** removes it. | Number, currency and percentage columns |
+| **Use Color** / **Stop using color** | Colors each row's text with the record's color: from a **Color** field, or from a dropdown whose list has a Color field (a *Status* list with a color per status, for example). | Color fields, and dropdowns |
+
+All of these are kept **per device**: arranging a grid on your PC doesn't change it on your
+phone. Keyboard shortcuts for the grid are in
 [Keyboard Shortcuts](Keyboard_Shortcuts.md).
 
 ## List

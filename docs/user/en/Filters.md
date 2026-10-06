@@ -14,6 +14,9 @@ Open **Filters** from a column's menu. Build one or more conditions with **Add F
   To match one of several values in a single condition, use the **Regex** type, for example
   `^(Appointment|Occasion|Holiday)$` (see [Using Regex](#using-regex-in-filters)).
 - **Dropdown columns** are filtered by the text you see, not by hidden ids.
+- **True/False columns** are filtered with **true** or **false**, or **1** or **0** (capitals
+  don't matter). An unticked box is false, so **Is Empty** never matches one: use **Equals
+  false**.
 - **Not equals** is right after Equals in the type list.
 - **Is Empty** and **Is Not Empty** need no value: leave the value box blank. For example,
   *Received Date* **Is Empty** shows only the records with no received date yet.

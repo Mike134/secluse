@@ -5,6 +5,9 @@ Scripts are small pieces of JavaScript that run when something happens in Seclus
 is saved, a button is pressed, a schedule comes round.
 
 - **Writing scripts:** open **Scripts** <img src="../images/icons/Scripts.png" alt="" width="22" align="absmiddle"> in the sidebar.
+- **Saving:** like a record's form, the editor saves when you leave it (the back arrow,
+  Android's back, or closing Secluse). **Cancel**, next to *Edit Script*, leaves without saving
+  after asking. A script needs a name before it can be saved.
 - **Running them:** bind a script to an event in **Settings → Automation** (see
   [Binding a script](#binding-a-script)).
 - Scripts and their bindings reach every device.
@@ -68,6 +71,12 @@ writeFile('C:\\some\\path.txt', 'one\ntwo')      // replace a file's contents
   `record.get('Status')` gives `'closed'`, and `record.set('Status', 'open')` picks *open*
   (capitals don't matter). The same goes for `find()` and `create()`. A value that isn't one of
   the dropdown's choices stops the script with *"… isn't one of the choices for …"*.
+- **True/False fields are real booleans:** `record.get('Paid')` is `true` or `false`, so
+  `if (record.get('Paid'))` works. `set()`, `find()` and `create()` take `true`/`false` (or
+  `1`/`0`).
+- **Calculated fields** (formulas, values shown from a linked record, totals from child or
+  linked records) read the same as in the grid, and `find()` can match them. A script can't
+  set one: Secluse works it out. After `record.set()`, reading a formula gives the new result.
 - **Fields that link to other records** (*Belongs to*, *Link to several records*) hold the
   linked record's `id` (or a list of them).
 - **A name that doesn't exist** stops the script with *"This table has no field called …"*

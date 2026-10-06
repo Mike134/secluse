@@ -17,7 +17,7 @@ their names:
 
   *When* isn't used for Hourly or Once. **For every other Friday:** Timeframe *Weekly*,
   Repeat every *2 weeks*, weekday *Friday*.
-- **Notify** (Yes/No): a record only reminds you when this is on.
+- **Notify** (True/False): a record only reminds you when this is on.
 
 Two optional fields set how early the reminder comes:
 

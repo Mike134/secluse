@@ -40,7 +40,7 @@ you didn't type anything into is never created. A copy is the exception: leaving
 even if you changed nothing, since making a copy is what you asked for.
 
 **A few things save straight away, without leaving the form:**
-- a field with **Save as soon as this changes** turned on (dropdowns and Yes/No; see
+- a field with **Save as soon as this changes** turned on (dropdowns and True/False; see
   [Field Types](Field_Types.md#field-options)), when you pick a new value;
 - a **Button** field, which saves your changes before its script runs, so the script sees
   them;
@@ -117,7 +117,7 @@ How each field type looks and works on the form (more about each in
 |---|---|
 | Text | Grows as you type. **Enter** adds a new line. With *Autocomplete suggestions* on (the default), it suggests values already used in this column, and stays on one line: see [the keyboard](#the-keyboard). |
 | Whole number, Decimal number, Currency, Percentage | A number box; Android shows the number keyboard. |
-| Yes/No | A switch. |
+| True/False | A switch. |
 | Date | Typed as `YYYY-MM-DD`, or **Set to today** and **Pick a date** (the two icons on the right). |
 | Date & time | Typed as `YYYY-MM-DD HH:MM`, or **Set to now** and **Pick a date and time**. |
 | Time (24-hour) | `HH:MM`, with a clock picker. |
@@ -162,8 +162,9 @@ add it in the child table and pick its parent.
 
 - **Tab** moves to the next field.
 - **Enter** adds a new line in a text field. Date and date-and-time fields stay on one line.
-- **Suggestions:** in a text field that offers them, the arrow keys highlight one, **Enter** or
-  **Tab** picks it, and **Escape** closes the list.
+- **Suggestions:** in a text field that offers them, the first line of the list is exactly what
+  you typed, so **Enter** or **Tab** keeps it. The down arrow moves to a suggestion, **Enter** or
+  **Tab** then picks it, and **Escape** closes the list.
 
 See also [Keyboard Shortcuts](Keyboard_Shortcuts.md).
 

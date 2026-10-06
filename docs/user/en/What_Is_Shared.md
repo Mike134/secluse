@@ -18,7 +18,7 @@ anything about *how this screen looks or what this device does* stays on the dev
 | Which sidebar groups are collapsed | Per device | |
 | The table open when you closed Secluse | Per device | Secluse opens it again next time. |
 | **Grid**: column widths, order, hidden and frozen columns, wrap | Per device | The column menu. **Restore default view** resets them on this device. |
-| **Grid**: sort, filter, grouping and column footers | Per device | The column menu. |
+| **Grid**: sort, filter, grouping, column footers and **Use Color** | Per device | The column menu. |
 | **Filter Sets** | Shared | The buttons on the view bar, and the filters List, Kanban and Calendar can use. |
 | **List and Kanban views** | Shared | Including a view's own Filter choice. |
 | The Calendar's **Lists** (which tables it shows) | Shared | |

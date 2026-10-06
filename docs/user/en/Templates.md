@@ -10,9 +10,9 @@ is an ordinary table: rename it, add or remove fields, and change anything you l
 | Template | Fields |
 |---|---|
 | **Contacts** | Name, Phone, Email, Address, Birthday (date), Notes |
-| **Books** | Title, Author, ISBN (barcode), Genre (Fiction, Non-fiction, Biography, Sci-Fi, Mystery, Other), Rating, Read (Yes/No), Notes |
-| **Movies** | Title, Director, Year, Genre (Action, Comedy, Drama, Sci-Fi, Horror, Documentary, Other), Rating, Watched (Yes/No), Notes |
-| **Expenses** | Description, Amount (currency), Date, Category (Food, Transport, Housing, Entertainment, Health, Other), Paid (Yes/No) |
+| **Books** | Title, Author, ISBN (barcode), Genre (Fiction, Non-fiction, Biography, Sci-Fi, Mystery, Other), Rating, Read (True/False), Notes |
+| **Movies** | Title, Director, Year, Genre (Action, Comedy, Drama, Sci-Fi, Horror, Documentary, Other), Rating, Watched (True/False), Notes |
+| **Expenses** | Description, Amount (currency), Date, Category (Food, Transport, Housing, Entertainment, Health, Other), Paid (True/False) |
 | **Subscriptions** | Name, Cost (currency), Renewal Period (Weekly, Monthly, Yearly), Next Renewal (date), Color |
 | **Journal** | Date, Title, Entry, Mood (Great, Good, Okay, Bad, Terrible) |
 | **Household Inventory** | Item, Location, Quantity, Value (currency), Barcode |

@@ -27,6 +27,7 @@ Last Reviewed: 2026-10-04
 
 - **Tab** moves to the next field, and the usual text-editing keys work in each field.
 - **Enter** adds a new line in a text field. Date, time and number fields stay on one line.
-- **Suggestions:** in a text field that offers suggestions, the arrow keys highlight one, and
-  **Enter** or **Tab** picks it; **Escape** closes the list. In the grid, pick a suggestion by
-  clicking it (the arrow keys move between cells there).
+- **Suggestions:** in a text field that offers suggestions, the first line of the list is
+  exactly what you typed, so **Enter** or **Tab** keeps it. The down arrow moves to a
+  suggestion, **Enter** or **Tab** then picks it; **Escape** closes the list. In the grid, pick
+  a suggestion by clicking it (the arrow keys move between cells there).

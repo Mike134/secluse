@@ -63,9 +63,28 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
 - **Capture the location when a new record opens:** (*only for a table with the four location
   fields*) fills them as soon as a new record or a copy opens, as **Capture current location**
   does (see [Location capture](Field_Types.md#location-capture)).
+- **Duplicate table button:** makes a copy of the table, with or without its records (see
+  [Duplicating a table](#duplicating-a-table)).
 - **Save as Template button:** keeps this table's design (its fields, not its records) as a template
   for new tables (see [Templates](Templates.md)).
 - **Delete button** deletes the table.(see [Deleting a table](#deleting-a-table-or-a-field)) 
+
+### Duplicating a table
+
+**Duplicate table**, next to a table in **Manage tables**, makes a new table that works like the
+original: give it a name, and tick **Copy the records** to bring them along.
+
+- **Copied:** every field with its type and options, the icon, description, **Sort by**, the
+  calendar settings, and the table's views and Filter Sets (as the copy's own: changing them
+  doesn't change the original's).
+- **With the records:** each record keeps its number (`id`), so links and child totals still
+  line up. **Pictures are left out:** add them to the copy if it needs them.
+- **Not copied:** script bindings (add them in **Settings → Automation** if the copy needs
+  them), and each device's own grid arrangement.
+- Dropdowns and links to other tables point at the same tables; a link from the table to
+  itself points at the copy.
+
+A copy is a good starting point for a variation, a test table, or an example to share.
 
 ### Table icons
 
@@ -229,7 +248,11 @@ Fields with **Carry value forward when copying** turned off start empty, or at t
   saved when you leave the form, and **Cancel** throws them away. See [Forms](Forms.md).
 - **In the grid:** click a cell to select it, click again (or double-click) to edit.
   Dropdown cells edit with a dropdown; linked-record cells with a picker (the link icon in the
-  cell). Every grid edit is saved straight away.
+  cell). **Date** cells take a typed date (`2026-10-05`, or `2026-10-05 09:30` with a time) or
+  a date word (*Today*, *Tomorrow*, *Today + 7*, *Now*), or use the calendar button in the
+  cell; press **Enter** or **Tab**, or click elsewhere, to save it. Something that isn't a date
+  is outlined in red and not saved; clearing the cell clears the date. Every grid edit is saved
+  straight away.
 
 ## Deleting a record
 
