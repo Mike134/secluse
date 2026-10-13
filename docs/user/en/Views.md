@@ -31,7 +31,8 @@ again (or double-click) to edit it; every grid edit is saved straight away (see
 ### Arranging columns
 
 - **Sort:** click a column's title; click again to reverse, and once more to stop sorting
-  (**F4** on Windows does the same).
+  (**F4** on Windows does the same). Text sorts ignoring capitals, so *apple* comes before *Banana*;
+  numbers sort by value.
 - **Move a column:** drag its title left or right.
 - **Resize a column:** drag the right edge of its title. **Auto fit** in the column menu sizes
   it to its contents.

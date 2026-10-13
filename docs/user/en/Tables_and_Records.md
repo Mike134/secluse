@@ -84,6 +84,8 @@ original: give it a name, and tick **Copy the records** to bring them along.
   doesn't change the original's).
 - **With the records:** each record keeps its number (`id`), so links and child totals still
   line up. **Pictures are left out:** add them to the copy if it needs them.
+  A record that left a *required* field empty (from before it was required) gets that
+  field's default in the copy.
 - **Not copied:** script bindings (add them in **Settings → Automation** if the copy needs
   them), and each device's own grid arrangement.
 - Dropdowns and links to other tables point at the same tables; a link from the table to
@@ -175,6 +177,40 @@ meant for **reference lists**: a *Status*, *Category* or *Priority* table that m
 share. Use it when the other table is a list of choices, and **Belongs to** when the records
 really belong to a parent. Only *Belongs to* lists a parent's children in its form and allows
 *Calculate from child records*.
+
+### Offering only some choices
+
+A reference list grows old: an *Event Type* you no longer use can't simply be deleted, because
+older Agenda items still use it. Instead, **retire** it, and let each dropdown offer only the
+choices that are still current. The same works for any list, and for *Belongs to* and *Link to
+several records* fields.
+
+**Setting it up, with Agenda's Event Type as the example:**
+1. **Give the list a way to tell current from retired.** Event Type has an **Active** field
+   (True/False); tick it for current types and untick it for retired ones.
+2. **Save a Filter Set on the list's own grid.** Open **Event Type**, open **Filters** from the
+   Active column's menu, add *Active* **Equals** `true`, and **Save as Filter Set…** with the
+   name *Active* (see [Filter Sets](Filters.md#filter-sets)). A list can have several Filter
+   Sets for different needs, such as *Active* or *Holidays only*.
+3. **Point the dropdown at it.** In **Manage fields**, choose **Agenda**, open its **Event Type**
+   field, and set **Offer only** (under *Which field to show*) to **Active**. Each dropdown
+   chooses for itself: another table's Event Type field can offer *All records*, or a different
+   Filter Set.
+
+**What changes, and what doesn't:**
+- **Choosing:** the dropdown, in the form and in the grid, offers only the records the Filter
+  Set lets through. To retire *Errand*, untick its Active box: it disappears from every
+  dropdown set to *Active*, on every device.
+- **Records that already use a retired choice keep it.** An old Agenda item still shows
+  *Errand* and can be saved unchanged; its dropdown includes *Errand* so the value isn't lost.
+  In the grid, a dropdown column also offers any value still used elsewhere in that table.
+- **Everything else still sees every value:** grid cells, List and Kanban cards, filters,
+  Search, Export to CSV and scripts.
+- **Kanban:** a column for a retired choice appears only while some record still uses it.
+- **Changing the Filter Set** (for example adding *Category* **Equals** `work`) changes every
+  dropdown that uses it. **Deleting it** makes those dropdowns offer all records again.
+- *Offer only* lists the linked table's Filter Sets; if it has none, save one first as in
+  step 2. It combines with **Only records with the same parent** (below) when both are set.
 
 ### Several links (advanced)
 

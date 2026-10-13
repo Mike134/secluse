@@ -63,6 +63,10 @@ See [When a parent is deleted](Tables_and_Records.md#when-a-parent-is-deleted).
   pick. For example, on an Agenda table: turn it on for Status, and bind a **Field changed**
   script to Status that creates the next occurrence when Status becomes *closed* and then
   calls `closeForm()`.
+- **Offer only** (dropdowns, *Belongs to* and *Link to several records*): **All records**, or
+  one of the linked table's Filter Sets, so the field offers only the records it lets through,
+  for example only the *Active* Event Types. Records that already have a value keep it. See
+  [Offering only some choices](Tables_and_Records.md#offering-only-some-choices).
 
 ## Formulas
 

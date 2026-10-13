@@ -54,6 +54,10 @@ updated in place, and every view using it follows. A different name creates a ne
   items* view of the same table each keep their own filter.
 - **Calendar:** under each table in **Lists**, choose **None** or a Filter Set; this is kept *per
   device* (see [Calendar](Views.md#calendar)).
+- **Dropdowns that point at this table:** in another table's dropdown or link field, **Offer
+  only** can name one of this table's Filter Sets, so that field offers only the records it lets
+  through: an *Active* Filter Set on an Event Type list hides retired types from Agenda's Event
+  Type dropdown (see [Offering only some choices](Tables_and_Records.md#offering-only-some-choices)).
 
 ## Using Regex in filters
 
