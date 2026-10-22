@@ -66,7 +66,8 @@ compares it with the newest published release. Secluse Hub has the same card.
 **Windows:** Settings → Apps → Installed apps → Secluse → Uninstall. Your data is **kept**,
 in `%LOCALAPPDATA%\Secluse` (and `%LOCALAPPDATA%\Secluse Hub` on the Hub PC); delete those
 folders yourself if you don't need the data. Uninstalling also removes Secluse's background
-task and the Hub's start-with-Windows setting, but **not** the firewall rule.
+task, its remembered window size and the Hub's start-with-Windows setting, but **not** the
+firewall rule.
 
 **Android:** uninstalling the app deletes its data, so make a backup first.
 
@@ -91,6 +92,10 @@ A new install opens to four choices:
   **Scripts** in the sidebar, named *Demo: say hello*.
 - **Connect to a hub…:** join devices you already keep in sync.
 - **Restore from a backup file…:** bring back data you backed up earlier.
+
+**On Windows, Secluse remembers its window:** it opens at the size and position it had when
+you last closed it, maximized if it was. If that screen is no longer connected, it opens at the
+standard size instead.
 
 ## Your first table
 

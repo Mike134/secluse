@@ -125,7 +125,8 @@ the same permissions as any other program there.
 ## Binding a script
 In Settings → Automation
 - **Manage events**: for one table. Choose the table, then the
-  event; for **Field changed** also the field, and for **Button clicked** the button field.
+  event; for **Field changed** also the field, for **Button clicked** the button field, and for
+  **Timer started** or **Timer stopped** the Timer field.
 - **Scheduled events**: not tied to a table.
   - **When Secluse opens** (`app_launch`), or
   - **A repeating schedule:** every N minutes, hours, days or weeks (at least 5 minutes),
@@ -149,6 +150,8 @@ In Settings → Automation
 | Record saved (`record_saved`) | Any save | After *created* or *updated*: the one event every save has |
 | Record deleted (`record_deleted`) | A record is deleted, from the grid or the form | After the deletion |
 | Button clicked (`button_clicked`) | A button field is pressed | Unsaved changes in the form are saved first, so the script sees them; a new record is created first. If a required field is empty, the script doesn't run |
+| Timer started (`timer_started`) | A Timer field's **Start** is clicked, in the form or the grid | After the start is saved |
+| Timer stopped (`timer_stopped`) | A Timer field's **Stop** is clicked, in the form or the grid | After the stop is saved, so the Timer's total already includes this session. **Reset** fires neither |
 | When Secluse opens (`app_launch`) | Secluse starts | A scheduled event |
 | A repeating schedule | The interval comes round | A scheduled event |
 

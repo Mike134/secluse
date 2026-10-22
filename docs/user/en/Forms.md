@@ -115,7 +115,7 @@ How each field type looks and works on the form (more about each in
 
 | Field type | On the form |
 |---|---|
-| Text | Grows as you type. **Enter** adds a new line. With *Autocomplete suggestions* on (the default), it suggests values already used in this column, and stays on one line: see [the keyboard](#the-keyboard). |
+| Text | Grows as you type. **Enter** adds a new line. With *Autocomplete suggestions* on (the default), it suggests values already used in this column; long text still wraps, but **Enter** picks or keeps a suggestion instead of adding a line: see [the keyboard](#the-keyboard). |
 | Whole number, Decimal number, Currency, Percentage | A number box; Android shows the number keyboard. |
 | True/False | A switch. |
 | Date | Typed as `YYYY-MM-DD`, or **Set to today** and **Pick a date** (the two icons on the right). |
@@ -161,7 +161,8 @@ add it in the child table and pick its parent.
 ## The keyboard
 
 - **Tab** moves to the next field.
-- **Enter** adds a new line in a text field. Date and date-and-time fields stay on one line.
+- **Enter** adds a new line in a text field, except one that offers suggestions. Date and
+  date-and-time fields stay on one line.
 - **Suggestions:** in a text field that offers them, the first line of the list is exactly what
   you typed, so **Enter** or **Tab** keeps it. The down arrow moves to a suggestion, **Enter** or
   **Tab** then picks it, and **Escape** closes the list.
@@ -176,5 +177,7 @@ Scripts can react to what happens in a form (see [Scripts and Events](Scripts_an
 - **Record created**, **Record updated** and **Record saved** run when the form saves.
   **Field changed** runs for each field whose value really changed.
 - **Button clicked** runs when a Button field is pressed.
+- **Timer started** and **Timer stopped** run when a Timer field's **Start** or **Stop** is
+  clicked.
 - **Record deleted** runs after **Delete Record**.
 - A script started from the form can call `closeForm()` to close the form when it finishes.

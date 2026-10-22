@@ -112,7 +112,39 @@ record, without a history of each session.
 - **In a script:** the Timer field holds the total in minutes, and *<name> (timer started)* holds
   when it started (`YYYY-MM-DD HH:MM:SS`, local time), or nothing when it's stopped. To stop it
   from a script, add the minutes since that moment to the total and set the companion to `null`.
+- **Scripts on Start and Stop:** in **Manage events**, bind a script to **Timer started** or
+  **Timer stopped** and choose the Timer field. They run when **Start** or **Stop** is clicked,
+  in the form or the grid; **Reset** runs neither. See the example below.
 - To have **Copy Record** or a *next occurrence* script start the timer at zero, turn off
   **Carry value forward when copying** on the Timer field.
 - An existing field can't be changed into a Timer; add a new Timer field instead.
 
+
+### Example: a log of each session
+
+The Timer keeps only the total. To keep a row for every session as well, on a *Tasks* table
+with a Timer field *Time Spent*:
+
+1. On *Tasks*, add a **Date and time** field *Session Start*.
+2. Add a table *Time Log* with a **Text** field *Task* and **Date and time** fields *Start* and
+   *End*.
+3. In **Manage events** for *Tasks*, bind this script to **Timer started** (*Time Spent*):
+
+   ```javascript
+   record.set('Session Start', localTime.iso());
+   record.save();
+   ```
+
+4. And this one to **Timer stopped** (*Time Spent*):
+
+   ```javascript
+   table('Time Log').create({
+     Task: record.get('Name'),
+     Start: record.get('Session Start'),
+     End: localTime.iso(),
+   });
+   ```
+
+Each Start and Stop now adds a row to *Time Log*. For each session's length, add a formula
+field `ELAPSED({Start}, {End}, 'minutes')` to *Time Log* (see [Formulas](Field_Types.md#formulas)). Use the name of your own task field in place
+of *Name*.
