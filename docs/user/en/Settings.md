@@ -11,7 +11,7 @@ returns to the list. The **Search settings** box narrows the list as you type ("
 | **General** | **Health**, and **About and updates**: the version, **Check for updates**, the User Guide and the open-source licences (see [Health and Troubleshooting](Health_and_Troubleshooting.md)).
 | **Appearance** | Theme, accent color, fonts, colors, row heights, the sidebar, row stripes and the Calendar's text |
 | **Tables and fields** | **New table**, **Manage tables**, **Manage fields** (see [Tables and Records](Tables_and_Records.md#tables)) |
-| **Automation** | **Manage events**, **Scheduled events**, **Background processes** (see [Scripts and Events](Scripts_and_Events.md)) |
+| **Automation** | **Manage events**, **Scheduled events**, **Background processes**, and **Allow scripts to use the internet on this device** (off until you turn it on; see [Scripts and Events](Scripts_and_Events.md#web-requests)) |
 | **Hub and sync** | Pairing with a hub, leaving it, pairing again (see [Hub and Sync](Hub_and_Sync.md)) |
 | **Backup and restore** | Automatic and manual backups, checking a backup, restoring, taking the hub's data (see [Backup and Restore](Backup_and_Restore.md)) |
 | **Maintenance** | **Rebuild search index** and **Data maintenance** (see [Hub and Sync](Hub_and_Sync.md#data-maintenance)) |

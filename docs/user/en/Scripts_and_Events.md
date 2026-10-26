@@ -1,5 +1,5 @@
 # Scripts and Events
-Last Reviewed: 2026-10-04
+Last Reviewed: 2026-10-26
 
 Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.
@@ -18,10 +18,10 @@ Scripts are ordinary JavaScript: `Math`, `JSON`, `Date`, string, array and objec
 regular expressions, `if`, loops and functions all work as usual. For the language itself, see
 MDN's [JavaScript reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference).
 
-Secluse adds the commands below. There's nothing else: no internet access, no `console.log`,
-no calling other scripts. A script runs for at most **5 seconds** and can't wait for anything
-(no `setTimeout`, no promises). Changes a script makes are saved only if it finishes without
-an error.
+Secluse adds the commands below. There's nothing else: no `console.log`, no calling other
+scripts, and no internet unless you allow it (see [Web requests](#web-requests)). A script
+runs for at most **5 seconds** and can't wait for anything (no `setTimeout`, no promises).
+Changes a script makes are saved only if it finishes without an error.
 
 ## What a script can do
 
@@ -43,6 +43,8 @@ record.nextOccurrence('Start', 'Timeframe', 'When', 'End')
 table('Table Name').all()                // every record, as objects
 table('Table Name').find({Status: 'open'}) // records whose fields equal these values
 table('Table Name').create({Name: 'x'})  // add a record (saved when the script finishes)
+table('Table Name').update(id, {Name: 'y'}) // change these fields of the record with this id,
+                                         //   leaving the others as they are (saved when the script finishes)
 
 notify('message')              // a message on screen, or a Windows/Android notification
                                //   when Secluse is in the background
@@ -57,6 +59,9 @@ localTime.iso()                // the same moment as "YYYY-MM-DD HH:MM:SS"
 readFileFirstLine('C:\\some\\path.txt')          // a file's first line
 readFileLines('C:\\some\\path.txt', 5)           // its first 5 lines, as an array (0 = all)
 writeFile('C:\\some\\path.txt', 'one\ntwo')      // replace a file's contents
+
+httpGet('https://example.com/data')              // a web page or service's reply, as text
+httpGet(url, {headers: {Authorization: 'Token abc'}})  // with request headers
 ```
 
 ### Tables and fields by name
@@ -69,10 +74,10 @@ writeFile('C:\\some\\path.txt', 'one\ntwo')      // replace a file's contents
   `rows[0]['Last Modified']`, or `rows[0].Status` for one without.
 - **Dropdowns read and write the text you see,** not a hidden number:
   `record.get('Status')` gives `'closed'`, and `record.set('Status', 'open')` picks *open*
-  (capitals don't matter). The same goes for `find()` and `create()`. A value that isn't one of
+  (capitals don't matter). The same goes for `find()`, `create()` and `update()`. A value that isn't one of
   the dropdown's choices stops the script with *"… isn't one of the choices for …"*.
 - **True/False fields are real booleans:** `record.get('Paid')` is `true` or `false`, so
-  `if (record.get('Paid'))` works. `set()`, `find()` and `create()` take `true`/`false` (or
+  `if (record.get('Paid'))` works. `set()`, `find()`, `create()` and `update()` take `true`/`false` (or
   `1`/`0`).
 - **Calculated fields** (formulas, values shown from a linked record, totals from child or
   linked records) read the same as in the grid, and `find()` can match them. A script can't
@@ -90,6 +95,18 @@ writeFile('C:\\some\\path.txt', 'one\ntwo')      // replace a file's contents
 ```javascript
 record.set('Last Modified', localTime.iso());
 record.save();
+```
+
+**Example:** change many records at once, from a button or a schedule. `update()` takes the
+`id` that `all()` and `find()` give each record; an id that isn't there (or was deleted)
+stops the script with *"No record …"*, and nothing it changed is saved:
+
+```javascript
+var rows = table('Tasks').find({Status: 'open'});
+for (var i = 0; i < rows.length; i++) {
+  table('Tasks').update(rows[i].id, {Status: 'closed'});
+}
+notify('Closed ' + rows.length + ' task(s)');
 ```
 
 **Use `localTime()` for the current time,** never `new Date()` or `Date.now()`: the script
@@ -121,6 +138,43 @@ the same permissions as any other program there.
 
   For the read commands, check `result.startsWith('<<')`. An empty file gives `''` or `[]`,
   not an error.
+
+### Web requests
+
+`httpGet` asks a web address for its reply, for example a price service for today's stock
+prices, and gives the script the reply as text (use `JSON.parse` on a JSON reply).
+
+- **Off until you allow it, on each device:** **Settings → Automation → Allow scripts to use
+  the internet on this device.** Scripts and their bindings reach every device, but the
+  switch doesn't, so a script can use the internet only where you've turned it on. With it
+  off, `httpGet` returns `<<Scripts can't use the internet on this device: …>>`.
+- **Only where the script says:** Secluse requests exactly the address written, with the
+  headers given, and adds nothing about you or your data. A redirect is followed only to the
+  same site. `http://` and `https://` addresses work; with `http://`, anything in the request
+  (a key, say) crosses the internet unencrypted, so use `https://` when the service has it.
+- **Errors come back as text,** like the file commands: `<<HTTP 401 Unauthorized: …>>` (the
+  service's own explanation follows the colon), `<<Timed out after 20 seconds>>`, or the
+  network's error. Check `result.startsWith('<<')`.
+- **Waiting doesn't count** toward the 5 seconds: a script waits for each reply as long as it
+  takes, up to the limits below.
+- **Limits, per run of a script:** each request 20 seconds, 25 requests and 60 seconds of
+  waiting in all, and a reply of at most 2 MB.
+- **A key from a service** (most price services give one free) can go in the address or a
+  header, as the service says. It's part of the script, so it reaches every device with it.
+- **Scheduled scripts** can use it too, on devices with the switch on. On Android, a request
+  can fail while the phone is asleep; it comes back as an error like any other.
+
+**Example:** a button that sets a record's price from a service that answers with JSON:
+
+```javascript
+var reply = httpGet('https://prices.example.com/quote?symbol=' + record.get('Symbol') + '&key=abc');
+if (reply.indexOf('<<') === 0) {
+  notify('No price: ' + reply);
+} else {
+  record.set('Price', JSON.parse(reply).price);
+  record.save();
+}
+```
 
 ## Binding a script
 In Settings → Automation

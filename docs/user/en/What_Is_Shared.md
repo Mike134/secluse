@@ -35,6 +35,7 @@ anything about *how this screen looks or what this device does* stays on the dev
 | Calendar text size and wrapping | Per device | Settings → Appearance → Calendar. |
 | **Scripts**, event bindings and scheduled events | Shared | Including which devices a scheduled event runs on. |
 | Whether scheduled events run here in the background | Per device | Settings → Automation. |
+| Whether scripts may use the internet here | Per device | Settings → Automation. Off until you turn it on. |
 | Templates you saved | Shared | The built-in templates come with the app. |
 | Backup settings (a device on its own) | Per device | With a hub, the Hub makes the backups. |
 | Retired devices, purges, each device's last full sync | Shared | Settings → Maintenance → Data maintenance. |

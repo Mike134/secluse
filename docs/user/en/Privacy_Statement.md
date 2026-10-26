@@ -1,5 +1,5 @@
 # Secluse Privacy Statement
-Last Reviewed: 2026-10-01
+Last Reviewed: 2026-10-26
 
 Secluse is built so that your data is yours alone.
 
@@ -37,6 +37,11 @@ paired.
   see (or its internet connection) and may send those to Microsoft, as it does for any
   Windows app that uses location. It happens only when you press the button, and only if
   location is allowed in Windows Settings. No street address is looked up on Windows.
+- **Scripts you write, if you allow it.** With *Allow scripts to use the internet on this
+  device* turned on (Settings → Automation; it's off until you turn it on), a script on that
+  device can request web addresses written in it, when it runs. Those requests go only where
+  the script says and carry only what the script puts in them, such as a stock symbol or a
+  key you got from the service. Secluse adds nothing about you, your devices or your data.
 
 **Permissions** Secluse may ask for, only when you use the feature:
 - camera (Image and Barcode fields);
