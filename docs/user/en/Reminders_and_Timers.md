@@ -64,21 +64,31 @@ if (next === null) {
     copy.Status = 'none';
 
     table('Appointments').create(copy);
+
+    // Only the newest record reminds you.
+    record.set('Notify', false);
+    record.save();
+
     notify('Created next occurrence: ' + next.start);
   }
 }
 ```
 
 This example is for an *Appointments* table with the fields Description, Start, Timeframe,
-When, End and Status, where Status is a dropdown with a *none* choice. Change the table and
-field names to yours, as they appear on the form.
+When, End, Status and Notify, where Status is a dropdown with a *none* choice. Change the table
+and field names to yours, as they appear on the form.
+
+**Why Notify is turned off on the original:** every record with Notify on is a recurring
+reminder of its own. If the original kept Notify on, a *Daily* item would remind you once for
+every copy you have made, every day.
 
 Pressing the button:
 - creates a new record with Start (and End, if there is one) moved to the next occurrence,
   using the same rules as the reminders;
 - sets its Status to "none", so the new occurrence starts fresh;
 - does nothing if that occurrence already exists, and says so;
-- leaves the original record as it is. Keeping or deleting old records is up to you.
+- turns Notify off on the original record and otherwise leaves it as it is. Keeping or
+  deleting old records is up to you.
 
 Fields with **Carry value forward when copying** turned off start empty in the new record
 (see [Field Types](Field_Types.md#field-options)).
@@ -112,6 +122,7 @@ record, without a history of each session.
 - **In a script:** the Timer field holds the total in minutes, and *<name> (timer started)* holds
   when it started (`YYYY-MM-DD HH:MM:SS`, local time), or nothing when it's stopped. To stop it
   from a script, add the minutes since that moment to the total and set the companion to `null`.
+  To start it, set the companion to `localTime.iso()`.
 - **Scripts on Start and Stop:** in **Manage events**, bind a script to **Timer started** or
   **Timer stopped** and choose the Timer field. They run when **Start** or **Stop** is clicked,
   in the form or the grid; **Reset** runs neither. See the example below.

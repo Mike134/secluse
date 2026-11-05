@@ -58,7 +58,8 @@ See [When a parent is deleted](Tables_and_Records.md#when-a-parent-is-deleted).
   only affects copies made afterward.
 - **Save as soon as this changes** (dropdowns and True/False, off by default): picking a new value
   in the form saves the record straight away, so the field's **Field changed** scripts run
-  without leaving the form. If a required field is still empty, nothing is saved until you
+  without leaving the form, and the form then shows what they changed, including a Timer they
+  started or stopped. If a required field is still empty, nothing is saved until you
   fill it in. With the `closeForm()` script command, this turns a routine into one
   pick. For example, on an Agenda table: turn it on for Status, and bind a **Field changed**
   script to Status that creates the next occurrence when Status becomes *closed* and then
