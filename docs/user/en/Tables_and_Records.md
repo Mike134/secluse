@@ -60,8 +60,8 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
   as numbers (1, 2 … 10).
 - **Calendar field** and **Calendar title:** (*will only present if the table has Date or Date/Time field*) let's you select the date field that determines the calendar date and the field used for the entry in the calendar.
   [Calendar](Views.md#calendar).
-- **Recurring reminders:** which fields are Start, Timeframe, When and Notify (and,
-  optionally, Remind and Remind Unit), for reminders and the When picker (see
+- **Recurring reminders:** which fields are Start, Timeframe and Notify (and,
+  optionally, When, Remind, Remind Unit and Remind Time), for reminders and the When picker (see
   [Recurring reminders](Reminders_and_Timers.md#recurring-reminders)). Once chosen, renaming
   them doesn't matter.
 - **Location fields:** which decimal fields are Latitude, Longitude, Altitude and Accuracy

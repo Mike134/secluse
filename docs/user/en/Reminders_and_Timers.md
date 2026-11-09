@@ -3,24 +3,27 @@ Last Reviewed: 2026-10-04
 
 ## Recurring reminders
 
-A table gets recurring reminders when it has these four fields. Choose which fields they are in
-**Manage tables → Recurring reminders** (once chosen, renaming them doesn't matter); a table
-that hasn't had them chosen uses the fields with exactly these names:
+A table gets recurring reminders when it has a Start, a Timeframe and a Notify field. Choose
+which fields they are in **Manage tables → Recurring reminders** (once chosen, renaming them
+doesn't matter); a table that hasn't had them chosen uses the fields with exactly these names:
 
-- **Start** (Date & time): when the first occurrence is.
-- **Timeframe** (a dropdown or fixed list): `Hourly`, `Daily`, `Weekly`, `Monthly`, `Yearly` or
-  `Once` (capitals don't matter).
-- **When:** the pattern within the timeframe. The form shows a picker for it:
+- **Start** (Date & time, or Date): when the first occurrence is. A Start with only a date,
+  such as a renewal date, reminds at 9:00 on the day unless the record has a Remind Time.
+- **Timeframe** (a dropdown or fixed list): `Hourly`, `Daily`, `Weekly`, `Monthly`,
+  `Quarterly` (every 3 months), `Biannual` (every 6 months), `Yearly` or `Once` (capitals
+  don't matter).
+- **Notify** (True/False): a record only reminds you when this is on.
+- **When** (Text, optional): the pattern within the timeframe. The form shows a picker for it:
   - **Repeat every** (1 to 30), for *every 2 days*, *every 2 weeks*, *every 3 months* and so on;
   - **Weekly** also needs a weekday;
   - **Monthly** also needs a day of the month, the last day of the month, or a position like
     *2nd Tuesday*.
 
-  *When* isn't used for Hourly or Once. **For every other Friday:** Timeframe *Weekly*,
-  Repeat every *2 weeks*, weekday *Friday*.
-- **Notify** (True/False): a record only reminds you when this is on.
+  *When* isn't used for Hourly, Quarterly, Biannual or Once. **For every other Friday:**
+  Timeframe *Weekly*, Repeat every *2 weeks*, weekday *Friday*. Without a When field, each
+  occurrence falls on Start's own weekday or day of the month.
 
-Two optional fields set how early the reminder comes:
+Three optional fields set when the reminder comes:
 
 - **Remind** (Whole number): how long before the occurrence. Empty or 0 means at the
   occurrence itself.
@@ -28,10 +31,22 @@ Two optional fields set how early the reminder comes:
   real calendar months and years: *1 Month before March 15* is February 15, and *1 Year
   before* a birthday lands correctly every year, leap years included. Without this field,
   *Remind* is in minutes.
+- **Remind Time** (Time): the time of day the reminder comes, when Remind is in days, months
+  or years, or empty. *Remind 1 Day(s)* and *Remind Time 08:00* on a 14:00 appointment reminds
+  at 08:00 the day before. Minutes and hours already give an exact time, so Remind Time isn't
+  used with them. Empty means the occurrence's own time (9:00 for a Start with only a date).
 
 The notification names the record by its first field, for example *Appointments: Dentist*. If
 a device was off for several occurrences, it shows the current one instead of all the missed
 ones.
+
+**For example, renewal reminders in a subscriptions table** with a *Next Date* (Date) and a
+*Period* dropdown: add a **True/False** field *Notify*, a **Whole number** field *Remind* and a
+fixed-list *Remind Unit* (Minute(s), Hour(s), Day(s), Month(s), Year(s)) and a **Time** field
+*Remind Time*. In **Manage tables → Recurring reminders** choose *Next Date* for Start, *Period*
+for Timeframe, and Notify, Remind, Remind Unit and Remind Time. A monthly subscription renewing
+on the 4th, with Notify on, Remind *3 Day(s)* and Remind Time *07:30*, then reminds at 07:30 on
+the 1st of every month.
 
 Reminders use the same background mechanism as scheduled scripts, which needs a one-time setup
 on each device: see [Scripts and Events](Scripts_and_Events.md#running-in-the-background).
