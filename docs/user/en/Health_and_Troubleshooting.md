@@ -27,6 +27,10 @@ opens Health.
 
 ## Getting help
 
+When something fails (a save, a backup, a script), Secluse shows the error in a message that
+stays until you close it. Select its text, or click **Copy** to put the whole error on the
+clipboard, so you can include it when asking for help.
+
 **Save a diagnostics file…** (at the bottom of Health) writes a plain-text file you can read
 before sharing it. It holds the Health findings, the app version, how many tables and records
 there are, and recent log lines, but no records. Your Windows user name is removed from paths.

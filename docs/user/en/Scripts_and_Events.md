@@ -23,6 +23,10 @@ scripts, and no internet unless you allow it (see [Web requests](#web-requests))
 runs for at most **5 seconds** and can't wait for anything (no `setTimeout`, no promises).
 Changes a script makes are saved only if it finishes without an error.
 
+When a script run by an event fails or runs out of time, a message opens naming the script and
+showing the error. It stays until you close it. You can select the text, or click **Copy** to put
+the script's name and the whole error on the clipboard, ready to paste into a note or a report.
+
 ## What a script can do
 
 ```javascript
