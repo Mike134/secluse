@@ -204,7 +204,7 @@ In Settings → Automation
 | Form closed (`form_closed`) | The form closes | Saved or not |
 | Record created (`record_created`) | A new record is saved for the first time | Only for new records |
 | Record updated (`record_updated`) | An existing record is saved | From the form or a grid edit; even if nothing changed |
-| Field changed (`field_changed`) | A field's new value is saved | Per field. In the form, only when the value really changed; in the grid, whenever you edit that cell. Not for new records. With **Save as soon as this changes**, it happens the moment you pick a value |
+| Field changed (`field_changed`) | A field's new value is saved | Per field. In the form, only when the value really changed; in the grid, whenever you edit that cell. For a new record, every field that has a value (a default value counts), since empty to a value is a change. With **Save as soon as this changes**, it happens the moment you pick a value (for a typed date, when you finish typing it) |
 | Record saved (`record_saved`) | Any save | After *created* or *updated*: the one event every save has |
 | Record deleted (`record_deleted`) | A record is deleted, from the grid or the form | After the deletion |
 | Button clicked (`button_clicked`) | A button field is pressed | Unsaved changes in the form are saved first, so the script sees them; a new record is created first. If a required field is empty, the script doesn't run |
@@ -215,7 +215,9 @@ In Settings → Automation
 
 **The order, when one save sets off several:** saving an existing record gives *Record
 updated*, then *Field changed* for each changed field (in field order), then *Record saved*.
-Saving a new record gives *Record created*, then *Record saved*.
+Saving a new record gives *Record created*, then *Field changed* for each field that has a
+value (in field order), then *Record saved*. A copy counts as a new record, so its filled fields
+run their *Field changed* scripts too.
 
 ## Running in the background
 
@@ -230,6 +232,10 @@ isn't open. That needs a one-time setup on each device:
   Secluse is closed.** It creates a Windows scheduled task, for your account only, that checks
   every minute, so a Windows event can be up to about a minute late. If Secluse is moved or
   updated to another folder, it points the task at the new copy by itself (or shows **Fix**).
+- **With a hub:** **Stay connected to the Hub** (on the same screen) keeps the device in sync
+  with Secluse closed, so a reminder set on another device fires on time. On Windows it needs the
+  background task above. See
+  [Hub and Sync](Hub_and_Sync.md#staying-connected-with-secluse-closed).
 - **Alerts:** with a hub, the Hub shows a Windows notification when a device's background
   checks fail twice or more in a row (see the Hub's **Alerts** card). Without a hub, look at
   **Background processes** now and then.

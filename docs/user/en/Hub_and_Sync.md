@@ -26,10 +26,50 @@ A single device doesn't need a hub.
 - **The same field changed on two offline devices:** the later change wins, without asking.
 - **A device catches up as soon as it can reach the hub:** Wi-Fi back, Secluse reopened, a VPN
   turned off.
+- **With Secluse closed,** a phone (on Wi-Fi) or a PC stays connected, so changes from your
+  other devices (a new reminder, a snooze) still arrive within seconds: see
+  [Staying connected with Secluse closed](#staying-connected-with-secluse-closed).
 - **New or changed tables and fields** reach every device too, in order. A device that was
   off may show a new table a moment after it reconnects.
 - **Permanently delete** (in Manage tables and Manage fields) waits until this device has
   connected to the hub since the item was deleted, so no device can bring it back.
+
+### Staying connected with Secluse closed
+
+So that a reminder set on another device still reaches each device and comes on time, Secluse
+stays connected to the hub with the app closed. It's on unless you turn it off, in **Settings →
+Automation → Background processes → Stay connected to the Hub**.
+
+**On Windows** it's a switch. While Secluse is closed, a hidden Secluse process stays connected;
+it starts within a minute of closing Secluse, and steps aside when you open it again. It's started
+by the background task, so it needs **Run scheduled events while Secluse is closed** on (see
+[Scripts and Events](Scripts_and_Events.md#running-in-the-background)). In Task Manager it shows
+as a second *secluse.exe*.
+
+**On Android** Android normally stops an app's connections once it's closed. Choose:
+
+- **On home Wi-Fi** (the usual choice): connected while the phone is on Wi-Fi. Away from home the
+  hub can't be reached anyway, so Secluse stops trying until the phone is back on Wi-Fi.
+- **Always:** keeps trying on mobile data too, for a phone that reaches your home network from
+  outside (through a VPN, for example).
+- **Off:** Secluse syncs only while it's open. A change made on another device reaches the phone
+  the next time Secluse is opened there.
+
+While it's on:
+- Android shows a quiet **Secluse** notification, *Connected to the Hub*, with no sound. Android
+  requires it for an app that stays connected. To hide it, long-press it and turn off **Hub
+  connection** (Secluse keeps working).
+- After a restart or an update, Secluse reconnects by itself, without being opened.
+- Allow Secluse to ignore battery optimization when the card asks, or Android may stop the
+  connection.
+
+**Check in with the Hub while closed** (Android) sets how often the phone makes sure the
+connection is still alive while Secluse is closed: every 20 seconds, 1 minute (the usual
+choice), 5 minutes or 15 minutes. While connected, changes arrive at once whichever you choose.
+Less often saves battery, but if the connection drops without warning, for example when the Hub
+PC goes to sleep, the phone notices later, up to twice the time you chose. A reminder set on
+another device in that gap reaches the phone once it reconnects. On screen, Secluse always
+checks every 20 seconds.
 
 ### Images
 

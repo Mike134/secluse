@@ -303,7 +303,8 @@ Fields with **Carry value forward when copying** turned off start empty, or at t
   a date word (*Today*, *Tomorrow*, *Today + 7*, *Now*), or use the calendar button in the
   cell; press **Enter** (which stays on the cell) or **Tab** (which moves to the next one), or click
   elsewhere, to save it. Something that isn't a date
-  is outlined in red and not saved; clearing the cell clears the date. Every grid edit is saved
+  is outlined in red and not saved. To clear a date, delete the cell's text and save it the same
+  way; a required date can't be left empty (it's outlined in red). Every grid edit is saved
   straight away.
 
 ## Deleting a record

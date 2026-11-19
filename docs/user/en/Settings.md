@@ -27,7 +27,9 @@ returns to the list. The **Search settings** box narrows the list as you type ("
   - **High contrast light** and **High contrast dark**: black on white or white on black, with
     strong highlights, for easier reading.
 - **Background color:** behind everything in the app. **Reset to theme** goes back to the theme's.
-- **Accent color:** the color of buttons, highlights and selected items across the whole app;
+- **Accent color:** the color of buttons, highlights and selected items across the whole app,
+  including the grid's selected row, which is filled with it (its text turns black or white
+  to stay readable);
   the rest of the colors are worked out from it. **Reset to theme** goes back to the theme's.
 - **Font color:** the text across the whole app. **Reset to theme** goes back to the theme's.
 - **Font:** **Choose…** opens a searchable list, each font shown in its own letters:

@@ -40,8 +40,9 @@ you didn't type anything into is never created. A copy is the exception: leaving
 even if you changed nothing, since making a copy is what you asked for.
 
 **A few things save straight away, without leaving the form:**
-- a field with **Save as soon as this changes** turned on (dropdowns and True/False; see
-  [Field Types](Field_Types.md#field-options)), when you pick a new value;
+- a field with **Save as soon as this changes** turned on (dropdowns, True/False and dates; see
+  [Field Types](Field_Types.md#field-options)), when you pick a new value, or finish typing a
+  date;
 - a **Button** field, which saves your changes before its script runs, so the script sees
   them;
 - a **Timer**'s **Start**, or adding an **Image**, on a new record: they need the record to
@@ -118,9 +119,9 @@ How each field type looks and works on the form (more about each in
 | Text | Grows as you type. **Enter** adds a new line. With *Autocomplete suggestions* on (the default), it suggests values already used in this column; long text still wraps, but **Enter** picks or keeps a suggestion instead of adding a line: see [the keyboard](#the-keyboard). |
 | Whole number, Decimal number, Currency, Percentage | A number box; Android shows the number keyboard. |
 | True/False | A switch. |
-| Date | Typed as `YYYY-MM-DD`, or **Set to today** and **Pick a date** (the two icons on the right). |
-| Date & time | Typed as `YYYY-MM-DD HH:MM`, or **Set to now** and **Pick a date and time**. |
-| Time (24-hour) | `HH:MM`, with a clock picker. |
+| Date | Typed as `YYYY-MM-DD`, or **Set to today** and **Pick a date** (the icons on the right). **Clear** (×) empties it; it shows while there's a date, except on a required field. |
+| Date & time | Typed as `YYYY-MM-DD HH:MM`, or **Set to now** and **Pick a date and time**. **Clear** (×) empties it, as for Date. |
+| Time (24-hour) | `HH:MM`, with a clock picker. **Clear** (×) empties it, as for Date. |
 | Choose one (dropdown lookup), Fixed list of options | A dropdown. **-** at the top leaves it empty (not offered on a required field). A value that isn't one of the options any more is kept and shown as *(not a listed option)*, so it's never lost by accident. |
 | Belongs to (parent record) | A dropdown of the parent table's records. **-** leaves it without a parent (not offered on a required field). |
 | Link to several records | A checkbox for each record you can link to (*Nothing to link to yet* if there are none). |

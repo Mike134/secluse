@@ -16,11 +16,11 @@ the data.
 | True/False | A checkbox in the grid and the form. Wherever you type its value (a default, a filter) it's **true** or **false**, or **1** or **0**; an unticked box is false. Scripts get a real `true` or `false`. |
 | Date | A date, with a calendar picker and a **Today** button on the form. |
 | Date & time | A date and time, with pickers and a **Now** button on the form. |
-| Time (24-hour) | `HH:MM`, with a 24-hour clock picker. `9:5` becomes `09:05`. |
+| Time (24-hour) | `HH:MM`, with a 24-hour clock picker. `9:5` becomes `09:05`, and `0630` or `630` becomes `06:30`. |
 | Choose one (dropdown lookup) | Picks one record from another table. You choose the table, the field to show, and what happens when that record is deleted (see below). |
 | Fixed list of options | A dropdown with a short list you type in yourself, such as Low / Medium / High. |
 | Belongs to (parent record) | Goes in a **child** table and picks its one parent record in another table: each Task belongs to one Project. The main way to relate tables; see [Relating tables](Tables_and_Records.md#relating-tables-parents-and-children). A link icon and picker in the grid, a dropdown in the form. |
-| Show a value from a linked record | Read-only: shows a field from the record a *Belongs to* (or *Link to several records*) field points to, for example the Project's due date on each Task. |
+| Show a value from a linked record | Read-only: shows a field from the record a *Belongs to*, *Link to several records* or linked dropdown (*Choose one*) field points to, for example the Project's due date on each Task, or the Per Year of the chosen Period. |
 | Calculate from child records | Read-only, on the **parent**: the sum, average, minimum, maximum or count of a field across its children, for example a Project's total hours. |
 | Link to several records (advanced) | Links a record to several records in another table, each of which can be linked from other records too (many-to-many). A link icon and picker in the grid, a checkbox list in the form. |
 | Calculate from linked records (advanced) | Read-only: the sum, average, minimum, maximum or count of a field across the records a *Link to several records* field points to. |
@@ -56,14 +56,17 @@ See [When a parent is deleted](Tables_and_Records.md#when-a-parent-is-deleted).
   *Next occurrence* button in [Reminders and Timers](Reminders_and_Timers.md)). Turn it off for
   values that should start fresh each time: a status, a "done" checkbox, a timer's total. It
   only affects copies made afterward.
-- **Save as soon as this changes** (dropdowns and True/False, off by default): picking a new value
-  in the form saves the record straight away, so the field's **Field changed** scripts run
+- **Save as soon as this changes** (dropdowns, True/False, Date and Date & time, off by default):
+  a new value in the form saves the record straight away, so the field's **Field changed** scripts run
   without leaving the form, and the form then shows what they changed, including a Timer they
   started or stopped. If a required field is still empty, nothing is saved until you
   fill it in. With the `closeForm()` script command, this turns a routine into one
   pick. For example, on an Agenda table: turn it on for Status, and bind a **Field changed**
   script to Status that creates the next occurrence when Status becomes *closed* and then
-  calls `closeForm()`.
+  calls `closeForm()`. A date saves when you pick it, use Today or Now, clear it with **×**, or
+  finish typing it (press Enter or move to another field), never on each keystroke. For
+  example, turn it on for a Subscription Tracker's Last Date, and its Next Date fills in as soon
+  as you enter a Last Date.
 - **Offer only** (dropdowns, *Belongs to* and *Link to several records*): **All records**, or
   one of the linked table's Filter Sets, so the field offers only the records it lets through,
   for example only the *Active* Event Types. Records that already have a value keep it. See

@@ -38,7 +38,44 @@ Three optional fields set when the reminder comes:
 
 The notification names the record by its first field, for example *Appointments: Dentist*. If
 a device was off for several occurrences, it shows the current one instead of all the missed
-ones.
+ones. Click or tap the notification to open the record.
+
+- **On Windows** a reminder stays on screen until you close it, snooze it or click it.
+- **On Android** reminders pop up on screen, and have their own **Reminders** notification
+  setting, separate from script notifications.
+  - Secluse asks for permission to show notifications the first time a reminder is due. If you
+    said no, turn them on in Android's **Settings → Apps → Secluse → Notifications**: without
+    it, reminders never show.
+  - A reminder added or changed on another device reaches the phone within seconds, with
+    Secluse closed too, as long as the phone stays connected to the hub (see
+    [Hub and Sync](Hub_and_Sync.md#staying-connected-with-secluse-closed)). The same goes for a
+    PC.
+
+Each occurrence reminds once on each device. If you change Remind, Remind Unit or Remind Time
+after it has reminded you, it reminds you again at the new time, as long as that is later than
+when it reminded you: change *Remind 10 Day(s)* to *5 Day(s)* and it comes back 5 days before.
+
+### Snoozing a reminder
+
+To be reminded again later, snooze it:
+
+- **From the notification:** choose **Snooze…**. Secluse opens a small Snooze dialog for that
+  record.
+- **From the record:** a table with reminders has a **Snooze reminder** box in the form, under
+  its reminder fields.
+
+Either way, enter a number and choose **Minutes**, **Hours**, **Days**, **Weeks** or **Months**
+(Minutes unless you choose otherwise), then **Snooze**. The form then shows **Snoozed until**
+and the date and time, with **Cancel snooze** to undo it.
+
+- **On every device:** a snooze syncs, so the reminder stays quiet on all your devices and comes
+  back on each of them at the snooze time.
+- **Even past the date:** snoozing a reminder 10 days before a renewal for 2 weeks still
+  reminds you after 2 weeks, even though the renewal date has gone by.
+- **The next occurrence reminds as usual:** a snooze is over once it has reminded you.
+
+Snoozing doesn't run the record's scripts. It is kept in a hidden field the table gets the first
+time one of its records is snoozed.
 
 **For example, renewal reminders in a subscriptions table** with a *Next Date* (Date) and a
 *Period* dropdown: add a **True/False** field *Notify*, a **Whole number** field *Remind* and a
