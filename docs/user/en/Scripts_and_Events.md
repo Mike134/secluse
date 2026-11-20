@@ -41,7 +41,9 @@ record.fields()                 // the fields to copy into a new record, as an o
 record.fields({all: true})      // every field
 record.nextOccurrence('Start', 'Timeframe', 'When', 'End')
                                 // {start, end} of the next occurrence, or null if there isn't one;
-                                //   the End field is optional (see Reminders and Timers)
+                                //   the End field is optional (see Reminders and Timers);
+                                //   skips missed occurrences unless the record's When says not to,
+                                //   or you add {skipMissed: false} (or true) as the last argument
 
 // Any table, by the name shown in the sidebar.
 table('Table Name').all()                // every record, as objects
@@ -55,6 +57,9 @@ notify('message')              // a message on screen, or a Windows/Android noti
 navigate.to('Table Name')      // open a table
 navigate.toRecord(record)      // open a record's form
 closeForm()                    // close the form the script was started from, when it finishes
+confirm('Question?')           // ask Yes or No: true for Yes; the script waits for the answer
+confirm('Question?', {yes: 'Cancel the series', no: 'Just this one'})
+                               //   with your own button names
 
 deviceId()                     // this device's name, e.g. "OFFICE-PC"
 localTime()                    // the local time, e.g. "2:53:03 PM"

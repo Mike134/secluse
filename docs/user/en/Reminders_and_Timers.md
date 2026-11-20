@@ -17,9 +17,12 @@ doesn't matter); a table that hasn't had them chosen uses the fields with exactl
   - **Repeat every** (1 to 30), for *every 2 days*, *every 2 weeks*, *every 3 months* and so on;
   - **Weekly** also needs a weekday;
   - **Monthly** also needs a day of the month, the last day of the month, or a position like
-    *2nd Tuesday*.
+    *2nd Tuesday*;
+  - **Skip missed occurrences** (on unless you turn it off), for every timeframe but Once: see
+    [Creating the next occurrence](#creating-the-next-occurrence-as-its-own-record).
 
-  *When* isn't used for Hourly, Quarterly, Biannual or Once. **For every other Friday:**
+  Hourly, Quarterly and Biannual have no pattern, only *Skip missed occurrences*. Once uses no
+  When at all. **For every other Friday:**
   Timeframe *Weekly*, Repeat every *2 weeks*, weekday *Friday*. Without a When field, each
   occurrence falls on Start's own weekday or day of the month.
 
@@ -137,10 +140,21 @@ every copy you have made, every day.
 Pressing the button:
 - creates a new record with Start (and End, if there is one) moved to the next occurrence,
   using the same rules as the reminders;
+- skips the occurrences you missed, if the record's When has **Skip missed occurrences** on
+  (it is unless you turn it off). An entry for the 18th that repeats daily, completed on the
+  20th, creates the 20th, not the 19th. The new record keeps the record's own time of day and
+  its own rhythm: *every 3 days* from the 18th, completed on the 20th, creates the 21st. For
+  Hourly it creates this hour's occurrence. Completing an entry on its day or early always
+  creates the next one;
 - sets its Status to "none", so the new occurrence starts fresh;
 - does nothing if that occurrence already exists, and says so;
 - turns Notify off on the original record and otherwise leaves it as it is. Keeping or
   deleting old records is up to you.
+
+With *Skip missed occurrences* off, the new record is the next occurrence after the
+original, even if that's in the past; the When column then shows *keeps missed*. A script can
+decide for itself with an extra option, whatever the record says:
+`record.nextOccurrence('Start', 'Timeframe', 'When', 'End', {skipMissed: false})`.
 
 Fields with **Carry value forward when copying** turned off start empty in the new record
 (see [Field Types](Field_Types.md#field-options)).
@@ -149,6 +163,54 @@ Fields with **Carry value forward when copying** turned off start empty in the n
 the same code can run from a **Field changed** script on Status, followed by `closeForm()`:
 setting Status to *closed* then saves the record, creates the next occurrence and closes the
 form in one pick.
+
+**Cancelling a recurring item:** when you cancel one occurrence, you may or may not want the
+series to end. A script can ask with `confirm()`. This **Field changed** script on Status
+treats *cancelled* like *closed*, but first asks whether to stop repeating:
+
+```javascript
+var status = record.get('Status');
+
+if (status === 'closed' || status === 'cancelled') {
+  record.set('Notify', false);
+  record.save();
+
+  var next = record.nextOccurrence('Start', 'Timeframe', 'When', 'End');
+
+  if (next !== null && status === 'cancelled' &&
+      confirm('Also cancel future occurrences of "' + record.get('Description') + '"?',
+              {yes: 'Cancel the series', no: 'Just this one'})) {
+    next = null; // the series ends here
+  }
+
+  if (next !== null) {
+    var existing = table('Appointments').find({
+      Description: record.get('Description'),
+      Start: next.start
+    });
+    if (existing.length === 0) {
+      var copy = record.fields();
+      delete copy.id;
+      copy.Start = next.start;
+      copy.End = next.end;
+      copy.Status = 'none';
+      copy.Notify = true;
+      table('Appointments').create(copy);
+      notify('Created next occurrence: ' + next.start);
+    }
+  }
+  closeForm();
+}
+```
+
+- **Cancel the series:** no next occurrence is created, so the cancelled one is the last.
+  Occurrences you created earlier stay as they are.
+- **Just this one:** the next occurrence is created, as when you close the item.
+- **Closing the question any other way** (Back, Escape, a tap outside it) answers **No**.
+- **A question needs a screen:** a script that runs in the background (on a schedule, or when
+  a form closes) gets **No** straight away, without asking.
+- A script waits as long as the question is open; that time doesn't count toward its
+  5-second limit. One run can ask up to 10 questions.
 
 ## Timer field
 
