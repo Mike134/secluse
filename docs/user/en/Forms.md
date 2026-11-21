@@ -3,7 +3,9 @@ Last Reviewed: 2026-10-03
 
 Every record has a **form**: one page showing all of that record's fields, where you read,
 fill in and change it. The grid is quicker for small edits to many records; the form is where
-a single record gets your full attention.
+a single record gets your full attention. A [form layout](#form-layout) arranges it your way:
+sections, tabs, fields side by side, help text, fields shown only when they apply, and a
+parent's child records.
 
 ## Opening a form
 
@@ -17,7 +19,8 @@ a single record gets your full attention.
   - a List or Kanban view: tap or click the record;
   - the Calendar: tap or click an entry;
   - Search: tap or click a result;
-  - another record's form: the [linked records](#linked-records) at the bottom;
+  - another record's form: its [linked records](#linked-records) or
+    [child records](#child-records);
   - a script: `navigate.toRecord(record)` (see [Scripts and Events](Scripts_and_Events.md)).
 
 ## The title bar
@@ -25,6 +28,9 @@ a single record gets your full attention.
 - **Add** or **Edit** says whether this is a new record or an existing one.
 - **Cancel**, next to it, leaves without saving what you changed on this visit (see
   [Cancel](#cancel)).
+- **Edit form layout** opens the layout editor for this form (see
+  [Form layout](#form-layout)). Coming back, the form is redrawn with the new layout and
+  keeps what you've typed.
 - **Delete Record**, the trash can <img src="../images/icons/Delete_Record.png" alt="" width="22" align="absmiddle"> at the far right, deletes the record (see
   [Deleting a record](#deleting-a-record)). A new record doesn't have one.
 
@@ -67,7 +73,8 @@ asks first.
 
 - **A required field that's empty** keeps the form open when you try to leave. A message names
   the field: fill it in, or press **Cancel**. Those are the only two ways out. (Closing the
-  Secluse window is refused the same way until you do one or the other.)
+  Secluse window is refused the same way until you do one or the other.) A field the layout
+  hides, or that its *Show when* is hiding right now, isn't required while it's hidden.
 - **Some field types only accept characters that belong in them:** Date and Date & time (digits,
   `-`, `:` and a space), Whole number (digits and `-`) and Decimal number (digits, `-` and `.`).
   That applies to pasting too.
@@ -94,7 +101,7 @@ looking at.
 
 ## What's on the form
 
-From top to bottom:
+Without a [form layout](#form-layout), from top to bottom:
 
 1. **ID**, the record's number, for an existing record. It's set by Secluse and can't be
    changed. A new record gets one when it's first saved.
@@ -104,6 +111,8 @@ From top to bottom:
    fields, if the table has them (see [Location capture](Field_Types.md#location-capture)).
 4. **Linked records**, at the bottom of an existing record, if other records link to it (see
    [Linked records](#linked-records)).
+
+With a layout, the ID still comes first, then everything as the layout arranges it.
 
 **Read-only fields** (formulas, *Show a value from a linked record*, *Calculate from child
 records*, *Calculate from linked records*) are shown greyed out. A formula updates as you type into the fields it uses, so you
@@ -144,8 +153,115 @@ click one to open its own form. Coming back, the list and the parent's child tot
 brought up to date.
 
 This list is for looking only. To give a child another parent, or none, open the child and
-change its *Belongs to* field there. Adding a child from the parent's form isn't possible yet:
-add it in the child table and pick its parent.
+change its *Belongs to* field there. To add children from the parent's form, give the form a
+layout with [child records](#child-records). A layout can also put Linked records somewhere
+other than the bottom; a table it already shows as child records isn't repeated here.
+
+## Form layout
+
+A **form layout** arranges a table's form: put fields in **sections** and on **tabs**, set
+**two or three side by side**, add **help text**, **hide** a field, show a field or a section
+only **when it applies**, and show a parent's **child records** with **Add**. A table without
+a layout shows the form as described above.
+
+The layout is stored with the table, so it **syncs to every device**, and the same layout works
+on Windows and Android: on a narrow screen (a phone held upright) fields set side by side
+stack one under another, and tabs scroll.
+
+> **Before the first layout, update every device** to Secluse 1.0.20 or later. An older
+> version doesn't know layouts: it would show one as an extra view in the bar above the
+> table.
+
+### Opening the layout editor
+
+- **Settings → Tables and fields → Manage tables**, then **Form layout** next to the
+  table;
+- or **Edit form layout** in a form's title bar.
+
+The editor lists the form from top to bottom: every field, plus the sections, tabs and other
+items you add.
+
+- **Drag** an item by its handle to move it.
+- **Add** adds a **Section**, a **Tab**, **Linked records** or **Child records**.
+- **Tap or click** an item for its options.
+- **Preview** shows the form as it will look (on Windows, choose a wide or a narrow screen).
+  It's for looking only: nothing can be typed or saved there.
+- **Save** keeps the layout. Leaving with unsaved changes asks whether to save them.
+
+Fields you haven't placed, including a field added to the table later, go at the end of the
+last section, so a field is never missing from the form.
+
+### Sections and tabs
+
+- **A section** is a heading with the fields after it, up to the next section or tab. Click or
+  tap its heading on the form to close or open it. **Starts closed** makes it start closed
+  (handy for details you rarely need). A closed section's fields are still checked when you
+  leave the form.
+- **A tab** holds everything after it, up to the next tab. Anything before the first tab
+  stays above the tabs, on every tab. Tabs are optional: without them the form is one page.
+
+Tap a section or tab in the editor to rename it, or **Remove** it (its fields stay, and move up
+to what's before it).
+
+### A field's options
+
+- **Width**, as a percentage of the row, from 10% to 100% (the default). Type any whole
+  number, or tap one of the quick picks: 25%, 33%, 50%, 67%, 75% or 100%. Fields fill a row
+  left to right while their widths add up to 100% or less (25% + 75%, 38% + 62%, 25% + 25% +
+  50%...); a field that doesn't fit starts the next row, and a row that doesn't reach 100%
+  leaves the rest empty. On a narrow screen every field is full width.
+- **Help text**, shown in small print under the field.
+- **Hidden on the form.** The field isn't shown, but it keeps its value, scripts still see and
+  change it, and it isn't required. (To remove a field altogether, use **Manage fields**.)
+
+### Show when
+
+A field or a section can be shown **only when the record matches**: for example *End* only when
+*Timeframe* isn't *Once*, or a *Reminder* section only when *Notify* is on.
+
+- **Add condition** in the field's or section's options: a field, a comparison and a value,
+  the same comparisons as a [Filter Set](Filters.md#filter-sets) (*Equals*, *Not equals*,
+  *Contains*, *Is empty*, *Greater than*, *Regex*...). A dropdown compares by the text you see.
+- With several conditions, **all of them** must be true.
+- They're checked **as you type**, against what's on the form, saved or not.
+- While hidden, a field **keeps its value** and **isn't required**. A section that's hidden
+  hides its fields too.
+
+### Linked records
+
+Without a **Linked records** item, the [linked records](#linked-records) list is at the bottom
+of the form. Add one to put it elsewhere, for example on its own tab.
+
+### Child records
+
+**Add → Child records** shows, on a parent's form, its children from a table whose *Belongs to*
+field points here: for example a Project's Tasks, or an Order's lines.
+
+- Choose the **child table** (if it has more than one *Belongs to* field pointing here, each is
+  offered), the **columns** to show, and optionally a **Sort by** field, **descending** if you
+  like.
+- On the form the children appear as a small table. **Tap or click one** to open its form;
+  coming back, the table and the parent's totals (*Calculate from child records*) are brought
+  up to date.
+- **Add** opens a new child's form with its *Belongs to* already set to this record. On a new
+  record, Add saves the record first, so the child has a parent.
+- To delete a child, open it and use **Delete Record**.
+
+### Several forms
+
+A table can have **more than one form**, for example *Full* and *Quick add*. The editor's
+**More** menu has:
+
+- **New form...**: a new form, named by you, starting as a copy of the one on screen;
+- **Rename form...**;
+- **Make this the default form**: the default is the one **Add Record** and opening a record
+  use, everywhere a view hasn't chosen another;
+- **Delete this form** (or **Use today's form**, for the table's only one, which goes back to
+  the form without a layout).
+
+With more than one, a **Form** choice at the top of the editor switches between them. Each List
+and Kanban view can choose its form in **Configure view**, and the Calendar per table in its
+**Lists** panel (see [Views](Views.md)). A view whose form is deleted uses the default.
 
 ## New records and copies
 

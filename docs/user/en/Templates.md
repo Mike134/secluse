@@ -25,7 +25,9 @@ safe place for passwords (see [Known Limitations](Known_Limitations.md)).
 
 ## Your own templates
 
-**Manage tables → Save as Template** saves a table's fields (not its records) as a template.
+**Manage tables → Save as Template** saves a table's fields and its [form layouts](Forms.md#form-layout)
+(not its records) as a template. A table made from it gets the same layouts, without any child
+records items.
 It then appears next to the built-in ones in **Start from a template**, on every device.
 
 ## Sample data

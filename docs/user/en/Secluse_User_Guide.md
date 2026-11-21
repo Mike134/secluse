@@ -15,7 +15,7 @@ Last Reviewed: 2026-10-04
 | ----------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [Getting Started](Getting_Started.md)                       | Installing, the first screen, sample data, a first table                    |
 | [Tables and Records](Tables_and_Records.md)                 | Adding, changing, relating and deleting tables and records                  |
-| [Forms](Forms.md)                                           | A record's form: saving, Cancel, deleting, every kind of field              |
+| [Forms](Forms.md)                                           | A record's form: saving, Cancel, deleting, every kind of field, form layouts |
 | [Field Types](Field_Types.md)                               | Every kind of field and its options                                         |
 | [Views](Views.md)                                           | The Grid, List, Kanban and Calendar views                                   |
 | [Filters](Filters.md)                                       | Filters, date words, Filter Sets and Regex, for every view                  |

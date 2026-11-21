@@ -68,9 +68,11 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
   (and, optionally, which text field is Map Location) for **Capture current location**, and
   **Capture the location when a new record opens**, which fills them as soon as a new record or
   a copy opens (see [Location capture](Field_Types.md#location-capture)).
+- **Form layout button:** arranges the table's form: sections, tabs, fields side by side, help
+  text, Show when and child records (see [Form layout](Forms.md#form-layout)).
 - **Duplicate table button:** makes a copy of the table, with or without its records (see
   [Duplicating a table](#duplicating-a-table)).
-- **Save as Template button:** keeps this table's design (its fields, not its records) as a template
+- **Save as Template button:** keeps this table's design (its fields and form layouts, not its records) as a template
   for new tables (see [Templates](Templates.md)).
 - **Delete button** deletes the table.(see [Deleting a table](#deleting-a-table-or-a-field)) 
 
@@ -80,8 +82,9 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
 original: give it a name, and tick **Copy the records** to bring them along.
 
 - **Copied:** every field with its type and options, the icon, description, **Sort by**, the
-  calendar settings, and the table's views and Filter Sets (as the copy's own: changing them
-  doesn't change the original's).
+  calendar settings, and the table's views, Filter Sets and form layouts (as the copy's own:
+  changing them doesn't change the original's). A form layout's child records are left out,
+  since the copy has no children yet.
 - **With the records:** each record keeps its number (`id`), so links and child totals still
   line up. **Pictures are left out:** add them to the copy if it needs them.
   A record that left a *required* field empty (from before it was required) gets that

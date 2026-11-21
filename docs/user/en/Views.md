@@ -15,7 +15,7 @@ The bar above a table shows **Grid**, its List and Kanban views, and its Filter 
 - **Right-click** (Windows) or **long-press** (Android) a View or Filter Set button for
   **Rename** and **Delete** options.
 - **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> provides reorder, rename, delete and restore options for views and, in their own section, Filter Sets.
-- **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List and Kanban, next to Manage views) sets the open view's fields, sorting, grouping and Filter.
+- **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List and Kanban, next to Manage views) sets the open view's fields, sorting, grouping, Filter and Form.
 - When there are more buttons than fit, the bar shows a scrollbar you can drag (on Android you
   can also swipe).
 
@@ -91,6 +91,13 @@ is hidden.
 **None**, or one of the table's Filter Sets, kept with the view on every device. See
 [Filter Sets](Filters.md#filter-sets).
 
+## Forms in List, Kanban and Calendar views
+
+When a table has [more than one form](Forms.md#several-forms), **Configure view** has a **Form**
+choice: the default form, or another, used when this view adds or opens a record. It's kept
+with the view on every device. The Calendar chooses one per table in its **Lists** panel (see
+[Calendar](#calendar)).
+
 ## Calendar
 
 **Calendar** <img src="../images/icons/Calendar.png" alt="" width="22" align="absmiddle"> in the sidebar shows records from any tables with a date or date-and-time field,
@@ -100,6 +107,8 @@ by **Day**, **Week** or **Month**.
   it with **Done**.
 - **A Filter** appears under each chosen table that has Filter Sets: **None**, or a Filter Set
   applied as it would be in the grid. This choice is kept per device.
+- **A Form** appears under each chosen table that has more than one form: the one an entry
+  opens with. This choice is kept with the calendar on every device.
 - **Where an entry goes:** each table's **Calendar field** (**Settings → Tables and fields →
   Manage tables**): a single date, or a start and end date for a range. If it's never set, the
   first date field is used.

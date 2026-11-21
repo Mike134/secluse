@@ -20,8 +20,9 @@ anything about *how this screen looks or what this device does* stays on the dev
 | **Grid**: column widths, order, hidden and frozen columns, wrap | Per device | The column menu. **Restore default view** resets them on this device. |
 | **Grid**: sort, filter, grouping, column footers and **Use Color** | Per device | The column menu. |
 | **Filter Sets** | Shared | The buttons on the view bar, and the filters List, Kanban and Calendar can use. |
-| **List and Kanban views** | Shared | Including a view's own Filter choice. |
-| The Calendar's **Lists** (which tables it shows) | Shared | |
+| **List and Kanban views** | Shared | Including a view's own Filter and Form choices. |
+| **Form layouts** (a table's forms) | Shared | Manage tables → Form layout, or Edit form layout in a form. Which sections are open is not kept. |
+| The Calendar's **Lists** (which tables it shows) | Shared | Including the Form each table opens with. |
 | The Filter the Calendar applies to each table | Per device | Calendar → Lists. |
 | **Theme** | Shared | Settings → Appearance. |
 | Background, accent and font colors | Shared | Settings → Appearance. |
