@@ -1,5 +1,5 @@
 # Settings
-Last Reviewed: 2026-10-04
+Last Reviewed: 2026-11-22
 
 Settings is divided into categories. On Windows they're listed on the left, and the chosen one
 shows on the right. On Android the list comes first: tap a category to open it, and Back
@@ -9,7 +9,7 @@ returns to the list. The **Search settings** box narrows the list as you type ("
 | Category | What's in it |
 |---|---|
 | **General** | **Health**, and **About and updates**: the version, **Check for updates**, the User Guide and the open-source licences (see [Health and Troubleshooting](Health_and_Troubleshooting.md)).
-| **Appearance** | Theme, accent color, fonts, colors, row heights, the sidebar, row stripes and the Calendar's text |
+| **Appearance** | Theme, accent color, fonts, colors, row heights, the sidebar, **Styles** and the Calendar's text |
 | **Tables and fields** | **New table**, **Manage tables**, **Manage fields** (see [Tables and Records](Tables_and_Records.md#tables)) |
 | **Automation** | **Manage events**, **Scheduled events**, **Background processes**, and **Allow scripts to use the internet on this device** (off until you turn it on; see [Scripts and Events](Scripts_and_Events.md#web-requests)) |
 | **Hub and sync** | Pairing with a hub, leaving it, pairing again (see [Hub and Sync](Hub_and_Sync.md)) |
@@ -48,15 +48,11 @@ returns to the list. The **Search settings** box narrows the list as you type ("
 - **Sidebar group headers:** the text size of the group names in the sidebar (per device).
 - **Sidebar dividers:** the height and thickness of the bar between your tables and **Search**,
   **Calendar**, **Scripts** and **Settings** (per device).
-- **Row stripes:** alternating row colors, each with its own switch and color:
-  - **Grid view:** rows alternate.
-  - **List view entries:** alternate too, starting fresh in each group when the view is grouped.
-  - **List view group headers:** alternate among themselves, separately from the entries.
-
-  Each stripe can also have its own **font color**, for when a dark stripe makes the normal
-  text hard to read. It only changes the text on that stripe.
+- **Styles:** the look of your records (form labels and values, the grid, the List view and
+  their row colors), saved with a name and chosen for each table, List view or form. Row
+  stripes are part of a style now. See [Styles](Styles.md).
 - **Calendar:** the size of calendar entries (in month view also the day numbers) and **Wrap
   entry text** (per device). See [Views](Views.md#calendar).
 
-Colors and stripes are shared by all your devices; anything marked *per device* isn't. See
+Colors and styles are shared by all your devices; anything marked *per device* isn't. See
 [Hub and Sync](Hub_and_Sync.md#what-syncs-and-what-stays-on-one-device).

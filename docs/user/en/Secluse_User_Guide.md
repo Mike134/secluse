@@ -27,6 +27,7 @@ Last Reviewed: 2026-10-04
 | [What Is Shared and What Is Not](What_Is_Shared.md)         | What reaches every device, and what stays on one                            |
 | [Backup and Restore](Backup_and_Restore.md)                 | Who backs up, checking a backup, restoring and rolling back                 |
 | [Settings](Settings.md)                                     | Every Settings category                                                     |
+| [Styles](Styles.md)                                         | The look of forms, the grid and lists, saved and reused                     |
 | [Health and Troubleshooting](Health_and_Troubleshooting.md) | The Health screen and fixing problems                                       |
 | [Keyboard Shortcuts](Keyboard_Shortcuts.md)                 | Shortcuts on Windows                                                        |
 | [Templates](Templates.md)                                   | The built-in templates and how to use them|

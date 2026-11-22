@@ -15,7 +15,7 @@ The bar above a table shows **Grid**, its List and Kanban views, and its Filter 
 - **Right-click** (Windows) or **long-press** (Android) a View or Filter Set button for
   **Rename** and **Delete** options.
 - **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> provides reorder, rename, delete and restore options for views and, in their own section, Filter Sets.
-- **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List and Kanban, next to Manage views) sets the open view's fields, sorting, grouping, Filter and Form.
+- **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List and Kanban, next to Manage views) sets the open view's fields, sorting, grouping, Filter and Form, and for a List view its **Style** (see [Styles](Styles.md)).
 - When there are more buttons than fit, the bar shows a scrollbar you can drag (on Android you
   can also swipe).
 
@@ -54,7 +54,7 @@ The column menu <img src="../images/icons/Column_Menu.png" alt="" width="22" ali
 | **Group by this column** / **Ungroup** | Groups the rows by this column's values, with a row per group you can expand or collapse; one column at a time. | Every column |
 | **Filter by value…** | Pick one of the dropdown's choices to show only those records. | Dropdowns |
 | **Set column footer…** | Adds a line under the column with its **Sum**, **Average**, **Min**, **Max** or **Count** (of the records showing, after any filter); **None** removes it. | Number, currency and percentage columns |
-| **Use Color** / **Stop using color** | Colors each row's text with the record's color: from a **Color** field, or from a dropdown whose list has a Color field (a *Status* list with a color per status, for example). | Color fields, and dropdowns |
+| **Use Color** / **Stop using color** | Colors each row's text (or its background, or both, as the table's [style](Styles.md#grid) says) with the record's color: from a **Color** field, or from a dropdown whose list has a Color field (a *Status* list with a color per status, for example). | Color fields, and dropdowns |
 
 All of these are kept **per device**: arranging a grid on your PC doesn't change it on your
 phone. Keyboard shortcuts for the grid are in

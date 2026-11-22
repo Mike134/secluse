@@ -31,3 +31,5 @@ Last Reviewed: 2026-10-04
   exactly what you typed, so **Enter** or **Tab** keeps it. The down arrow moves to a
   suggestion, **Enter** or **Tab** then picks it; **Escape** closes the list. In the grid, pick
   a suggestion by clicking it (the arrow keys move between cells there).
+- **Every value at once:** in a field that offers suggestions, type a period (**.**) alone, or
+  click **▾** at the end of the field, to list every value already used in that column.

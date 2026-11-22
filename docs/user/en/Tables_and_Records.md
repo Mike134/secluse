@@ -54,6 +54,8 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
 - **Rename** it (to a name no other table has).
 - Change its **Description**.
 - Change its **Icon**.
+- Choose its **Style**: how its records look on forms, in the grid and in List views.
+  **Default** unless you pick another. See [Styles](Styles.md).
 
 - **Sort by:** the field that orders this table's records wherever they're offered in a
   dropdown or link (for example a *Position* field), instead of alphabetical order. Numbers sort

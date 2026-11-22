@@ -31,7 +31,7 @@ anything about *how this screen looks or what this device does* stays on the dev
 | Font size | Per device | So a phone and a large monitor can differ. |
 | Sidebar color | Shared | Settings → Appearance → Sidebar. |
 | Sidebar group header size, sidebar divider | Per device | Settings → Appearance → Sidebar. |
-| Row stripes, their colors and font colors | Shared | Settings → Appearance → Row colors. |
+| **Styles**, and which style each table, List view and form uses | Shared | Settings → Appearance → Styles. Row stripes are part of a style. Sizes are percentages of each device's own font size and row heights. |
 | Grid row heights | Per device | Settings → Appearance. |
 | Calendar text size and wrapping | Per device | Settings → Appearance → Calendar. |
 | **Scripts**, event bindings and scheduled events | Shared | Including which devices a scheduled event runs on. |

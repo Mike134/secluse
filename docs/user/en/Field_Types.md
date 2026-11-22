@@ -10,7 +10,7 @@ the data.
 
 | Field type | What it does |
 |---|---|
-| Text | Plain text. As you type, it suggests values already used in the same column (turn *Autocomplete suggestions* off per field). |
+| Text | Plain text. As you type, it suggests values already used in the same column; type **.** alone or tap **▾** to list them all (turn *Autocomplete suggestions* off per field). |
 | Whole number | A number without decimals. |
 | Decimal number | A number with decimals, with an optional number of decimal places. |
 | True/False | A checkbox in the grid and the form. Wherever you type its value (a default, a filter) it's **true** or **false**, or **1** or **0**; an unticked box is false. Scripts get a real `true` or `false`. |

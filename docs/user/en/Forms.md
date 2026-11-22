@@ -184,6 +184,9 @@ items you add.
 - **Drag** an item by its handle to move it.
 - **Add** adds a **Section**, a **Tab**, **Linked records** or **Child records**.
 - **Tap or click** an item for its options.
+- **Style**, above the list: how this form looks (labels, values, field boxes, spacing).
+  **Table's style** uses the table's; pick another to give this form its own. See
+  [Styles](Styles.md).
 - **Preview** shows the form as it will look (on Windows, choose a wide or a narrow screen).
   It's for looking only: nothing can be typed or saved there.
 - **Save** keeps the layout. Leaving with unsaved changes asks whether to save them.
@@ -283,6 +286,9 @@ and Kanban view can choose its form in **Configure view**, and the Calendar per 
 - **Suggestions:** in a text field that offers them, the first line of the list is exactly what
   you typed, so **Enter** or **Tab** keeps it. The down arrow moves to a suggestion, **Enter** or
   **Tab** then picks it, and **Escape** closes the list.
+- **Every value at once:** type a period (**.**) alone in the field, or tap **▾** at its end, to
+  list every value already used in the column. Picking one replaces the period. A field
+  holding only a period is never saved: leave it and it goes back to what it held.
 
 See also [Keyboard Shortcuts](Keyboard_Shortcuts.md).
 
