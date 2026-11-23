@@ -84,6 +84,11 @@ is hidden.
   different **Group field** starts from that field's own order.
 - **Hide empty columns** in **Configure view** shows only columns with cards. While you drag a
   card, every column shows, so you can still drop it into an empty one.
+- **Card color** in **Configure view**: a Color field, or a dropdown lookup (its list's colors),
+  gives each card its record's color. The view's [style](Styles.md#kanban) says whether that
+  colors an edge down the card (the default), the whole card or its title.
+- **Style** in **Configure view**: how the cards and columns look. **Table's style** uses the
+  table's. See [Styles](Styles.md#kanban).
 
 ## Filters in List and Kanban views
 
@@ -121,4 +126,7 @@ by **Day**, **Week** or **Month**.
   month view it also sizes the day numbers) and **Wrap entry text**, which shows long entries
   on several lines instead of cutting them off. *Both are per device*.
 - **Colors:** an entry takes its color from the table's Color field, if you provided one.
+- **Style:** each entry looks as its table's [style](Styles.md#calendar) says. **Style** at the
+  top of **Lists** can give the whole calendar one style instead. This choice is kept with the
+  calendar on every device.
 - Weeks start on Monday.

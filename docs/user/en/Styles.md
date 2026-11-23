@@ -2,8 +2,8 @@
 Last Reviewed: 2026-11-22
 
 A **style** is the look of your records: the labels and values on a form, the grid's headers,
-cells and row colors, and the List view's entries and group headers. You save a style with a
-name and choose it for a table, a view or a form.
+cells and row colors, the List view's entries and group headers, Kanban cards and columns, and
+calendar entries. You save a style with a name and choose it for a table, a view or a form.
 
 The **theme** (Settings → Appearance) is the look of the app itself: the accent, background,
 sidebar, font and light or dark. A style sits on top of it, and anything a style leaves
@@ -11,7 +11,8 @@ unset comes from the theme. A new, empty style looks exactly like Secluse withou
 
 ## Which style is used
 
-1. A **List view** or a **form** that names its own style uses that one.
+1. A **List view**, **Kanban view**, the **Calendar** or a **form** that names its own style
+   uses that one.
 2. Otherwise the **table's** style, if it has one.
 3. Otherwise **Default**.
 
@@ -35,8 +36,8 @@ Settings → Appearance → **Styles** lists your styles and which tables use th
 
 ## Changing a style
 
-The style's screen has three tabs, **Form**, **Grid** and **List**, and a **Preview** of that
-tab's area. The preview's **Light / Dark** switch shows the style on a light or a dark theme,
+The style's screen has five tabs, **Form**, **Grid**, **List**, **Kanban** and **Calendar**, and
+a **Preview** of that tab's area. The preview's **Light / Dark** switch shows the style on a light or a dark theme,
 so you can check it reads well on both. Every change is saved as you make it.
 
 ### Text
@@ -89,17 +90,45 @@ on each device.
 | **Group headers** | The heading above each group. |
 | **Row colors** | **Alternate entry colors** and **Alternate group header colors**, each with its own stripe color and text color. Entries start fresh in each group; group headers alternate among themselves. |
 
+### Kanban
+
+| Item | What it is |
+|---|---|
+| **Card title** and **Card second line** | Each card's first line and the fields under it. |
+| **Column headers** | The name at the top of each column. |
+| **Cards** | **Card color**, **Card border**, **Rounded** or **Square** corners, and **Comfortable** or **Compact** spacing. |
+| **Record color** | When the view has a **Card color** field (**Configure view**), each card takes its record's color. Choose whether it colors an **Edge** down the card's left side (the default), the card's **Background** (its text turns black or white to stay readable) or its title **Text**. |
+| **Columns** | **Header background**, **Column color** behind the cards, and **Show the number of cards**. |
+
+### Calendar
+
+A calendar can show several tables at once, so each entry uses **its own table's style**:
+Tasks and Appointments can look different side by side. If the calendar chooses a style of its
+own (**Lists**, then **Style**), every entry uses that one instead. The calendar's own parts,
+the day headings and today's color, come from the calendar's style, or **Default**.
+
+| Item | What it is |
+|---|---|
+| **Entries** | Entries in Month and Week views. **Size** is a percentage of each device's own **Calendar text** size (Settings → Appearance). |
+| **Day entries** and **Table names** | The title and the table name under it in Day view, and in a day's list (tap a day in Month view). |
+| **Entry color** | For records with no color of their own. **Rounded** or **Square** corners. |
+| **Record color** | A record with a Color field shows in that color. Choose whether it fills the entry's **Background** (as before), colors its **Text**, or draws an **Edge** down its left side. |
+| **Day headings** | The day numbers in Month and Week views and the date above a day's list. |
+| **Today's color** | Today's border and number, with a light tint of it behind the day. |
+
 ## Choosing a style
 
 - **A table:** Settings → Tables and fields → **Manage tables**, select the table, then **Style**.
-- **A List view:** **Configure view**, then **Style**. (Kanban and Calendar don't use styles yet.)
+- **A List or Kanban view:** **Configure view**, then **Style**.
+- **The Calendar:** **Lists**, then **Style** at the top.
 - **A form:** the form layout editor, **Style** above the list of items.
 
-Each offers **Default** (or, for a List view or form, **Table's style**) and every style you've
-saved.
+Each offers **Default** (or, for a view or form, **Table's style**; for the Calendar, **Each
+table's style**) and every style you've saved.
 
 ## Shared with your devices
 
-Styles, and which style each table, view and form uses, are shared by all your devices. Sizes
+Styles, and which style each table, view, form and the Calendar uses, are shared by all your
+devices. Sizes
 and row heights are percentages, so each device keeps its own **Font size** and row heights.
 See [What Is Shared and What Is Not](What_Is_Shared.md).
