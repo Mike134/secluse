@@ -1,0 +1,85 @@
+name: Submit a template pack
+description: Share a template pack so it can be reviewed and listed in the catalog.
+title: "[Pack] "
+labels: ["pack: submitted"]
+assignees: ["Mike134"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your pack. Every pack is reviewed before it's listed: its scripts
+        are read line by line, its records checked for anything personal, and the pack is
+        tried in Secluse. You'll hear back on this issue.
+
+        **Issues are public**, and so is your pack once it's listed. Make sure it holds
+        nothing personal.
+  - type: input
+    id: name
+    attributes:
+      label: Pack name
+      description: As it should appear in the catalog.
+      placeholder: "Recipe Box"
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What it's for
+      description: |
+        One or two sentences for the catalog, then anything else a reviewer should know:
+        how the tables fit together, what the scripts do.
+      placeholder: "Keep recipes with their ingredients and a shopping list made from them."
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The pack file
+      description: |
+        Export it from Secluse: **Manage tables → Export template pack** next to a table.
+        GitHub won't take a `.secluse-pack` file as it is, so put it in a `.zip` file (or
+        add `.txt` to the end of its name), then drag it into this box.
+    validations:
+      required: true
+  - type: dropdown
+    id: records
+    attributes:
+      label: Does it include records?
+      options:
+        - "No, just the tables"
+        - "Yes, lists anyone could use (statuses, categories, ...)"
+    validations:
+      required: true
+  - type: dropdown
+    id: scripts
+    attributes:
+      label: Does it include scripts?
+      options:
+        - "No"
+        - "Yes, they only work on the pack's own tables"
+        - "Yes, and some reach the internet or other tables (please explain above)"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Secluse version you made it with
+      description: Settings → About and updates, e.g. "1.0.23".
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Name to show with the pack (optional)
+      description: A name or handle for the catalog's credit. Leave empty to stay anonymous.
+    validations:
+      required: false
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Sharing
+      options:
+        - label: I wrote this pack and offer it under [CC0](https://creativecommons.org/publicdomain/zero/1.0/), so anyone may use, change and share it.
+          required: true
+        - label: I've checked that the pack and this issue hold nothing personal.
+          required: true
