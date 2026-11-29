@@ -10,9 +10,11 @@ was reviewed.
 
 ## Packs to download
 
+<!-- catalog:start -->
 | Pack | What it's for | Download | Rate it |
 |---|---|---|---|
 | *The first packs are being prepared.* | | | |
+<!-- catalog:end -->
 
 ## How to import a pack
 
@@ -42,6 +44,8 @@ Contacts, Books, Movies, Expenses, Subscriptions, Journal and Household Inventor
 Each pack has a discussion thread, linked in the table above and from the pack itself in
 Secluse (**Rate this pack**). React with 👍 or ❤️, or leave a comment: what you use it for,
 what you'd change, or a question. You need a GitHub account to rate or comment.
+The number beside **Rate it** is how many people gave the pack 👍 or ❤️ when this list was last
+updated.
 
 ## Share your own pack
 

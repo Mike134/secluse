@@ -1,5 +1,5 @@
 # Views
-Last Reviewed: 2026-10-03
+Last Reviewed: 2026-11-29
 
 Views provide different ways of looking at a table's records. Every table has a **Grid**; you can add
 **List** and **Kanban** views to any table, and the **Calendar** shows records from several
@@ -8,7 +8,8 @@ tables at once. Views reach every device. To show only some records in a view, u
 
 ## The View Bar
 
-The bar above a table shows **Grid**, its List and Kanban views, and its Filter Sets.
+The bar above a table shows **Grid**, its List and Kanban views, its script buttons, and its
+Filter Sets, in that order.
 
 - **New view** <img src="../images/icons/New_View.png" alt="" width="22" align="absmiddle"> (after the view
   buttons) adds a List or Kanban view.
@@ -16,6 +17,10 @@ The bar above a table shows **Grid**, its List and Kanban views, and its Filter 
   **Rename** and **Delete** options.
 - **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> provides reorder, rename, delete and restore options for views and, in their own section, Filter Sets.
 - **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List and Kanban, next to Manage views) sets the open view's fields, sorting, grouping, Filter and Form, and for a List view its **Style** (see [Styles](Styles.md)).
+- **Script buttons** run a script on the records the open view shows. They're made in
+  **Manage events** with the **View bar button** event, and appear in every view of the table:
+  see [View bar buttons](Scripts_and_Events.md#view-bar-buttons). Right-click or long-press one
+  to open **Manage events**.
 - When there are more buttons than fit, the bar shows a scrollbar you can drag (on Android you
   can also swipe).
 
@@ -23,7 +28,8 @@ The bar above a table shows **Grid**, its List and Kanban views, and its Filter 
 
 Spreadsheet-style: one row per record, one column per field. Click a cell to select it and
 again (or double-click) to edit it; every grid edit is saved straight away (see
-[Editing a record](Tables_and_Records.md#editing-a-record)).
+[Editing a record](Tables_and_Records.md#editing-a-record)). A Color cell has its swatch and **Pick a color**
+while you edit it, as in the form; type a hex value such as `#3366CC`, or pick one.
 
 - **The toolbar** has **Import from CSV** <img src="../images/icons/Import_from_CSV.png" alt="" width="22" align="absmiddle"> and **Export to CSV** <img src="../images/icons/Export_to_CSV.png" alt="" width="22" align="absmiddle"> (see
   [Import and Export](Import_and_Export.md)) and **Restore default view** <img src="../images/icons/Restore_Default_View.png" alt="" width="22" align="absmiddle">, which resets column

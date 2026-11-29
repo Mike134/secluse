@@ -31,7 +31,7 @@ the script's name and the whole error on the clipboard, ready to paste into a no
 
 ```javascript
 // The record the script was started from (a form, a button or a record event);
-// null for a scheduled script, or a button with no record.
+// null for a scheduled script, a view bar button, or a button with no record.
 record.get('Field Name')        // read a field
 record.set('Field Name', value) // change a field
 record.save()                   // save the changes
@@ -51,6 +51,9 @@ table('Table Name').find({Status: 'open'}) // records whose fields equal these v
 table('Table Name').create({Name: 'x'})  // add a record (saved when the script finishes)
 table('Table Name').update(id, {Name: 'y'}) // change these fields of the record with this id,
                                          //   leaving the others as they are (saved when the script finishes)
+
+// Only in a view bar button's script (null in every other script).
+view.records()                 // the records the open view shows, in its order, after its Filter Set
 
 notify('message')              // a message on screen, or a Windows/Android notification
                                //   when Secluse is in the background
@@ -189,7 +192,8 @@ if (reply.indexOf('<<') === 0) {
 In Settings → Automation
 - **Manage events**: for one table. Choose the table, then the
   event; for **Field changed** also the field, for **Button clicked** the button field, and for
-  **Timer started** or **Timer stopped** the Timer field.
+  **Timer started** or **Timer stopped** the Timer field. For a **View bar button**, a label
+  and an optional icon (see [View bar buttons](#view-bar-buttons)).
 - **Scheduled events**: not tied to a table.
   - **When Secluse opens** (`app_launch`), or
   - **A repeating schedule:** every N minutes, hours, days or weeks (at least 5 minutes),
@@ -214,9 +218,37 @@ In Settings → Automation
 | Record deleted (`record_deleted`) | A record is deleted, from the grid or the form | After the deletion |
 | Button clicked (`button_clicked`) | A button field is pressed | Unsaved changes in the form are saved first, so the script sees them; a new record is created first. If a required field is empty, the script doesn't run |
 | Timer started (`timer_started`) | A Timer field's **Start** is clicked, in the form or the grid | After the start is saved |
+| View bar button (`view_bar_button`) | Its button in the view bar is pressed | `record` is null; `view.records()` gives the records the open view shows |
 | Timer stopped (`timer_stopped`) | A Timer field's **Stop** is clicked, in the form or the grid | After the stop is saved, so the Timer's total already includes this session. **Reset** fires neither |
 | When Secluse opens (`app_launch`) | Secluse starts | A scheduled event |
 | A repeating schedule | The interval comes round | A scheduled event |
+
+### View bar buttons
+
+A **View bar button** binding puts a button in the table's view bar, after its views and before
+its Filter Sets, in every view of the table (Grid, List and Kanban). Pressing it runs the script
+once, for the whole view rather than one record:
+
+- `view.records()` gives the records the open view shows, in its order: after its Filter Set
+  (in the Grid, after its column filters), the rows inside groups included.
+- `record` is null.
+- The button shows a spinner while the script runs, and can't be pressed again until it's done.
+- To ask before changing anything, use `confirm()` in the script:
+
+```javascript
+const shown = view.records();
+if (confirm('Update ' + shown.length + ' records?')) {
+  for (const r of shown) table('Stocks').update(r.id, {Checked: localTime.iso()});
+  notify('Updated ' + shown.length);
+}
+```
+
+**Label and icon** (the pencil beside the binding in Manage events) changes the button. Right-click (Windows) or
+long-press (Android) the button to open **Manage events**.
+
+**A turned-off button stays in the bar, dimmed.** Pressing it shows the script it runs, with
+**Turn on and run** and **Cancel**. A template pack's buttons arrive like this, so you read the
+script once before it runs.
 
 **The order, when one save sets off several:** saving an existing record gives *Record
 updated*, then *Field changed* for each changed field (in field order), then *Record saved*.

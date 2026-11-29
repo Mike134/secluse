@@ -1,5 +1,5 @@
 # Getting Started with Secluse
-Last Reviewed: 2026-10-01
+Last Reviewed: 2026-11-28
 
 ## System Requirements
 
@@ -73,9 +73,16 @@ firewall rule.
 
 ## The first screen
 
-A new install opens to four choices:
+A new install opens to the **welcome card** (so does any device with no tables yet):
 
-- **Create your first table:** start using Secluse on this device on its own.
+- **Start from a template pack:** ready-made tables with their fields, forms and views set up.
+  - **Start from a template…** lists the templates that come with Secluse (Contacts, Books,
+    Expenses and more) and any you've saved; pick one and name the table.
+  - **Browse template packs** opens the list of reviewed packs on GitHub, where Secluse is
+    published, to download.
+  - **Import a pack…** adds a pack file someone gave you, after showing you everything in it.
+  See [Templates](Templates.md) and [Template packs](Templates.md#template-packs).
+- **Build your own table:** start from scratch, choosing every field yourself.
 - **Explore with sample data:** adds three sample tables in a sidebar group called
   **Demo Group**, so you can try things before building your own:
   - *Demo All Fields* has one field of every kind, with three sample records. Its

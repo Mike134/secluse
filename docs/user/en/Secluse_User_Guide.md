@@ -30,7 +30,7 @@ Last Reviewed: 2026-10-04
 | [Styles](Styles.md)                                         | The look of forms, the grid and lists, saved and reused                     |
 | [Health and Troubleshooting](Health_and_Troubleshooting.md) | The Health screen and fixing problems                                       |
 | [Keyboard Shortcuts](Keyboard_Shortcuts.md)                 | Shortcuts on Windows                                                        |
-| [Templates](Templates.md)                                   | The built-in templates and how to use them|
+| [Templates](Templates.md)                                   | The built-in templates, your own, and sharing template packs|
 | [Advanced Topics](Advanced_Topics.md)                       | Less common setups|
 | [Known Limitations](Known_Limitations.md)                   | What Secluse doesn't do (yet)|
 | [About](About.md)   | About Secluse |

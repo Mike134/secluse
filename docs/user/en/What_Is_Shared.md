@@ -1,5 +1,5 @@
 # What Is Shared and What Is Not
-Last Reviewed: 2026-10-04
+Last Reviewed: 2026-11-28
 
 With a hub, some things you set up reach all your devices, and some stay on the device where you
 set them. **Rule of thumb:** anything about *your data and how it's organised* is shared;
@@ -38,6 +38,7 @@ anything about *how this screen looks or what this device does* stays on the dev
 | Whether scheduled events run here in the background | Per device | Settings → Automation. |
 | Whether scripts may use the internet here | Per device | Settings → Automation. Off until you turn it on. |
 | Templates you saved | Shared | The built-in templates come with the app. |
+| Tables imported from a template pack | Shared | They're ordinary tables once imported. The pack file itself isn't synced. |
 | Backup settings (a device on its own) | Per device | With a hub, the Hub makes the backups. |
 | Retired devices, purges, each device's last full sync | Shared | Settings → Maintenance → Data maintenance. |
 | Notification, camera, location and file permissions | Per device | Granted in Windows or Android. |

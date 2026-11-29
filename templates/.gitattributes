@@ -1,0 +1,2 @@
+# A pack is listed by its hash: keep its bytes exactly as reviewed.
+*.secluse-pack -text

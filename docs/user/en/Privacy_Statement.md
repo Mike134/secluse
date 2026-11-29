@@ -1,5 +1,5 @@
 # Secluse Privacy Statement
-Last Reviewed: 2026-10-26
+Last Reviewed: 2026-11-28
 
 Secluse is built so that your data is yours alone.
 
@@ -14,7 +14,8 @@ Secluse and, if you use one, on the PC running the Secluse Hub:
 - Windows: `%LOCALAPPDATA%\Secluse`, and `%LOCALAPPDATA%\Secluse Hub` on the hub PC.
 - Android: Secluse's private app storage.
 
-Backups go only to folders you choose.
+Backups go only to folders you choose. A template pack you export goes only where you save or
+paste it, and holds records only for the tables you tick.
 
 **How it travels.** Devices sync only with a Secluse Hub they have been paired with on your
 own network, over an encrypted connection. The hub accepts no device that hasn't been

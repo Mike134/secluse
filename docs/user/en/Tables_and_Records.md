@@ -74,8 +74,12 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
   text, Show when and child records (see [Form layout](Forms.md#form-layout)).
 - **Duplicate table button:** makes a copy of the table, with or without its records (see
   [Duplicating a table](#duplicating-a-table)).
-- **Save as Template button:** keeps this table's design (its fields and form layouts, not its records) as a template
+- **Save as Template button:** keeps this table's design (its fields, form layouts, views and Filter Sets, not its records) as a template
   for new tables (see [Templates](Templates.md)).
+- **Export template pack button:** saves this table, the tables it links to, and (if you
+  choose) their records and scripts as a file to share with someone else. **Import template
+  pack**, the download button at the top of Manage tables, adds a pack someone shared with you
+  (see [Template packs](Templates.md#template-packs)).
 - **Delete button** deletes the table.(see [Deleting a table](#deleting-a-table-or-a-field)) 
 
 ### Duplicating a table

@@ -1,4 +1,4 @@
-Secluse 1.0.22 -- third-party notices
+Secluse 1.0.23 -- third-party notices
 
 Secluse and Secluse Hub are built with the open-source software listed below.
 
@@ -34774,3 +34774,16 @@ The app's icons are Google's Material Icons (in Flutter's icon font) and two Mat
 Symbols, new_window and library_add, drawn from Google's published SVG files.
 Copyright Google LLC. Licensed under the Apache License, Version 2.0
 (https://www.apache.org/licenses/LICENSE-2.0).
+
+--------------------------------------------------------------------------------
+Table icons in the official template packs
+
+Some of the table icons in the official template packs (Agenda, Projects,
+Subscription Tracker, Shipment and Minimum Input) are Google Material Symbols,
+Copyright Google LLC, licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0).
+
+Others are from Font Awesome Free by Fonticons, Inc. (https://fontawesome.com),
+licensed under the Creative Commons Attribution 4.0 International License
+(https://creativecommons.org/licenses/by/4.0/). They are used as PNG pictures,
+converted from the original icons.
