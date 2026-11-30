@@ -1,5 +1,5 @@
 # Secluse Support
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-11-29
 
 ## Getting help with Secluse
 
@@ -7,18 +7,20 @@ Last Reviewed: 2026-09-28
    
 **If something seems wrong, open Settings → Health** in Secluse. It checks sync, the database and backups, explains any problem in plain words, and offers a fix where it can.
 
-**Have a question, or an idea to talk through?** Ask in [Discussions](https://github.com/Mike134/secluse-releases/discussions). Use **Q&A** for "how do I…?" and **Ideas** for suggestions. Other users may answer too.
+**Have a question, or an idea to talk through?** Ask in [Discussions](https://github.com/Mike134/secluse/discussions). Use **Q&A** for "how do I…?" and **Ideas** for suggestions. Other users may answer too.
 
-**Found a bug, or want a specific feature?** [Open an issue](https://github.com/Mike134/secluse-releases/issues/new/choose). Pick **Bug report** or **Feature request** and fill in the form.
+**Found a bug, or want a specific feature?** [Open an issue](https://github.com/Mike134/secluse/issues/new/choose). Pick **Bug report** or **Feature request** and fill in the form.
 - **Issues are public**: leave out anything personal.
 - A security problem is reported privately instead; see [SECURITY.md](SECURITY.md).
+
+**No GitHub account?** Email **contact@secluse.app**. Discussions and issues are still the best place: answers there help everyone, and other users can chime in.
 
 ---
 ## What to expect
 
 Secluse is built and maintained by one individual.
 
-Issues and discussions are read regularly, at least once a day for now. There is no guaranteed response time and no guaranteed fix.
+Issues and discussions are read regularly, at least once a day for now. Email is read regularly, usually within a few days. There is no guaranteed response time and no guaranteed fix.
 
 **Bugs that can lose or damage data** come first, then other bugs, then ideas.
 

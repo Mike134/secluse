@@ -41,16 +41,17 @@ its licence.
 
 **Settings → General → About and updates** shows the version you have, with **Check for
 updates**. What changed in each version is in its release notes, on the
-[Releases](https://github.com/Mike134/secluse-releases/releases) page. Secluse Hub has the
+[Releases](https://github.com/Mike134/secluse/releases) page. Secluse Hub has the
 same **About and updates** in its own window.
 
 ## Help and contact
 
-- **Questions and ideas:** [Discussions](https://github.com/Mike134/secluse-releases/discussions).
-- **Bugs and feature requests:** [open an issue](https://github.com/Mike134/secluse-releases/issues/new/choose).
+- **Questions and ideas:** [Discussions](https://github.com/Mike134/secluse/discussions).
+- **Bugs and feature requests:** [open an issue](https://github.com/Mike134/secluse/issues/new/choose).
 - **Security problems:** report them privately, as described in the
   [Security Policy](Security_Policy.md).
 - **What to expect:** [Support](Support.md).
+- **No GitHub account?** Email contact@secluse.app.
 
 ## Copyright and supporting Secluse
 

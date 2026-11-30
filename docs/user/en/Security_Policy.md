@@ -1,5 +1,5 @@
 # Secluse Security Policy
-Last Reviewed: 2026-09-28
+Last Reviewed: 2026-11-29
 
 Secluse is built to keep your data on your own devices. If you find a way that it could be
 read, changed or stolen by someone who shouldn't have it, please report it **privately**.
@@ -25,9 +25,12 @@ only as safe as the device it's on.
 
 ## How to report
 
-Use GitHub's private reporting form: **[Report a vulnerability](https://github.com/Mike134/secluse-releases/security/advisories/new)**.
+Use GitHub's private reporting form: **[Report a vulnerability](https://github.com/Mike134/secluse/security/advisories/new)**.
 It is also under this repository's **Security** tab. Only the maintainer can see what you
 send.
+
+**No GitHub account?** Email **security@secluse.app**. Please follow the same rule: don't share
+the details anywhere else until a fix is out.
 
 **Please don't** open a public issue, post in discussions, or share details elsewhere until a
 fix has been released.

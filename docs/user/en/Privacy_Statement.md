@@ -1,5 +1,5 @@
 # Secluse Privacy Statement
-Last Reviewed: 2026-11-28
+Last Reviewed: 2026-11-29
 
 Secluse is built so that your data is yours alone.
 
@@ -43,6 +43,10 @@ paired.
   device can request web addresses written in it, when it runs. Those requests go only where
   the script says and carry only what the script puts in them, such as a stock symbol or a
   key you got from the service. Secluse adds nothing about you, your devices or your data.
+
+**If you email Secluse.** A message to contact@secluse.app is read by Mike and used only to
+answer it. Your address and message stay in that mailbox, hosted by Hostinger, and aren't shared
+or added to any list. Ask, and they're deleted.
 
 **Permissions** Secluse may ask for, only when you use the feature:
 - camera (Image and Barcode fields);

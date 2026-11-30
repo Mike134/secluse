@@ -8,7 +8,7 @@ Last Reviewed: 2026-10-01
 and keep them in sync across your Windows PCs and Android phones, **without any cloud
 service**.
 
-**[⬇ Download Secluse](https://github.com/Mike134/secluse-releases/releases/latest)**: Windows 11 installer and Android app, free.
+**[⬇ Download Secluse](https://github.com/Mike134/secluse/releases/latest)**: Windows 11 installer and Android app, free.
 
 *Secluse* is pronounced seh-KLOOS.
 
@@ -27,7 +27,7 @@ service**.
 
 ## Download
 
-Get the newest version from **[Releases](https://github.com/Mike134/secluse-releases/releases/latest)**:
+Get the newest version from **[Releases](https://github.com/Mike134/secluse/releases/latest)**:
 
 | File                          | For                                                                 |
 | ----------------------------- | ------------------------------------------------------------------- |
@@ -57,14 +57,14 @@ newer version is out.
   backups or running two hubs.
 - **[Privacy Statement](Privacy_Statement.md)**
 - **[Getting help](Support.md)** and **[Security Policy](Security_Policy.md)**
-- **[Third-party notices](https://github.com/Mike134/secluse-releases/blob/main/THIRD-PARTY-NOTICES.txt)**: the open-source software Secluse is
+- **[Third-party notices](https://github.com/Mike134/secluse/blob/main/THIRD-PARTY-NOTICES.txt)**: the open-source software Secluse is
   built with.
 
 ## Getting help and giving feedback
 
 - **Questions and ideas:** start with the [User Guide](Secluse_User_Guide.md), and
-  **Settings → Health** in Secluse if something seems wrong. Then ask in [Discussions](https://github.com/Mike134/secluse-releases/discussions).
-- **Bugs and feature requests:** [open an issue](https://github.com/Mike134/secluse-releases/issues/new/choose). See [SUPPORT.md](Support.md) for what to expect.
+  **Settings → Health** in Secluse if something seems wrong. Then ask in [Discussions](https://github.com/Mike134/secluse/discussions).
+- **Bugs and feature requests:** [open an issue](https://github.com/Mike134/secluse/issues/new/choose). See [SUPPORT.md](Support.md) for what to expect.
 - **Security problems:** report them privately, as described in [SECURITY.md](Security_Policy.md).
 
 ## Supporting Secluse
@@ -99,4 +99,4 @@ This repository holds releases and documentation only.
   or later, grants the right to use them, so a modified or redistributed version must use a
   different name and logo.
 - Secluse includes open-source software, each part under its own license; see
-  [THIRD-PARTY-NOTICES.txt](https://github.com/Mike134/secluse-releases/blob/main/THIRD-PARTY-NOTICES.txt).
+  [THIRD-PARTY-NOTICES.txt](https://github.com/Mike134/secluse/blob/main/THIRD-PARTY-NOTICES.txt).

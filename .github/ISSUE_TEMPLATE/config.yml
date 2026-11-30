@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Secluse User Guide
-    url: https://github.com/Mike134/secluse-releases/blob/main/docs/user/en/Secluse_User_Guide.md
+    url: https://github.com/Mike134/secluse/blob/main/docs/user/en/Secluse_User_Guide.md
     about: How to install, get started and use every feature. Many questions are answered here.
   - name: Questions and ideas
-    url: https://github.com/Mike134/secluse-releases/discussions
+    url: https://github.com/Mike134/secluse/discussions
     about: Ask how to do something, or talk through an idea before it's a feature request.

@@ -11,7 +11,7 @@ body:
         anything personal (real names, addresses, the contents of your records).
 
         Security problems don't belong here. See
-        [SECURITY.md](https://github.com/Mike134/secluse-releases/blob/main/SECURITY.md)
+        [SECURITY.md](https://github.com/Mike134/secluse/blob/main/SECURITY.md)
         to report one privately.
   - type: input
     id: version
