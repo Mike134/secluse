@@ -1,16 +1,20 @@
 # About Secluse
-Last Reviewed: 2026-10-04
+Last Reviewed: 2026-11-30
 
-<!-- Hidden until Mike writes it (1.0.8):
 ## Why Secluse exists
 
-*(Mike to write.)*
--->
+I built Secluse so my everyday information could stay private, on my own devices, without
+depending on outside services. I also wanted one place to build small apps of my own, like the
+Agenda, without having to find and install a new app on Windows and Android each time.
+
+*Mike Nichols*
 
 ## What it stands for
 
 - **Your data stays yours.** It lives only on your own devices and travels only across your
-  own home network, encrypted. See the [Privacy Statement](Privacy_Statement.md).
+  own home network, encrypted. Secluse never sends it to OneDrive, Google Drive, Dropbox or any
+  other cloud service; where you keep your backups is up to you. See the
+  [Privacy Statement](Privacy_Statement.md).
 - **Nothing to sign up for.** No account, no cloud, no analytics and no ads.
 - **Free.** There's no paid version and nothing held back.
 - **You decide when to update.** Secluse only checks for a new version when you ask it to.

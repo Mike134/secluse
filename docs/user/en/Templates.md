@@ -1,5 +1,5 @@
 # Templates
-Last Reviewed: 2026-11-29
+Last Reviewed: 2026-11-30
 
 A template is a ready-made table: its fields are set up for you, and you add the records.
 Choose **Start from a template** in **Settings → Tables and fields → New table**. The new table
@@ -134,8 +134,9 @@ shows in the bar, dimmed, and pressing it shows its script with **Turn on and ru
 needs *Allow scripts to use the internet* on each device; importing a pack never changes that. If
 the preview says a script *names a table in a way Secluse can't follow*, check it after a rename.
 
-**A newer pack:** a pack made by a newer version of Secluse may need you to update first; the
-import says so.
+**A newer pack:** a pack made by a newer version of Secluse may use something your version
+doesn't have yet, such as a new kind of field. The import then says what it is and asks you to
+update Secluse first; nothing is added. Packs made by older versions always import.
 
 ## Sample data
 

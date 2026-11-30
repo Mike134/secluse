@@ -1,5 +1,5 @@
 # Tables and Records
-Last Reviewed: 2026-10-03
+Last Reviewed: 2026-11-30
 
 *The team recommends that before starting to create a table in Secluse you take a moment to work  out any connections the new table will have to other tables, to make sure they exist.*
 
@@ -56,6 +56,8 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
 - Change its **Icon**.
 - Choose its **Style**: how its records look on forms, in the grid and in List views.
   **Default** unless you pick another. See [Styles](Styles.md).
+- **Remember the window size for this table** (Windows only): see
+  [A table's own window size](#a-tables-own-window-size).
 
 - **Sort by:** the field that orders this table's records wherever they're offered in a
   dropdown or link (for example a *Position* field), instead of alphabetical order. Numbers sort
@@ -70,6 +72,10 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
   (and, optionally, which text field is Map Location) for **Capture current location**, and
   **Capture the location when a new record opens**, which fills them as soon as a new record or
   a copy opens (see [Location capture](Field_Types.md#location-capture)).
+
+The buttons below sit beside each table in **Manage tables**; on a phone they're in the table's
+**⋮** menu instead.
+
 - **Form layout button:** arranges the table's form: sections, tabs, fields side by side, help
   text, Show when and child records (see [Form layout](Forms.md#form-layout)).
 - **Duplicate table button:** makes a copy of the table, with or without its records (see
@@ -81,6 +87,22 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
   pack**, the download button at the top of Manage tables, adds a pack someone shared with you
   (see [Template packs](Templates.md#template-packs)).
 - **Delete button** deletes the table.(see [Deleting a table](#deleting-a-table-or-a-field)) 
+
+### A table's own window size
+
+Some tables work best in a narrow window (a List view such as an agenda), others in a wide
+one (a grid with many columns). On Windows, tick **Remember the window size for this table**
+in its Edit dialogue, and the window takes the size it last had for that table each time you
+open it:
+
+- **Turning it on** keeps the size the window has at that moment. After that, whenever you
+  resize the window while the table is open, the new size is kept. A table left maximized opens
+  maximized.
+- **Only the size changes,** not the position. If the size would run off the screen, the window
+  moves just enough to stay on it.
+- **A table without it** leaves the window as it is.
+- **Per PC:** each PC keeps its own setting and sizes, since screens differ; nothing syncs. On
+  Android, the window always fills the screen, so the setting isn't shown.
 
 ### Duplicating a table
 
