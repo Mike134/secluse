@@ -1,5 +1,5 @@
 # Known Limitations
-Last Reviewed: 2026-10-04
+Last Reviewed: 2026-11-30
 
 Things Secluse doesn't do, or does differently, so you know before you look for them.
 
@@ -9,14 +9,19 @@ Things Secluse doesn't do, or does differently, so you know before you look for 
   your data and backups aren't encrypted, so they're only as safe as the device they're on.
   Don't use Secluse for passwords, bank or card numbers, or government ID numbers. See the
   [Security Policy](Security_Policy.md).
+- **Every paired device sees all the data.** There are no separate users or per-person
+  tables: anyone with a device paired to your hub can see and change everything.
 
 ## Devices and sync
 
 - **Syncing needs the Hub PC on and reachable.** Devices exchange changes only through the hub,
   never directly with each other.
+- **Sync happens on your home network.** Away from home, a device's changes wait, and go
+  through when it's back on your home network (or on a VPN that reaches it). See
+  [Hub and Sync](Hub_and_Sync.md).
 - **One hub per group of devices, on a Windows PC.** Android can't run the hub.
-- **No Apple devices.** Secluse runs on Windows 11 and Android 10 or later.
-- **A Filter Set saves only filter conditions,** not sort order or column layout.
+- **Windows 11 and Android 10 or later only.** There's no version for Windows 10, Apple
+  devices or a web browser.
 
 ## Fields
 
@@ -25,6 +30,10 @@ Things Secluse doesn't do, or does differently, so you know before you look for 
 - **Capture current location** fills the street address (*Map Location*) on Android only. On
   Windows it fills the four number fields from the Windows location service, less exactly than
   a phone's GPS, and without altitude.
+
+## Views
+
+- **A Filter Set saves only filter conditions,** not sort order or column layout.
 
 ## Scripts
 

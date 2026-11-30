@@ -56,7 +56,7 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
 - Change its **Icon**.
 - Choose its **Style**: how its records look on forms, in the grid and in List views.
   **Default** unless you pick another. See [Styles](Styles.md).
-- **Remember the window size for this table** (Windows only): see
+- **Remember the window size for this table** (Windows only, on unless you untick it): see
   [A table's own window size](#a-tables-own-window-size).
 
 - **Sort by:** the field that orders this table's records wherever they're offered in a
@@ -91,16 +91,17 @@ The buttons below sit beside each table in **Manage tables**; on a phone they're
 ### A table's own window size
 
 Some tables work best in a narrow window (a List view such as an agenda), others in a wide
-one (a grid with many columns). On Windows, tick **Remember the window size for this table**
-in its Edit dialogue, and the window takes the size it last had for that table each time you
-open it:
+one (a grid with many columns). On Windows, each table remembers its own window size: the
+window takes the size it last had for that table each time you open it.
 
-- **Turning it on** keeps the size the window has at that moment. After that, whenever you
-  resize the window while the table is open, the new size is kept. A table left maximized opens
-  maximized.
+- **The size kept** is the one the window has when you resize it while the table is open, or
+  when you switch to another table. A table left maximized opens maximized. A table you've never
+  opened on this PC keeps whatever size the window has.
 - **Only the size changes,** not the position. If the size would run off the screen, the window
   moves just enough to stay on it.
-- **A table without it** leaves the window as it is.
+- **To turn it off for a table,** untick **Remember the window size for this table** in its
+  Edit dialogue. That table then leaves the window as it is. Ticking it again keeps the size
+  the window has at that moment.
 - **Per PC:** each PC keeps its own setting and sizes, since screens differ; nothing syncs. On
   Android, the window always fills the screen, so the setting isn't shown.
 

@@ -63,7 +63,7 @@ newer version is out.
 ## Getting help and giving feedback
 
 - **Questions and ideas:** start with the [User Guide](docs/user/en/Secluse_User_Guide.md), and
-  **Settings → Health** in Secluse if something seems wrong. Then ask in [Discussions](https://github.com/Mike134/secluse/discussions).
+  **Settings → General → Health** in Secluse if something seems wrong. Then ask in [Discussions](https://github.com/Mike134/secluse/discussions).
 - **Bugs and feature requests:** [open an issue](https://github.com/Mike134/secluse/issues/new/choose). See [SUPPORT.md](SUPPORT.md) for what to expect.
 - **Security problems:** report them privately, as described in [SECURITY.md](SECURITY.md).
 

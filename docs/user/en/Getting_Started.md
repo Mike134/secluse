@@ -1,5 +1,5 @@
 # Getting Started with Secluse
-Last Reviewed: 2026-11-28
+Last Reviewed: 2026-11-30
 
 ## System Requirements
 
@@ -10,6 +10,12 @@ Last Reviewed: 2026-11-28
 - Windows 11 x64
 
 *Secluse Hub is not designed to run on any version of Android.*
+
+## Downloading
+
+Download Secluse from its [latest release](https://github.com/Mike134/secluse/releases/latest),
+under **Assets**: `Secluse-Setup-<version>.exe` for Windows, `Secluse-<version>.apk` for Android.
+Both are free. The Windows setup also installs Secluse Hub.
 
 ## Installing on Windows
 
@@ -37,6 +43,10 @@ Run `Secluse-Setup-<version>.exe`. It installs for your Windows account only, in
 
 Install `Secluse-<version>.apk`. Android asks you to allow installing apps from the browser
 or file manager you opened it with.
+
+**Google Play Protect** asks to scan the app first, because it doesn't come from the Play
+Store, and won't install it until it has. Let it scan; if you downloaded Secluse from its
+release page, it's safe to install when the scan finishes.
 
 **Android only?** Secluse works fully on a single phone or tablet. But two or more Android
 devices can't share data with each other on their own: syncing always goes through
@@ -76,8 +86,9 @@ firewall rule.
 A new install opens to the **welcome card** (so does any device with no tables yet):
 
 - **Start from a template pack:** ready-made tables with their fields, forms and views set up.
-  - **Start from a template…** lists the templates that come with Secluse (Contacts, Books,
-    Expenses and more) and any you've saved; pick one and name the table.
+  - **Start from a template…** lists the templates that come with Secluse, from simple ones
+    such as Contacts and Books to six bigger packs such as Agenda and Projects, and any you've
+    saved; pick one and name the table.
   - **Browse template packs** opens the list of reviewed packs on GitHub, where Secluse is
     published, to download.
   - **Import a pack…** adds a pack file someone gave you, after showing you everything in it.
@@ -102,7 +113,8 @@ A new install opens to the **welcome card** (so does any device with no tables y
 
 **On Windows, Secluse remembers its window:** it opens at the size and position it had when
 you last closed it, maximized if it was. If that screen is no longer connected, it opens at the
-standard size instead.
+standard size instead. Each table also remembers its own window size (see
+[A table's own window size](Tables_and_Records.md#a-tables-own-window-size)).
 
 ## Your first table
 
@@ -121,7 +133,8 @@ standard size instead.
 ## Adding more devices (optional)
 
 1. On one Windows PC that is usually on, install **Secluse Hub**. On the installer's options
-   page, tick **Start with Windows** and **Allow through Windows Firewall**.
+   page, tick **Start Secluse Hub when you sign in to Windows** and **Allow Secluse Hub through
+   Windows Firewall on private networks**.
 2. In the Hub window, choose **Pair a device**. It shows a code, an address and a QR code.
 3. On your first device: **Settings → Hub and sync → Pair with a hub…**, and enter them (or
    scan the QR code on Android). Its data becomes the hub's starting data.
@@ -133,7 +146,8 @@ Details are in [Hub and Sync](Hub_and_Sync.md#pairing-a-device).
 ## Protecting your data
 
 - **When you are using a hub,** backups happen on the Hub: its daily backups hold every device's changes.
-  Keep them on another disk or in a synced folder. Your devices' own backup buttons are
+  Keep them on another disk or in a synced folder (OneDrive, for example: that's your choice;
+  Secluse itself never uploads anything). Your devices' own backup buttons are
   switched off.
 - **With no hub,** in the app turn on **Settings → Backup and restore → Automatic backups**. Backups are
   then the only copy of your data other than the device itself.
