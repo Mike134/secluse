@@ -1,0 +1,1418 @@
+{
+  "secluse_pack": 1,
+  "min_app_version": "1.0.23",
+  "name": "Subscription Tracker",
+  "description": "Every repeating cost, what it adds up to in a year, and what to keep or cancel.",
+  "author": "Secluse",
+  "discussion_url": "https://github.com/Mike134/secluse/discussions/3",
+  "how_to": "Keep every repeating cost in one list and see what they add up to.\n\nAdd each subscription with its Cost and Time Frame (monthly, yearly and so on); Yearly Cost works out what it costs in a year, and the column footers give the totals. Class sorts subscriptions by kind, Importance says how much each matters and Disposition what to do about it: keep, review or cancel. Payment Source is the card or account it's paid from; it starts empty, so add your own.\n\nWhen you change Last Date, the Last Date Changed script works out Next Date from the Time Frame. It arrives turned off: read it, then turn its event on in Settings, Automation, Manage events.",
+  "created": "2026-11-29T17:54:57.015650Z",
+  "tables": [
+    {
+      "key": "subscription_tracker",
+      "name": "Subscription Tracker",
+      "description": "A table to track repetitive costs.",
+      "icon": "image:_table_icons/subscription_tracker/icon/icon_1791042224056.png",
+      "icon_picture": {
+        "file": "icon_1791042224056.png",
+        "data": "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"
+      },
+      "order_by": "subscription",
+      "calendar_field": "{\"mode\":\"single\",\"field\":\"nextdate\"}",
+      "fields": [
+        {
+          "key": "subscription",
+          "name": "Subscription",
+          "format": "text"
+        },
+        {
+          "key": "domain",
+          "name": "Domain",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "domain",
+            "on_delete": "restrict",
+            "displayField": "condition"
+          },
+          "default": "1789220488320551"
+        },
+        {
+          "key": "usedby",
+          "name": "Used By",
+          "format": "text"
+        },
+        {
+          "key": "class_2",
+          "name": "Class",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "class",
+            "on_delete": "restrict",
+            "displayField": "condition"
+          },
+          "default": "none",
+          "required": true
+        },
+        {
+          "key": "timeframe_link",
+          "name": "Period",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "timeframe",
+            "on_delete": "restrict",
+            "displayField": "timeframe",
+            "role": "reminder.timeframe"
+          },
+          "default": "1789493634193334",
+          "required": true
+        },
+        {
+          "key": "timeframe_per_year",
+          "name": "Count",
+          "format": "lookup",
+          "options": {
+            "link_field": "timeframe_link",
+            "source_field": "per_year"
+          }
+        },
+        {
+          "key": "cost",
+          "name": "Cost",
+          "format": "currency"
+        },
+        {
+          "key": "yearlycost",
+          "name": "Yearly Cost",
+          "format": "formula",
+          "options": {
+            "expression": "ROUND({Cost} * {Count}, 2)",
+            "resultType": "number",
+            "decimals": 2
+          }
+        },
+        {
+          "key": "paymentmethod",
+          "name": "Payment Source",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "payment_method",
+            "on_delete": "restrict",
+            "displayField": "condition"
+          },
+          "required": true
+        },
+        {
+          "key": "importance_2",
+          "name": "Importance",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "importance",
+            "on_delete": "restrict",
+            "displayField": "condition"
+          }
+        },
+        {
+          "key": "disposition_2",
+          "name": "Disposition",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "disposition",
+            "on_delete": "restrict",
+            "displayField": "condition"
+          }
+        },
+        {
+          "key": "last_review",
+          "name": "Last Review",
+          "format": "date",
+          "options": {
+            "carryForward": false
+          },
+          "default": "Today"
+        },
+        {
+          "key": "startdate",
+          "name": "Start Date",
+          "format": "date"
+        },
+        {
+          "key": "lastdate",
+          "name": "Last Date",
+          "format": "date",
+          "options": {
+            "saveOnChange": true
+          }
+        },
+        {
+          "key": "nextdate",
+          "name": "Next Date",
+          "format": "date",
+          "options": {
+            "role": "reminder.start"
+          }
+        },
+        {
+          "key": "link",
+          "name": "Link",
+          "format": "text",
+          "options": {
+            "isLink": true
+          }
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean",
+          "default": "1",
+          "required": true
+        },
+        {
+          "key": "notify",
+          "name": "Notify",
+          "format": "boolean",
+          "options": {
+            "saveOnChange": true,
+            "role": "reminder.notify"
+          },
+          "default": "0"
+        },
+        {
+          "key": "remind",
+          "name": "Remind",
+          "format": "integer",
+          "options": {
+            "role": "reminder.remind"
+          },
+          "default": "0"
+        },
+        {
+          "key": "remind_unit",
+          "name": "Remind Unit",
+          "format": "select",
+          "options": {
+            "mode": "inline",
+            "options": [
+              {
+                "key": "minute",
+                "label": "Minute(s)"
+              },
+              {
+                "key": "hour",
+                "label": "Hour(s)"
+              },
+              {
+                "key": "day",
+                "label": "Day(s)"
+              },
+              {
+                "key": "month",
+                "label": "Month(s)"
+              },
+              {
+                "key": "year",
+                "label": "Year(s)"
+              }
+            ],
+            "saveOnChange": true,
+            "role": "reminder.remindUnit"
+          },
+          "default": "day"
+        },
+        {
+          "key": "remind_time",
+          "name": "Remind Time",
+          "format": "time",
+          "options": {
+            "role": "reminder.remindTime"
+          }
+        },
+        {
+          "key": "note",
+          "name": "Note",
+          "format": "text"
+        },
+        {
+          "key": "snoozed_until",
+          "name": "Snoozed until",
+          "format": "dateTime",
+          "options": {
+            "hidden": true,
+            "role": "reminder.snoozedUntil"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "key": 1795299690525528,
+          "type": "form",
+          "name": "Form",
+          "config": {
+            "items": [
+              {
+                "type": "field",
+                "column": "subscription",
+                "width": 75
+              },
+              {
+                "type": "field",
+                "column": "active",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "domain",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "class_2",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "usedby",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "timeframe_link",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "timeframe_per_year",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "cost",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "yearlycost",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "paymentmethod"
+              },
+              {
+                "type": "field",
+                "column": "importance_2",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "disposition_2",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "last_review",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "startdate",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "lastdate",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "nextdate",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "link"
+              },
+              {
+                "type": "field",
+                "column": "notify",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "remind",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "remind_unit",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "remind_time",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "note"
+              }
+            ]
+          }
+        }
+      ],
+      "views": [
+        {
+          "key": 1791240340909624,
+          "type": "kanban",
+          "name": "Disposition",
+          "config": {
+            "group_field": "disposition_2",
+            "primary_field": "subscription",
+            "primary_sort_dir": "asc",
+            "secondary_field": "yearlycost",
+            "secondary_sort_dir": "desc",
+            "extra_fields": [],
+            "filter_view_id": null,
+            "hide_empty_columns": false,
+            "column_order": [
+              "1789496257424242",
+              "1789496298657678",
+              "1789496230655019",
+              "1789496376261977",
+              null
+            ]
+          }
+        },
+        {
+          "key": 1791240446152800,
+          "type": "filter",
+          "name": "Active",
+          "config": {
+            "rows": [
+              {
+                "column": "active",
+                "type": "Equals",
+                "value": "1"
+              }
+            ]
+          }
+        },
+        {
+          "key": 1791241924195789,
+          "type": "kanban",
+          "name": "Class",
+          "config": {
+            "group_field": "class_2",
+            "primary_field": "subscription",
+            "primary_sort_dir": "asc",
+            "secondary_field": "importance_2",
+            "secondary_sort_dir": "desc",
+            "extra_fields": [],
+            "filter_view_id": null,
+            "hide_empty_columns": false,
+            "column_order": [
+              "1789492532287783",
+              "1789492501599152",
+              "1789492675955665",
+              null,
+              "1789492857423945"
+            ]
+          }
+        },
+        {
+          "key": 1794269892393979,
+          "type": "filter",
+          "name": "Yearly",
+          "config": {
+            "rows": [
+              {
+                "column": "timeframe_link",
+                "type": "Equals",
+                "value": "yearly"
+              }
+            ]
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": 1800000000000001,
+          "subscription": "Music streaming",
+          "domain": "1789220488320551",
+          "usedby": "Everyone",
+          "class_2": "1789492675955665",
+          "timeframe_link": "1787690208556454",
+          "cost": "10.99",
+          "importance_2": "1789495961499585",
+          "disposition_2": "1789496230655019",
+          "last_review": "2026-12-01",
+          "startdate": "2025-03-01",
+          "lastdate": "2026-12-01",
+          "nextdate": "2027-01-01",
+          "active": "1",
+          "notify": "0",
+          "remind": "0",
+          "remind_unit": "day",
+          "note": "A sample record: delete it when you add your own."
+        },
+        {
+          "id": 1800000000000002,
+          "subscription": "Cloud storage",
+          "domain": "1789220488320551",
+          "usedby": "Me",
+          "class_2": "1789492675955665",
+          "timeframe_link": "1787690208568286",
+          "cost": "29.99",
+          "importance_2": "1789495575672564",
+          "disposition_2": "1789496230655019",
+          "last_review": "2026-12-01",
+          "startdate": "2024-06-15",
+          "lastdate": "2026-06-15",
+          "nextdate": "2027-06-15",
+          "active": "1",
+          "notify": "0",
+          "remind": "0",
+          "remind_unit": "day",
+          "note": "A sample record: delete it when you add your own."
+        },
+        {
+          "id": 1800000000000003,
+          "subscription": "Cooking magazine",
+          "domain": "1789220488320552",
+          "usedby": "Everyone",
+          "class_2": "1789492501599152",
+          "timeframe_link": "1787690208556454",
+          "cost": "5.99",
+          "importance_2": "1789495990297581",
+          "disposition_2": "1789496257424242",
+          "last_review": "2026-12-01",
+          "startdate": "2026-02-10",
+          "lastdate": "2026-12-10",
+          "nextdate": "2027-01-10",
+          "active": "1",
+          "notify": "0",
+          "remind": "0",
+          "remind_unit": "day",
+          "note": "A sample record: delete it when you add your own."
+        }
+      ]
+    },
+    {
+      "key": "domain",
+      "name": "Domain",
+      "description": "Separate records into parts of life, for example home or work.",
+      "icon": "image:_table_icons/domain/icon/icon_1790533348916.png",
+      "icon_picture": {
+        "file": "icon_1790533348916.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAACXBIWXMAAAsTAAALEwEAmpwYAAABjElEQVR4nO2bTWrDMBSEZ+Ub1LRXKen56t6pUIjbLpKumkVP4F5jikAOxkS2fpxGenoDA7Iggz4s2YMhANAAeAHwC4CZewDQ2TVHq8sAJNRmzdEabMgj8tducqejRetSlLxezgI+7HUfMRejMWfJ/TWBe3u9j5iL0Ziz5P01gXOXAoeKhTparBW4FClwakAjvVtzBiy+W3MGLL5bcwYs/kxzBVhct+YKsLhuTd3SqBOYhdlbg/3BrhbgLjXgxgpeb2Ohh1qA1wK0WyN/a7cOARZ/prkCrN0a2q1vKgWOBS7N3tJuDeFbutFujYsBYjs2HcBiOzYdwGI7Nh3AYs82PYHFdGx6Aovp2NQtXTkwC3Nwtx4lFrhLDchE9F2vq1uLBXZpS+A3AAcA7WTOjN83eF9nCXywWScL2tqxmTtKBG4ngKfZeHrXxQAb3QH4nuT+ALjHdmIJwA9SgdvatvRx4aFlHmjigD8BfF14LRnYV4nA/yGmrtfVsXPU0xZ//ynxI95zCvBax87J58+0f3uRzAUn//yRAAAAAElFTkSuQmCC"
+      },
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "condition",
+          "name": "Domain",
+          "format": "text",
+          "required": true
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean",
+          "default": "true",
+          "required": true
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer",
+          "default": "255"
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          },
+          "default": "#000000"
+        }
+      ],
+      "forms": [
+        {
+          "key": 1795283916048139,
+          "type": "form",
+          "name": "Form",
+          "config": {
+            "items": [
+              {
+                "type": "field",
+                "column": "condition",
+                "width": "third"
+              },
+              {
+                "type": "field",
+                "column": "description"
+              },
+              {
+                "type": "section",
+                "title": "Parameters"
+              },
+              {
+                "type": "field",
+                "column": "active",
+                "width": "third"
+              },
+              {
+                "type": "field",
+                "column": "position",
+                "width": "third"
+              },
+              {
+                "type": "field",
+                "column": "color",
+                "width": "third"
+              }
+            ]
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": 1789220488320551,
+          "condition": "Personal",
+          "description": "Your own matters.",
+          "active": "1",
+          "position": "1",
+          "color": "#0F08CF"
+        },
+        {
+          "id": 1789220488320552,
+          "condition": "Home",
+          "description": "The house and household.",
+          "active": "1",
+          "position": "2",
+          "color": "#069619"
+        },
+        {
+          "id": 1789220488320553,
+          "condition": "Work",
+          "description": "Your job or business.",
+          "active": "1",
+          "position": "3",
+          "color": "#0CAEC4"
+        },
+        {
+          "id": 1789220488320554,
+          "condition": "Family",
+          "description": "Family members and family matters.",
+          "active": "1",
+          "position": "4",
+          "color": "#F50B0D"
+        }
+      ]
+    },
+    {
+      "key": "class",
+      "name": "Class",
+      "description": "Holds values for classifying records.",
+      "icon": "image:_table_icons/class/icon/icon_1790532928715.png",
+      "icon_picture": {
+        "file": "icon_1790532928715.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAACJElEQVR4nO2bwWrDMBBE50PSY8mv1PiSm/+xhHxU1WuhyTVQF4MPxsRG2p1drcADvhgUNNJq38gQ4NChQ4fy1AP4BpAAdGhHl3nO6nknAOP8fKENDQCei3lPHsQ7P66e6JWwNi/euPTCfPRKeGX+OR+HMAvQG/WULfPTe5G6jUWYzH8E6yl08xYTtuoppuaXlcDcedaRMjfPFHsBmjLP7inNmWf2lKbNa3tKCPN9pbtBCPO17gYhzPdCjmsrJoR5DcY0FRPGvGQBtMkvlHkJxzXBJ5x5SUlLF6DE/BuAK4DH/NwAnBGE450g+ZWa/3nx+9O7EwIpGew85p3fqrBPBFKXUTGSM//YWYC7ZsK9kNvScdKGt1yAv9X4XyiUhNyWjNN0+9tOBUzHwz3pjYXjtKg77zTBd1RKemPmOBbnT3PDu8/PVWrecwHChpxO+MWmZFxY8x5NMMd8lWTH+mKzNy7XfOhk1xtzviTZVamUZMz53GTnXim9E+dzk537HSA5cT432ZndAWpzPjfZmd0BInA+J9nR7wCenGeIfgfw4jxT1DuAVgzzIRJgTfOhE+CWWGXfzLc9qzPvznWt2A3PnesaWXT7alwvlRXqqnG9RNacD8V1hvlmuc4y3yTXWWVvwXX3ihoUZ57NdfeKGpQNj81116Q4ELo9m+tuSfFCQh2b625JMRE5z+S6W1JMRiEHrSTFbvHFR/QfG0OFToqHDh1Cc/oHiDF02kuRj6UAAAAASUVORK5CYII="
+      },
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "condition",
+          "name": "Class",
+          "format": "text",
+          "required": true
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean",
+          "default": "1",
+          "required": true
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer",
+          "default": "255",
+          "required": true
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          },
+          "default": "#000000"
+        }
+      ],
+      "records": [
+        {
+          "id": 1789492532287783,
+          "condition": "health",
+          "description": "Health and fitness, such as exercise, blood pressure or a health plan.",
+          "active": "1",
+          "position": "1",
+          "color": "#6A7180"
+        },
+        {
+          "id": 1789492501599152,
+          "condition": "information",
+          "description": "News, reading and learning, such as newspapers, magazines and courses.",
+          "active": "1",
+          "position": "2",
+          "color": "#1E28F4"
+        },
+        {
+          "id": 1789492675955665,
+          "condition": "service",
+          "description": "Something done or provided for you, such as streaming, software or cloud storage.",
+          "active": "1",
+          "position": "3",
+          "color": "#C00928"
+        },
+        {
+          "id": 1791844258459396,
+          "condition": "utility",
+          "description": "Household essentials, such as power, water, internet and phone.",
+          "active": "1",
+          "position": "4",
+          "color": "#820493"
+        },
+        {
+          "id": 1789492857423945,
+          "condition": "none",
+          "description": "No class is assigned.",
+          "active": "1",
+          "position": "255",
+          "color": "#000000"
+        }
+      ]
+    },
+    {
+      "key": "timeframe",
+      "name": "Time Frame",
+      "description": "How often something repeats, and how many times that is in a year.",
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "timeframe",
+          "name": "Period",
+          "format": "text"
+        },
+        {
+          "key": "unit_2",
+          "name": "Unit",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "unit",
+            "on_delete": "restrict",
+            "displayField": "unit"
+          },
+          "default": "none",
+          "required": true
+        },
+        {
+          "key": "multiplier",
+          "name": "Multiplier",
+          "format": "integer"
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean"
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer"
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          }
+        },
+        {
+          "key": "per_year",
+          "name": "Per Year",
+          "format": "integer"
+        }
+      ],
+      "records": [
+        {
+          "id": 1789049142466185,
+          "timeframe": "once",
+          "unit_2": "1789050038032082",
+          "multiplier": "0",
+          "description": "Item is only executed once.",
+          "active": "1",
+          "position": "1",
+          "color": "#D6D5DC",
+          "per_year": "0"
+        },
+        {
+          "id": 1787690208501780,
+          "timeframe": "hourly",
+          "unit_2": "1789050038305978",
+          "multiplier": "1",
+          "description": "Repeats every hour.",
+          "active": "1",
+          "position": "2",
+          "color": "#000000",
+          "per_year": "8760"
+        },
+        {
+          "id": 1787690208519590,
+          "timeframe": "daily",
+          "unit_2": "1789050038323909",
+          "multiplier": "1",
+          "description": "Repeats every day.",
+          "active": "1",
+          "position": "3",
+          "color": "#000000",
+          "per_year": "365"
+        },
+        {
+          "id": 1787690208531008,
+          "timeframe": "weekly",
+          "unit_2": "1789050997621367",
+          "multiplier": "1",
+          "description": "Repeats every week.",
+          "active": "1",
+          "position": "4",
+          "color": "#000000",
+          "per_year": "52"
+        },
+        {
+          "id": 1787690208556454,
+          "timeframe": "monthly",
+          "unit_2": "1789050038342498",
+          "multiplier": "1",
+          "description": "Repeats every month.",
+          "active": "1",
+          "position": "6",
+          "color": "#000000",
+          "per_year": "12"
+        },
+        {
+          "id": 1791843957684389,
+          "timeframe": "quarterly",
+          "unit_2": "1789050038342498",
+          "multiplier": "3",
+          "description": "Repeats every three months.",
+          "active": "1",
+          "position": "7",
+          "color": "#000000",
+          "per_year": "4"
+        },
+        {
+          "id": 1791844051918414,
+          "timeframe": "biannual",
+          "unit_2": "1789050038342498",
+          "multiplier": "6",
+          "description": "Repeats every six months, twice a year.",
+          "active": "1",
+          "position": "8",
+          "color": "#000000",
+          "per_year": "2"
+        },
+        {
+          "id": 1787690208568286,
+          "timeframe": "yearly",
+          "unit_2": "1789050038360246",
+          "multiplier": "1",
+          "description": "Repeats once a year.",
+          "active": "1",
+          "position": "9",
+          "color": "#000000",
+          "per_year": "1"
+        },
+        {
+          "id": 1789493634193334,
+          "timeframe": "none",
+          "unit_2": "1789050038032082",
+          "multiplier": "0",
+          "description": "No time frame assigned.",
+          "active": "1",
+          "position": "254",
+          "color": "#000000",
+          "per_year": "0"
+        }
+      ]
+    },
+    {
+      "key": "payment_method",
+      "name": "Payment Source",
+      "description": "The cards and accounts things are paid from.",
+      "fields": [
+        {
+          "key": "condition",
+          "name": "Name",
+          "format": "text",
+          "required": true
+        },
+        {
+          "key": "type",
+          "name": "Type",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "account_type",
+            "on_delete": "restrict",
+            "displayField": "condition",
+            "saveOnChange": true
+          },
+          "default": "1789751085292860",
+          "required": true
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean",
+          "default": "true",
+          "required": true
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer",
+          "default": "254",
+          "required": true
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          },
+          "default": "#000000",
+          "required": true
+        }
+      ]
+    },
+    {
+      "key": "importance",
+      "name": "Importance",
+      "description": "How much something matters, from essential to can do without.",
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "condition",
+          "name": "Importance",
+          "format": "text",
+          "required": true
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean",
+          "default": "1",
+          "required": true
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer",
+          "default": "255",
+          "required": true
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          },
+          "default": "#000000"
+        }
+      ],
+      "records": [
+        {
+          "id": 1789495575672564,
+          "condition": "essential",
+          "description": "Can't do without it.",
+          "active": "1",
+          "position": "1",
+          "color": "#43D682"
+        },
+        {
+          "id": 1789495961499585,
+          "condition": "useful",
+          "description": "Worth having, and used often.",
+          "active": "1",
+          "position": "2",
+          "color": "#C5C7CE"
+        },
+        {
+          "id": 1789495990297581,
+          "condition": "nice to have",
+          "description": "Enjoyable, but it could go.",
+          "active": "1",
+          "position": "3",
+          "color": "#97D2F7"
+        },
+        {
+          "id": 1789496035547554,
+          "condition": "can do without",
+          "description": "A candidate to cancel.",
+          "active": "1",
+          "position": "4",
+          "color": "#F40C0C"
+        },
+        {
+          "id": 1789495529207284,
+          "condition": "none",
+          "description": "No importance is assigned.",
+          "active": "1",
+          "position": "254",
+          "color": "#000000"
+        }
+      ]
+    },
+    {
+      "key": "disposition",
+      "name": "Disposition",
+      "description": "What is to be done with an item.",
+      "icon": "image:_table_icons/disposition/icon/icon_1790533742700.png",
+      "icon_picture": {
+        "file": "icon_1790533742700.png",
+        "data": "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"
+      },
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "condition",
+          "name": "Disposition",
+          "format": "text",
+          "required": true
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean",
+          "default": "1",
+          "required": true
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer",
+          "default": "254",
+          "required": true
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          },
+          "default": "#000000"
+        }
+      ],
+      "records": [
+        {
+          "id": 1789496230655019,
+          "condition": "keep",
+          "description": "Keep it as it is.",
+          "active": "1",
+          "position": "1",
+          "color": "#43D682"
+        },
+        {
+          "id": 1789496257424242,
+          "condition": "review",
+          "description": "Look at it again before deciding.",
+          "active": "1",
+          "position": "2",
+          "color": "#F1F50B"
+        },
+        {
+          "id": 1789496298657678,
+          "condition": "cancel",
+          "description": "Cancel it or get rid of it.",
+          "active": "1",
+          "position": "3",
+          "color": "#E91317"
+        },
+        {
+          "id": 1789496376261977,
+          "condition": "none",
+          "description": "No disposition is assigned.",
+          "active": "1",
+          "position": "254",
+          "color": "#000000"
+        }
+      ]
+    },
+    {
+      "key": "account_type",
+      "name": "Account Type",
+      "description": "Holds account types like checking, savings, credit card etc.",
+      "icon": "material:account_balance",
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "condition",
+          "name": "Account Type",
+          "format": "text",
+          "options": {
+            "autocomplete": false
+          },
+          "required": true
+        },
+        {
+          "key": "abbreviation",
+          "name": "Abbreviation",
+          "format": "text",
+          "options": {
+            "autocomplete": false
+          },
+          "required": true
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean",
+          "default": "1",
+          "required": true
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer",
+          "default": "255",
+          "required": true
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          },
+          "default": "#000000"
+        }
+      ],
+      "records": [
+        {
+          "id": 1789746942580019,
+          "condition": "checking",
+          "abbreviation": "CK",
+          "description": "An everyday bank account for paying and receiving money.",
+          "active": "1",
+          "position": "1",
+          "color": "#000000"
+        },
+        {
+          "id": 1789750877415575,
+          "condition": "savings",
+          "abbreviation": "SV",
+          "description": "A bank account for money set aside.",
+          "active": "1",
+          "position": "2",
+          "color": "#000000"
+        },
+        {
+          "id": 1789750920432407,
+          "condition": "debit card",
+          "abbreviation": "DC",
+          "description": "A card that pays straight from a bank account.",
+          "active": "1",
+          "position": "3",
+          "color": "#000000"
+        },
+        {
+          "id": 1789750942601182,
+          "condition": "credit card",
+          "abbreviation": "CC",
+          "description": "A card that pays on credit, settled later.",
+          "active": "1",
+          "position": "4",
+          "color": "#000000"
+        },
+        {
+          "id": 1789751003114124,
+          "condition": "point of sale",
+          "abbreviation": "PS",
+          "description": "Paid at the time of purchase, such as cash at the counter.",
+          "active": "1",
+          "position": "5",
+          "color": "#000000"
+        },
+        {
+          "id": 1789751030387915,
+          "condition": "loan",
+          "abbreviation": "LN",
+          "description": "Money borrowed and paid back over time.",
+          "active": "1",
+          "position": "6",
+          "color": "#000000"
+        },
+        {
+          "id": 1789751062444539,
+          "condition": "policy",
+          "abbreviation": "PY",
+          "description": "An insurance policy.",
+          "active": "1",
+          "position": "7",
+          "color": "#000000"
+        },
+        {
+          "id": 1789751085292860,
+          "condition": "none",
+          "abbreviation": "none",
+          "description": "No account type assigned.",
+          "active": "1",
+          "position": "254",
+          "color": "#E10909"
+        }
+      ]
+    },
+    {
+      "key": "unit",
+      "name": "Unit",
+      "description": "Holds the shared units of measure.",
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "unit",
+          "name": "Unit",
+          "format": "text"
+        },
+        {
+          "key": "abbreviation",
+          "name": "Abbreviation",
+          "format": "text"
+        },
+        {
+          "key": "definition",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean"
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer"
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": 1789050038054844,
+          "unit": "each",
+          "abbreviation": "ea",
+          "definition": "One single item.",
+          "active": "1",
+          "position": "2",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038074069,
+          "unit": "package",
+          "abbreviation": "pkg",
+          "definition": "A package holding one or more items.",
+          "active": "1",
+          "position": "3",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038091635,
+          "unit": "case",
+          "abbreviation": "cs",
+          "definition": "A case holding a set number of items or packages.",
+          "active": "1",
+          "position": "4",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038108260,
+          "unit": "millimeters",
+          "abbreviation": "mm",
+          "definition": "Length in millimeters, a thousandth of a meter.",
+          "active": "1",
+          "position": "5",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038127351,
+          "unit": "degrees",
+          "abbreviation": "deg",
+          "definition": "An angle or a temperature, in degrees.",
+          "active": "1",
+          "position": "6",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038144244,
+          "unit": "inches",
+          "abbreviation": "in",
+          "definition": "Length in inches, a twelfth of a foot.",
+          "active": "1",
+          "position": "7",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038163275,
+          "unit": "grams",
+          "abbreviation": "g",
+          "definition": "Weight in grams, a thousandth of a kilogram.",
+          "active": "1",
+          "position": "8",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038181523,
+          "unit": "percent",
+          "abbreviation": "%",
+          "definition": "A part of a hundred.",
+          "active": "1",
+          "position": "9",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038270960,
+          "unit": "dollar",
+          "abbreviation": "$",
+          "definition": "An amount of money, in dollars.",
+          "active": "1",
+          "position": "14",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038305978,
+          "unit": "hour",
+          "abbreviation": "hr",
+          "definition": "Represents an hour of time.",
+          "active": "1",
+          "position": "16",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038323909,
+          "unit": "day",
+          "abbreviation": "day",
+          "definition": "Represents a period of one day.",
+          "active": "1",
+          "position": "17",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050997621367,
+          "unit": "week",
+          "abbreviation": "wk",
+          "definition": "Represents a period of a calendar week.",
+          "active": "1",
+          "position": "18",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038342498,
+          "unit": "month",
+          "abbreviation": "mth",
+          "definition": "Represents a period of a calendar month.",
+          "active": "1",
+          "position": "19",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038360246,
+          "unit": "year",
+          "abbreviation": "yr",
+          "definition": "Represents a period of a calendar year.",
+          "active": "1",
+          "position": "20",
+          "color": "#000000"
+        },
+        {
+          "id": 1789050038032082,
+          "unit": "none",
+          "abbreviation": "none",
+          "definition": "No unit is assigned.",
+          "active": "1",
+          "position": "254",
+          "color": "#000000"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "key": 1791244250473626,
+      "name": "Last Date Changed",
+      "description": "Last Date changes, work out Next Date from the Period.",
+      "code": "// Last Date Changed: when Last Date changes, work out Next Date from the Period.\r\nvar last = record.get('Last Date');\r\n\r\n// Empty Last Date: nothing to do.\r\nif (last) {\r\n  var m = String(last).match(/(\\d{4})-(\\d{2})-(\\d{2})/);\r\n  if (m) {\r\n    var year = Number(m[1]), month = Number(m[2]) - 1, day = Number(m[3]);\r\n\r\n       // Period is a dropdown linked to Time Frame; a script reads its text (monthly, yearly...).\r\n    var p = record.get('Period');\r\n    var period = p ? String(p).toLowerCase() : null;\n\r\n    // A date in the same month as `month`, or that month's last day if\r\n    // `day` doesn't exist in it (Jan 31 + 1 month = Feb 28).\r\n    function clamp(y, mo, d) {\r\n      var lastDay = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();\r\n      return new Date(Date.UTC(y, mo, Math.min(d, lastDay)));\r\n    }\r\n\r\n    var next = null;\r\n    if (period === 'daily' || period === 'hourly') next = new Date(Date.UTC(year, month, day + 1));\r\n    else if (period === 'weekly') next = new Date(Date.UTC(year, month, day + 7));\r\n    else if (period === 'monthly') next = clamp(year, month + 1, day);\r\n    else if (period === 'quarterly') next = clamp(year, month + 3, day);\r\n    else if (period === 'biannual') next = clamp(year, month + 6, day);\n    else if (period === 'yearly') next = clamp(year + 1, month, day);\r\n    // once, none, or no Period: there is no next date.\r\n\r\n    function iso(d) {\r\n      var mm = String(d.getUTCMonth() + 1), dd = String(d.getUTCDate());\r\n      return d.getUTCFullYear() + '-' + (mm.length < 2 ? '0' + mm : mm) + '-' + (dd.length < 2 ? '0' + dd : dd);\r\n    }\r\n\r\n    record.set('Next Date', next ? iso(next) : null);\r\n    record.save();\r\n  }\r\n}"
+    }
+  ],
+  "events": [
+    {
+      "script": 1791244250473626,
+      "type": "field_changed",
+      "table": "subscription_tracker",
+      "field": "lastdate"
+    }
+  ]
+}

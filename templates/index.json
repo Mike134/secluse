@@ -1,4 +1,65 @@
 {
   "secluse_catalog": 1,
-  "packs": []
+  "packs": [
+    {
+      "name": "Agenda",
+      "description": "Tasks, appointments, occasions and holidays, with reminders, repeats, a timer, and Today, Next 7, Overdue and Calendar views.",
+      "author": "Secluse",
+      "version": 1,
+      "file": "Agenda/Agenda.secluse-pack",
+      "sha256": "4db793e978d860895483787428922bd7ad99d71851a0e3b02f17a883171fefd5",
+      "reviewed": "2026-11-30",
+      "discussion": "https://github.com/Mike134/secluse/discussions/1"
+    },
+    {
+      "name": "Market Recommendations",
+      "description": "Stock symbols you've heard about, with their prices since.",
+      "author": "Secluse",
+      "version": 1,
+      "file": "Market Recommendations/Market Recommendations.secluse-pack",
+      "sha256": "f534a3f83ea25720616a4ae57923c2b8f973eaddf64c91ae35ea3906364f7ee4",
+      "reviewed": "2026-11-30",
+      "discussion": "https://github.com/Mike134/secluse/discussions/6"
+    },
+    {
+      "name": "Minimum Input",
+      "description": "The same kind of reading again and again, with almost no typing.",
+      "author": "Secluse",
+      "version": 1,
+      "file": "Minimum Input/Minimum Input.secluse-pack",
+      "sha256": "3dcd00385c7badc809b1aaf50a7edb5b7fe43379822012d05166dc25828d95f6",
+      "reviewed": "2026-11-30",
+      "discussion": "https://github.com/Mike134/secluse/discussions/5"
+    },
+    {
+      "name": "Projects",
+      "description": "A project and the tasks that make it up, with estimated and actual minutes, and photos.",
+      "author": "Secluse",
+      "version": 1,
+      "file": "Projects/Projects.secluse-pack",
+      "sha256": "4b3f50492654f4f7da457c93a887b31d6cc115eb21696ec7850455968a38820a",
+      "reviewed": "2026-11-30",
+      "discussion": "https://github.com/Mike134/secluse/discussions/2"
+    },
+    {
+      "name": "Shipment",
+      "description": "Orders on their way, from purchase to delivery, with links to each carrier's tracking page.",
+      "author": "Secluse",
+      "version": 1,
+      "file": "Shipment/Shipment.secluse-pack",
+      "sha256": "75e78b7171ca95e153b9321fb068bbb08332e18edc5abb0a26a7d8163a50c3eb",
+      "reviewed": "2026-11-30",
+      "discussion": "https://github.com/Mike134/secluse/discussions/4"
+    },
+    {
+      "name": "Subscription Tracker",
+      "description": "Every repeating cost, what it adds up to in a year, and what to keep or cancel.",
+      "author": "Secluse",
+      "version": 1,
+      "file": "Subscription Tracker/Subscription Tracker.secluse-pack",
+      "sha256": "2bf697173523a7595d96cb537634acdfe9918faa0973a8de209106c8397f26ad",
+      "reviewed": "2026-11-30",
+      "discussion": "https://github.com/Mike134/secluse/discussions/3"
+    }
+  ]
 }

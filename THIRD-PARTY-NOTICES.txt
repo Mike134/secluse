@@ -1,4 +1,4 @@
-Secluse 1.0.26 -- third-party notices
+Secluse 1.0.27 -- third-party notices
 
 Secluse and Secluse Hub are built with the open-source software listed below.
 

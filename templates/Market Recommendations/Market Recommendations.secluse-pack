@@ -1,0 +1,278 @@
+{
+  "secluse_pack": 1,
+  "min_app_version": "1.0.23",
+  "name": "Market Recommendations",
+  "description": "Stock symbols you've heard about, with their prices since.",
+  "author": "Secluse",
+  "discussion_url": "https://github.com/Mike134/secluse/discussions/6",
+  "how_to": "Keep a list of stock symbols you've been told about, and see how each has done since.\n\nAdd a record with the Symbol, where you heard about it (Source) and any Notes. List Date is today. Initial Price is filled in by the first quote, and Last Price by each one after; Change and Percent Change show the difference. Tick Processed when you're done with a symbol, and it's left out of the Not Processed list and of price updates. Issue is ticked when no price comes back for a symbol.\n\nPrices come from Tiingo (tiingo.com), which needs a free account and its API token. Put your token in both scripts, Quote_Single and Quote_Request, where it says insert yours here. Then, on each device that will fetch prices, turn on Settings, Automation, Allow scripts to use the internet on this device. A record's This Quote button fetches its price, and a new record fetches its own. All Quotes, in the bar above the table, fetches the price of every record the view shows that isn't Processed. The scripts arrive turned off: press All Quotes to read Quote_Request and choose Turn on and run, and turn Quote_Single's events on in Settings, Automation, Manage events.\n\nThis is a record of prices, not advice to buy or sell.",
+  "created": "2026-11-29T17:53:23.516199Z",
+  "tables": [
+    {
+      "key": "market_recommendations",
+      "name": "Market Recommendations",
+      "description": "Stock symbols to watch, with their prices and the change since they were listed.",
+      "fields": [
+        {
+          "key": "symbol",
+          "name": "Symbol",
+          "format": "text",
+          "options": {
+            "carryForward": false
+          },
+          "required": true
+        },
+        {
+          "key": "quote_single_button",
+          "name": "Single Quote",
+          "format": "button",
+          "options": {
+            "label": "This Quote"
+          }
+        },
+        {
+          "key": "initial_price",
+          "name": "Initial Price",
+          "format": "currency",
+          "options": {
+            "carryForward": false
+          }
+        },
+        {
+          "key": "last_price",
+          "name": "Last Price",
+          "format": "currency",
+          "options": {
+            "carryForward": false
+          }
+        },
+        {
+          "key": "change_2",
+          "name": "Change",
+          "format": "formula",
+          "options": {
+            "expression": "{Last Price} - {Initial Price}",
+            "resultType": "number",
+            "decimals": 2
+          }
+        },
+        {
+          "key": "percent_change_2",
+          "name": "Percent Change",
+          "format": "formula",
+          "options": {
+            "expression": "IF({Initial Price} = 0, 0,  {Change} / {Initial Price})",
+            "resultType": "number",
+            "decimals": 2
+          }
+        },
+        {
+          "key": "quote_update",
+          "name": "Quote Update",
+          "format": "date",
+          "options": {
+            "carryForward": false
+          }
+        },
+        {
+          "key": "list_date",
+          "name": "List Date",
+          "format": "date",
+          "options": {
+            "carryForward": false
+          },
+          "default": "Today",
+          "required": true
+        },
+        {
+          "key": "processed",
+          "name": "Processed",
+          "format": "boolean",
+          "options": {
+            "carryForward": false
+          },
+          "default": "0"
+        },
+        {
+          "key": "issue",
+          "name": "Issue",
+          "format": "boolean",
+          "options": {
+            "carryForward": false
+          },
+          "default": "0"
+        },
+        {
+          "key": "source",
+          "name": "Source",
+          "format": "text",
+          "options": {
+            "carryForward": false
+          }
+        },
+        {
+          "key": "notes",
+          "name": "Notes",
+          "format": "text",
+          "options": {
+            "carryForward": false
+          }
+        }
+      ],
+      "forms": [
+        {
+          "key": 1795968740004949,
+          "type": "form",
+          "name": "Form",
+          "config": {
+            "items": [
+              {
+                "type": "field",
+                "column": "symbol"
+              },
+              {
+                "type": "field",
+                "column": "quote_single_button",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "initial_price",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "last_price",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "change_2",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "percent_change_2",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "quote_update",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "list_date",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "processed",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "issue",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "source"
+              },
+              {
+                "type": "field",
+                "column": "notes"
+              }
+            ]
+          }
+        }
+      ],
+      "views": [
+        {
+          "key": 1793022467796443,
+          "type": "filter",
+          "name": "Not Processed",
+          "config": {
+            "rows": [
+              {
+                "column": "processed",
+                "type": "Equals",
+                "value": "false"
+              }
+            ]
+          }
+        },
+        {
+          "key": 1793139141454498,
+          "type": "list",
+          "name": "Not Processed",
+          "config": {
+            "primary_field": "symbol",
+            "primary_sort_dir": "asc",
+            "secondary_field": "list_date",
+            "secondary_sort_dir": "asc",
+            "extra_line2_fields": [
+              "quote_single_button",
+              "percent_change_2"
+            ],
+            "grouped": false,
+            "group_by_date_only": false,
+            "filter_view_id": 1793022467796443
+          }
+        }
+      ],
+      "icon": "material:insights",
+      "records": [
+        {
+          "id": 1800000000000001,
+          "symbol": "AAPL",
+          "list_date": "2026-12-01",
+          "processed": "0",
+          "issue": "0",
+          "source": "Example",
+          "notes": "A sample record: delete it when you add your own."
+        },
+        {
+          "id": 1800000000000002,
+          "symbol": "MSFT",
+          "list_date": "2026-12-01",
+          "processed": "0",
+          "issue": "0",
+          "source": "Example",
+          "notes": "A sample record: delete it when you add your own."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "key": 1792967602802078,
+      "name": "Quote_Request",
+      "code": "// Ticker prices from Tiingo (tiingo.com) for Market Recommendations.\n// Quote_Single updates the record whose This Quote button (Single Quote) was\n// pressed, and a new record; Quote_Request (the All Quotes button in the view\n// bar) updates the records the view shows that aren't Processed.\n// Each quote sets Last Price and Quote Update (the market date of the price),\n// and Initial Price while it's empty or 0; a symbol with no price sets Issue.\n//\n// Before it can run: put your own Tiingo API token in TOKEN below, where it\n// says insert yours here (the same in both scripts); turn on Settings →\n// Automation → Allow scripts to use the internet on this device; and turn\n// the scripts on: press All Quotes and choose Turn on and run, and turn\n// Quote_Single's events on in Settings → Automation → Manage events.\n\nvar TOKEN = 'insert yours here';\nvar TABLE = 'Market Recommendations';\nvar SERVICE = 'https://api.tiingo.com/iex/';\n\nfunction cleanSymbol(value) {\n  return String(value || '').trim().toUpperCase();\n}\n\n// The rows to update, by symbol: a symbol can be on several rows.\nfunction wantedRows() {\n \n// The records the open view shows (after its Filter Set or the grid's\r\n// filters); every record when run any other way.\r\nvar rows = view ? view.records() : table(TABLE).all();\n  \n  var bySymbol = {};\n  for (var i = 0; i < rows.length; i++) {\n    if (rows[i]['Processed']) continue;\n    var symbol = cleanSymbol(rows[i]['Symbol']);\n    if (symbol === '') continue;\n    (bySymbol[symbol] = bySymbol[symbol] || []).push(rows[i]);\n  }\n  return bySymbol;\n}\n\nfunction run() {\n  var bySymbol = wantedRows();\n  var symbols = Object.keys(bySymbol);\n  if (symbols.length === 0) return 'No symbols to request (no symbol, or marked Processed).';\n\n  // Tiingo's IEX endpoint takes a comma-separated list, so one request covers\n  // them all. Symbols are letters, digits, dots and dashes, safe in a URL as is.\n  var body = httpGet(SERVICE + '?tickers=' + symbols.join(',') + '&token=' + encodeURIComponent(TOKEN));\n  if (body.indexOf('<<') === 0) return 'The request failed: ' + body;\n\n  var quotes;\n  try {\n    quotes = JSON.parse(body);\n  } catch (e) {\n    return 'The response is not a price list: ' + body.substring(0, 200);\n  }\n  if (!Array.isArray(quotes)) return 'Tiingo replied: ' + body.substring(0, 200);\n\n  // tngoLast is Tiingo's best current price; last is empty outside market\n  // hours. The timestamp's date is the market date the price belongs to.\n  var prices = {};\n  var dates = {};\n  var asOf = '';\n  for (var i = 0; i < quotes.length; i++) {\n    var q = quotes[i];\n    var price = typeof q.tngoLast === 'number' ? q.tngoLast : q.last;\n    if (typeof price !== 'number') continue;\n    var ticker = cleanSymbol(q.ticker);\n    prices[ticker] = price;\n    dates[ticker] = q.timestamp ? String(q.timestamp).substring(0, 10) : '';\n    if (q.timestamp && q.timestamp > asOf) asOf = q.timestamp;\n  }\n\n  var checked = 0;\n  var updated = 0;\n  var missing = [];\n  for (var s = 0; s < symbols.length; s++) {\n    var symbol = symbols[s];\n    var rows = bySymbol[symbol];\n    for (var j = 0; j < rows.length; j++) {\n      var row = rows[j];\n      if (!(symbol in prices)) {\n        if (missing.indexOf(symbol) < 0) missing.push(symbol);\n        if (!row['Issue']) table(TABLE).update(row.id, {'Issue': true});\n        continue;\n      }\n      checked++;\n      var changes = {};\n      // Fields read as text, so compare prices as numbers (an empty one is NaN).\n      if (parseFloat(row['Last Price']) !== prices[symbol]) changes['Last Price'] = prices[symbol];\n      if (dates[symbol] && row['Quote Update'] !== dates[symbol]) changes['Quote Update'] = dates[symbol];\n      // Initial Price is set once: only while it's empty or 0.\n      if (!(parseFloat(row['Initial Price']) > 0)) changes['Initial Price'] = prices[symbol];\n      if (Object.keys(changes).length > 0) {\n        table(TABLE).update(row.id, changes);\n        updated++;\n      }\n    }\n  }\n\n  // Before the market opens, prices are still the last close: nothing\n  // changes, and the message says so rather than looking like a failure.\n  var message = checked + ' quote(s) checked, ' + updated + ' changed';\n  if (checked > updated) message += ' (' + (checked - updated) + ' already current)';\n  if (asOf) message += '. Prices as of ' + asOf.substring(0, 16).replace('T', ' ') + ' UTC';\n  message += '.';\n  if (missing.length > 0) message += ' No price for: ' + missing.join(', ') + ' (marked Issue).';\n  return message;\n}\n\nnotify(run());\n"
+    },
+    {
+      "key": 1793013165480868,
+      "name": "Quote_Single",
+      "code": "// Ticker prices from Tiingo (tiingo.com) for Market Recommendations.\n// Quote_Single updates the record whose This Quote button (Single Quote) was\n// pressed, and a new record; Quote_Request (the All Quotes button in the view\n// bar) updates the records the view shows that aren't Processed.\n// Each quote sets Last Price and Quote Update (the market date of the price),\n// and Initial Price while it's empty or 0; a symbol with no price sets Issue.\n//\n// Before it can run: put your own Tiingo API token in TOKEN below, where it\n// says insert yours here (the same in both scripts); turn on Settings →\n// Automation → Allow scripts to use the internet on this device; and turn\n// the scripts on: press All Quotes and choose Turn on and run, and turn\n// Quote_Single's events on in Settings → Automation → Manage events.\n\nvar TOKEN = 'insert yours here';\nvar TABLE = 'Market Recommendations';\nvar ONLY_THIS_RECORD = true;\nvar SERVICE = 'https://api.tiingo.com/iex/';\n\nfunction cleanSymbol(value) {\n  return String(value || '').trim().toUpperCase();\n}\n\n// The rows to update, by symbol: a symbol can be on several rows.\nfunction wantedRows() {\n  var rows = ONLY_THIS_RECORD ? (record ? [record.fields({all: true})] : []) : table(TABLE).all();\n  var bySymbol = {};\n  for (var i = 0; i < rows.length; i++) {\n    if (rows[i]['Processed']) continue;\n    var symbol = cleanSymbol(rows[i]['Symbol']);\n    if (symbol === '') continue;\n    (bySymbol[symbol] = bySymbol[symbol] || []).push(rows[i]);\n  }\n  return bySymbol;\n}\n\nfunction run() {\n  var bySymbol = wantedRows();\n  var symbols = Object.keys(bySymbol);\n  if (symbols.length === 0) return 'No symbols to request (no symbol, or marked Processed).';\n\n  // Tiingo's IEX endpoint takes a comma-separated list, so one request covers\n  // them all. Symbols are letters, digits, dots and dashes, safe in a URL as is.\n  var body = httpGet(SERVICE + '?tickers=' + symbols.join(',') + '&token=' + encodeURIComponent(TOKEN));\n  if (body.indexOf('<<') === 0) return 'The request failed: ' + body;\n\n  var quotes;\n  try {\n    quotes = JSON.parse(body);\n  } catch (e) {\n    return 'The response is not a price list: ' + body.substring(0, 200);\n  }\n  if (!Array.isArray(quotes)) return 'Tiingo replied: ' + body.substring(0, 200);\n\n  // tngoLast is Tiingo's best current price; last is empty outside market\n  // hours. The timestamp's date is the market date the price belongs to.\n  var prices = {};\n  var dates = {};\n  var asOf = '';\n  for (var i = 0; i < quotes.length; i++) {\n    var q = quotes[i];\n    var price = typeof q.tngoLast === 'number' ? q.tngoLast : q.last;\n    if (typeof price !== 'number') continue;\n    var ticker = cleanSymbol(q.ticker);\n    prices[ticker] = price;\n    dates[ticker] = q.timestamp ? String(q.timestamp).substring(0, 10) : '';\n    if (q.timestamp && q.timestamp > asOf) asOf = q.timestamp;\n  }\n\n  var checked = 0;\n  var updated = 0;\n  var missing = [];\n  for (var s = 0; s < symbols.length; s++) {\n    var symbol = symbols[s];\n    var rows = bySymbol[symbol];\n    for (var j = 0; j < rows.length; j++) {\n      var row = rows[j];\n      if (!(symbol in prices)) {\n        if (missing.indexOf(symbol) < 0) missing.push(symbol);\n        if (!row['Issue']) table(TABLE).update(row.id, {'Issue': true});\n        continue;\n      }\n      checked++;\n      var changes = {};\n      // Fields read as text, so compare prices as numbers (an empty one is NaN).\n      if (parseFloat(row['Last Price']) !== prices[symbol]) changes['Last Price'] = prices[symbol];\n      if (dates[symbol] && row['Quote Update'] !== dates[symbol]) changes['Quote Update'] = dates[symbol];\n      // Initial Price is set once: only while it's empty or 0.\n      if (!(parseFloat(row['Initial Price']) > 0)) changes['Initial Price'] = prices[symbol];\n      if (Object.keys(changes).length > 0) {\n        table(TABLE).update(row.id, changes);\n        updated++;\n      }\n    }\n  }\n\n  // Before the market opens, prices are still the last close: nothing\n  // changes, and the message says so rather than looking like a failure.\n  var message = checked + ' quote(s) checked, ' + updated + ' changed';\n  if (checked > updated) message += ' (' + (checked - updated) + ' already current)';\n  if (asOf) message += '. Prices as of ' + asOf.substring(0, 16).replace('T', ' ') + ' UTC';\n  message += '.';\n  if (missing.length > 0) message += ' No price for: ' + missing.join(', ') + ' (marked Issue).';\n  return message;\n}\n\nnotify(run());\n"
+    }
+  ],
+  "events": [
+    {
+      "script": 1793013165480868,
+      "type": "button_clicked",
+      "table": "market_recommendations",
+      "field": "quote_single_button"
+    },
+    {
+      "script": 1793013165480868,
+      "type": "record_created",
+      "table": "market_recommendations"
+    },
+    {
+      "script": 1792967602802078,
+      "type": "view_bar_button",
+      "table": "market_recommendations",
+      "schedule": "{\"label\":\"All Quotes\",\"icon\":\"material:subscriptions\"}"
+    }
+  ]
+}

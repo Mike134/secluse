@@ -13,7 +13,12 @@ was reviewed.
 <!-- catalog:start -->
 | Pack | What it's for | Download | Rate it |
 |---|---|---|---|
-| *The first packs are being prepared.* | | | |
+| [Agenda](Agenda/Agenda.md) | Tasks, appointments, occasions and holidays, with reminders, repeats, a timer, and Today, Next 7, Overdue and Calendar views. | [Download](Agenda/Agenda.secluse-pack?raw=true) | [Rate it](https://github.com/Mike134/secluse/discussions/1) |
+| [Market Recommendations](Market%20Recommendations/Market%20Recommendations.md) | Stock symbols you've heard about, with their prices since. | [Download](Market%20Recommendations/Market%20Recommendations.secluse-pack?raw=true) | [Rate it](https://github.com/Mike134/secluse/discussions/6) |
+| [Minimum Input](Minimum%20Input/Minimum%20Input.md) | The same kind of reading again and again, with almost no typing. | [Download](Minimum%20Input/Minimum%20Input.secluse-pack?raw=true) | [Rate it](https://github.com/Mike134/secluse/discussions/5) |
+| [Projects](Projects/Projects.md) | A project and the tasks that make it up, with estimated and actual minutes, and photos. | [Download](Projects/Projects.secluse-pack?raw=true) | [Rate it](https://github.com/Mike134/secluse/discussions/2) |
+| [Shipment](Shipment/Shipment.md) | Orders on their way, from purchase to delivery, with links to each carrier's tracking page. | [Download](Shipment/Shipment.secluse-pack?raw=true) | [Rate it](https://github.com/Mike134/secluse/discussions/4) |
+| [Subscription Tracker](Subscription%20Tracker/Subscription%20Tracker.md) | Every repeating cost, what it adds up to in a year, and what to keep or cancel. | [Download](Subscription%20Tracker/Subscription%20Tracker.secluse-pack?raw=true) | [Rate it](https://github.com/Mike134/secluse/discussions/3) |
 <!-- catalog:end -->
 
 ## How to import a pack

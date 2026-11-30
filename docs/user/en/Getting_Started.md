@@ -35,6 +35,10 @@ Run `Secluse-Setup-<version>.exe`. It installs for your Windows account only, in
   You can change the last two later on the Hub's **Windows setup** card.
 - **Start menu.** Secluse and Secluse Hub each get a Start menu entry. Pin those entries
   rather than the `.exe` files: a pinned `.exe` shows its file name instead of the app's name.
+- **Installing without the wizard** (for scripts): `Secluse-Setup-<version>.exe /VERYSILENT`
+  installs **Secluse only** on a PC that doesn't have it, and on a PC that does, updates what's
+  installed (with the Hub, if it's there). Add `/TYPE=full` to include the Hub on a new PC: it
+  asks for administrator permission for the firewall rule.
 - **Windows SmartScreen.** Early versions aren't code-signed, so Windows may warn that the
   publisher is unknown. Choose **More info → Run anyway** if you downloaded Secluse from its
   release page.

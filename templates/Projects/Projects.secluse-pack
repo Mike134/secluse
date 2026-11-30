@@ -1,0 +1,710 @@
+{
+  "secluse_pack": 1,
+  "min_app_version": "1.0.23",
+  "name": "Projects",
+  "description": "A project and the tasks that make it up, with estimated and actual minutes, and photos.",
+  "author": "Secluse",
+  "discussion_url": "https://github.com/Mike134/secluse/discussions/2",
+  "how_to": "Plan anything that takes several steps, such as a room remodel: a project, and the tasks that make it up.\n\nAdd a project in Projects: its Name and Description, the Start By and Due By dates, and its Domain, Status and Priority. Then add its tasks, straight from the project's form (it lists the project's tasks in Step order) or in Project Tasks.\n\nEach task has a Step number (use 1.5 to fit a step between 1 and 2), Estimated Minutes, and an Actual Minutes timer: start it when you begin work on the step and stop it when you finish. The project adds up its tasks' Estimated Minutes and Actual Minutes, so you can see how the work compares with the plan.\n\nProject Images keeps the photos of a project, each with a description, a tag and when it was taken. Choose photos in a task's Photos field to attach them to that step.",
+  "created": "2026-11-29T17:56:57.417977Z",
+  "tables": [
+    {
+      "key": "projects",
+      "name": "Projects",
+      "description": "The parent of a group of tables that facilitate project management.",
+      "icon": "image:_table_icons/projects/icon/icon_1791288478050.png",
+      "icon_picture": {
+        "file": "icon_1791288478050.png",
+        "data": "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"
+      },
+      "fields": [
+        {
+          "key": "name",
+          "name": "Name",
+          "format": "text"
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text",
+          "options": {
+            "autocomplete": false,
+            "carryForward": false
+          }
+        },
+        {
+          "key": "start_by",
+          "name": "Start By",
+          "format": "date",
+          "options": {
+            "carryForward": false
+          }
+        },
+        {
+          "key": "due_by",
+          "name": "Due By",
+          "format": "date"
+        },
+        {
+          "key": "domain",
+          "name": "Domain",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "domain",
+            "on_delete": "restrict",
+            "displayField": "condition",
+            "carryForward": false
+          }
+        },
+        {
+          "key": "status",
+          "name": "Status",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "status",
+            "on_delete": "restrict",
+            "displayField": "status"
+          },
+          "default": "1787592175799293",
+          "required": true
+        },
+        {
+          "key": "priority",
+          "name": "Priority",
+          "format": "select",
+          "options": {
+            "mode": "linked",
+            "table": "priority",
+            "on_delete": "restrict",
+            "displayField": "priority"
+          },
+          "default": "1789059037310401",
+          "required": true
+        },
+        {
+          "key": "total_hours",
+          "name": "Estimated Minutes",
+          "format": "rollup",
+          "options": {
+            "child_table": "tasks",
+            "child_link_field": "project",
+            "aggregate": "sum",
+            "source_field": "hours"
+          }
+        },
+        {
+          "key": "actual_time",
+          "name": "Actual Minutes",
+          "format": "rollup",
+          "options": {
+            "child_table": "tasks",
+            "child_link_field": "project",
+            "aggregate": "sum",
+            "source_field": "time_spent"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "key": 1795453499995510,
+          "type": "form",
+          "name": "Form",
+          "config": {
+            "items": [
+              {
+                "type": "field",
+                "column": "name",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "domain",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "priority",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "status",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "start_by",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "due_by",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "total_hours",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "actual_time",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "description"
+              },
+              {
+                "type": "children",
+                "table": "tasks",
+                "field": "project",
+                "columns": [
+                  "name",
+                  "step",
+                  "hours",
+                  "time_spent",
+                  "notes"
+                ],
+                "sort": "step"
+              }
+            ]
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": 1800000000000101,
+          "name": "Paint the spare room",
+          "description": "New color for the walls and trim.",
+          "start_by": "2027-01-09",
+          "due_by": "2027-01-31",
+          "domain": "1789220488320552",
+          "status": "1787592175775474",
+          "priority": "1789059037275531"
+        }
+      ]
+    },
+    {
+      "key": "project_images",
+      "name": "Project Images",
+      "description": "Image storage for projects.",
+      "icon": "material:photo",
+      "order_by": "description",
+      "fields": [
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "photo",
+          "name": "Photo",
+          "format": "image"
+        },
+        {
+          "key": "tag",
+          "name": "Tag",
+          "format": "text"
+        },
+        {
+          "key": "taken",
+          "name": "Taken",
+          "format": "dateTime",
+          "default": "Now"
+        },
+        {
+          "key": "project",
+          "name": "Project",
+          "format": "link_record",
+          "options": {
+            "table": "projects",
+            "multiple": false,
+            "on_delete": "restrict",
+            "displayField": "name"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tasks",
+      "name": "Project Tasks",
+      "description": "The steps that make up a project, with their estimated and actual time.",
+      "icon": "image:_table_icons/tasks/icon/icon_1791288346481.png",
+      "icon_picture": {
+        "file": "icon_1791288346481.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAACMUlEQVR4nO3aQYtNYRzH8W8Ikw0pFpSVwkJJspKVpcgbUHaysbOThY21UjYWNt6AjbwAip2NBUk2QygWCDk6zbnN6Tihe5t5fp3n+6lnM3Pmnn/zv3duc/uCJEmSJEmq0/bSA2jVYeATcKX0IIIdwAug6c5dYKn0ULXaANzvLWN2TpcerFbXRpZxs/RQtToF/Bws4xGwufRgNdoHvB8sYxnYU3qwGm0Fng6W8QM4WXqwWt0Zed+4XHqoWl0cWca90kNN0ab/uOY48G2wjGfAtjnv2Uz0LKz92/8cOPCXa3YBbwY3/gwcXOC+zUTPQg4BH7sH+gCcGLlmI/BgcNNfwLkF791M9Mytfda/HjzYF+Ds4LobIze9zuKaiZ65tc/8WyMP2P6zd6m75kz3auh//2H3s1ojV0d+6e253b1P9L/2Cti5VoNo1Xng+z9eil+Bo6UHre2zqeEron8ulB6wRseAtyPLaN9rVMh+4GVvGY+BLaWG0YrdwBPgHbC39DBa0X4kcqT0EJIkSVIW294gtr1BbHuD2PaGse0NYtsbxLY3iG1vGNveILa968S2l/Kh3IxtLzkLse0lZyG2vWQtxLY3lG1vINveQLa9gWx7A9n2BrLtDWTbK0mSJP3BtjeIbW8Q294gtr1hbHuD2PYGse0NYtsbxrY3iG3vOrHtpXwoN2PbS85CbHvJWYhtL1kLse0NZdsbyLY3kG1vINveQLa9gWx7A9n2SpIkSZIkSdTrN6Pl8OLcosiCAAAAAElFTkSuQmCC"
+      },
+      "fields": [
+        {
+          "key": "name",
+          "name": "Name",
+          "format": "text"
+        },
+        {
+          "key": "step",
+          "name": "Step",
+          "format": "real",
+          "options": {
+            "decimals": 1
+          }
+        },
+        {
+          "key": "hours",
+          "name": "Estimated Minutes",
+          "format": "real",
+          "options": {
+            "decimals": 0
+          }
+        },
+        {
+          "key": "time_spent",
+          "name": "Actual Minutes",
+          "format": "timer",
+          "options": {
+            "carryForward": false
+          }
+        },
+        {
+          "key": "time_spent_timer_started",
+          "name": "Time Spent (timer started)",
+          "format": "dateTime",
+          "options": {
+            "hidden": true
+          }
+        },
+        {
+          "key": "notes",
+          "name": "Notes",
+          "format": "text",
+          "options": {
+            "autocomplete": false,
+            "carryForward": false
+          }
+        },
+        {
+          "key": "photos",
+          "name": "Photos",
+          "format": "link_record",
+          "options": {
+            "table": "project_images",
+            "multiple": true,
+            "on_delete": "ignore",
+            "displayField": "description",
+            "sameParent": true
+          }
+        },
+        {
+          "key": "project",
+          "name": "Project",
+          "format": "link_record",
+          "options": {
+            "table": "projects",
+            "multiple": false,
+            "on_delete": "restrict",
+            "displayField": "name"
+          }
+        }
+      ],
+      "forms": [
+        {
+          "key": 1795524480639724,
+          "type": "form",
+          "name": "Form",
+          "config": {
+            "items": [
+              {
+                "type": "field",
+                "column": "name",
+                "width": 75
+              },
+              {
+                "type": "field",
+                "column": "step",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "hours",
+                "width": 25
+              },
+              {
+                "type": "field",
+                "column": "time_spent",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "notes"
+              },
+              {
+                "type": "field",
+                "column": "photos"
+              },
+              {
+                "type": "field",
+                "column": "project"
+              }
+            ]
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": 1800000000000111,
+          "name": "Choose the color and buy the paint",
+          "step": "1.0",
+          "hours": "60.0",
+          "notes": "A sample record: delete it when you add your own.",
+          "project": "[1800000000000101]"
+        },
+        {
+          "id": 1800000000000112,
+          "name": "Move the furniture and tape the trim",
+          "step": "2.0",
+          "hours": "90.0",
+          "notes": "A sample record: delete it when you add your own.",
+          "project": "[1800000000000101]"
+        },
+        {
+          "id": 1800000000000113,
+          "name": "Paint two coats",
+          "step": "3.0",
+          "hours": "240.0",
+          "notes": "A sample record: delete it when you add your own.",
+          "project": "[1800000000000101]"
+        }
+      ]
+    },
+    {
+      "key": "domain",
+      "name": "Domain",
+      "description": "Separate records into parts of life, for example home or work.",
+      "icon": "image:_table_icons/domain/icon/icon_1790533348916.png",
+      "icon_picture": {
+        "file": "icon_1790533348916.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAACXBIWXMAAAsTAAALEwEAmpwYAAABjElEQVR4nO2bTWrDMBSEZ+Ub1LRXKen56t6pUIjbLpKumkVP4F5jikAOxkS2fpxGenoDA7Iggz4s2YMhANAAeAHwC4CZewDQ2TVHq8sAJNRmzdEabMgj8tducqejRetSlLxezgI+7HUfMRejMWfJ/TWBe3u9j5iL0Ziz5P01gXOXAoeKhTparBW4FClwakAjvVtzBiy+W3MGLL5bcwYs/kxzBVhct+YKsLhuTd3SqBOYhdlbg/3BrhbgLjXgxgpeb2Ohh1qA1wK0WyN/a7cOARZ/prkCrN0a2q1vKgWOBS7N3tJuDeFbutFujYsBYjs2HcBiOzYdwGI7Nh3AYs82PYHFdGx6Aovp2NQtXTkwC3Nwtx4lFrhLDchE9F2vq1uLBXZpS+A3AAcA7WTOjN83eF9nCXywWScL2tqxmTtKBG4ngKfZeHrXxQAb3QH4nuT+ALjHdmIJwA9SgdvatvRx4aFlHmjigD8BfF14LRnYV4nA/yGmrtfVsXPU0xZ//ynxI95zCvBax87J58+0f3uRzAUn//yRAAAAAElFTkSuQmCC"
+      },
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "condition",
+          "name": "Domain",
+          "format": "text",
+          "required": true
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean",
+          "default": "true",
+          "required": true
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer",
+          "default": "255"
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          },
+          "default": "#000000"
+        }
+      ],
+      "forms": [
+        {
+          "key": 1795283916048139,
+          "type": "form",
+          "name": "Form",
+          "config": {
+            "items": [
+              {
+                "type": "field",
+                "column": "condition",
+                "width": "third"
+              },
+              {
+                "type": "field",
+                "column": "description"
+              },
+              {
+                "type": "section",
+                "title": "Parameters"
+              },
+              {
+                "type": "field",
+                "column": "active",
+                "width": "third"
+              },
+              {
+                "type": "field",
+                "column": "position",
+                "width": "third"
+              },
+              {
+                "type": "field",
+                "column": "color",
+                "width": "third"
+              }
+            ]
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": 1789220488320551,
+          "condition": "Personal",
+          "description": "Your own matters.",
+          "active": "1",
+          "position": "1",
+          "color": "#0F08CF"
+        },
+        {
+          "id": 1789220488320552,
+          "condition": "Home",
+          "description": "The house and household.",
+          "active": "1",
+          "position": "2",
+          "color": "#069619"
+        },
+        {
+          "id": 1789220488320553,
+          "condition": "Work",
+          "description": "Your job or business.",
+          "active": "1",
+          "position": "3",
+          "color": "#0CAEC4"
+        },
+        {
+          "id": 1789220488320554,
+          "condition": "Family",
+          "description": "Family members and family matters.",
+          "active": "1",
+          "position": "4",
+          "color": "#F50B0D"
+        }
+      ]
+    },
+    {
+      "key": "status",
+      "name": "Status",
+      "description": "Where something stands, from an idea to closed.",
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "status",
+          "name": "Status",
+          "format": "text"
+        },
+        {
+          "key": "description",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean"
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer"
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": 1787592175759043,
+          "status": "idea",
+          "description": "Good idea needing further development.",
+          "active": "1",
+          "position": "1",
+          "color": "#1506A0"
+        },
+        {
+          "id": 1787592175763366,
+          "status": "someday",
+          "description": "Will do this someday if time permits.",
+          "active": "1",
+          "position": "2",
+          "color": "#7F036E"
+        },
+        {
+          "id": 1787592175767855,
+          "status": "research",
+          "description": "Researching before active work starts.",
+          "active": "1",
+          "position": "3",
+          "color": "#037D88"
+        },
+        {
+          "id": 1787592175771455,
+          "status": "attention",
+          "description": "Requires attention.",
+          "active": "1",
+          "position": "4",
+          "color": "#FF0000"
+        },
+        {
+          "id": 1787592175775474,
+          "status": "working",
+          "description": "Actively being worked.",
+          "active": "1",
+          "position": "5",
+          "color": "#03640F"
+        },
+        {
+          "id": 1787592175778278,
+          "status": "waiting",
+          "description": "Blocked on someone or something external.",
+          "active": "1",
+          "position": "6",
+          "color": "#C6C703"
+        },
+        {
+          "id": 1787592175782301,
+          "status": "delayed",
+          "description": "Intentionally deferred or postponed.",
+          "active": "1",
+          "position": "7",
+          "color": "#F5580B"
+        },
+        {
+          "id": 1787592175785503,
+          "status": "problem",
+          "description": "Cannot proceed normally because something is wrong.",
+          "active": "1",
+          "position": "8",
+          "color": "#FF0000"
+        },
+        {
+          "id": 1787592175789365,
+          "status": "cancelled",
+          "description": "Intentionally terminated before completion.",
+          "active": "1",
+          "position": "9",
+          "color": "#000000"
+        },
+        {
+          "id": 1787592175793323,
+          "status": "closed",
+          "description": "Finished; no further action expected.",
+          "active": "1",
+          "position": "10",
+          "color": "#000000"
+        },
+        {
+          "id": 1787592175799293,
+          "status": "need",
+          "description": "No status assigned.",
+          "active": "1",
+          "position": "11",
+          "color": "#000000"
+        }
+      ]
+    },
+    {
+      "key": "priority",
+      "name": "Priority",
+      "description": "How urgent something is, from urgent to low.",
+      "icon": "image:_table_icons/priority/icon/icon_1790534106289.png",
+      "icon_picture": {
+        "file": "icon_1790534106289.png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEjklEQVR4nO2dS6gcRRRAjx+MGNQkRMHkRUUQXGgg6M5fFEGDikhwKehG9BkfJJuAiiQoiOgm/ogERF0oGBFCMCL+F5qoRN34ED+gidmIGDTRxN+7UlADRdEz9Mx71X379j1wN9PVdXvq0N3TNdVV0F0uAZ4GZoE/YszGzy5u++D6xKnAM8AcIENiLopZ1PbB9kHGeyNE5PGOSynLs2PIGEQ4U5wCrAb+yxr7ALAeOD3GrcDXWZl//Z5ShicrZCyrKBc+O5iV3UYPCNfmGWAfcHSCS8l8Y/2IY7utheM5GttiA3AKDbMS+LKFLy1JhEvUMM5o+di+iG3U2JnRtowDNY4zv2w1HZ83dabMKJBxQ43jXKdAyr0N+OCTLOkbwNQC1CtZlGah84U22JPVuZcGOJIlXQgZFoQEVmV1/k4DlGo4MSCkZL2NJxQXoiuhtBylvkdxXEhPhBxU/lzTOyHrWpJS97mmd0Ks4EKU4UKU4UKU4UKU4UKU0Ukhy4FLsYl0RUgYwnMz8CrwF/ASNhHNQk4ErgCeA37L9nMhLSR8d8QTsgtpIeGnSbmfgV9dSLsJXwGeAK4ETgLedyG6ErqQAriQngsRZVGyfSbChYzGheBCXEifhXQNF6IMF6IMF6IMF6KMTgkJ/Vpvx9iMTaRLQvqAuBBduBBluBBldELIUuB24CHgEeBu4CJsIpqFnAxsBY4N6Rd6PcqyhGgW8mKNzrowu88J2EG0CrkpK7cLuC6+i/Fxtu0a7CBahexKynwVBzkMOAf4J9n+AHYQrUK+S8o8XrH9x2R7uNFbQa2QJfGGvTQOI00JE8ccT+q4AzuIViGj2Jrsf8zYLy3pmpBr4yxvg/23jJlPWo7S7TM280l4QRxSOtj3sxqTVIqyKNk+EzFpwhXZjf5QzUm+RFmUap+JmSThkjjL2mCfw8CaCfOJC5lfwsXAR9nchJdjF9EsJExx91ZS9k9gLbYRrULCk/lrSbm/gRuxj2gVsmXMa/MUNlArZNxpwaewgVohM8kIkzqxHBuoFdJXxIXowoUow4UooxNCQqfiPcDDsev9TuBcbCKahZwN7BzyMzcszvJ87FqxhGgVsrjmKgq7sYVoFbIxK7cDuAq4vmJhr6uxg2gVsjsp82HFf+rppP5hRKMV1ApZGW/mIc6q2P5NUsdj2EG0ChnFebH3d1BHWDPKCp0QcloyanEa+DZb9CQdRNd1OiHkwiG/sHbWGAIkyqJE+6gR8kFcZHicfOJC5p/wTOCuGPdnq3H+Apw/Rj5xIQufMDw0/pDU8dQY+cSFlEm4I6kjrJBpBbVCfoqTXobYVLH95WwEoxXUCtmbjVJM3ylcm41+344dRKuQfIHg8CC4H5gF5pLPjxt7AVS0Cgk8WLEGer7w4i3YQjQLCVwGvAB8H0cuHo5nyqOGhv50SkjfEBeiCxeiDBeijMbbp9Ty3RZoZfnufVnSPfFA+s4q4M2sbcKMFcW5b8JOuT7GdBNCFmXvC3pQGfvjG2SNEAYwuBRGyghvHTdKsL8hXifzG30f40hsi+kmzwzHcRzHIfI/nFxQHgpyLdwAAAAASUVORK5CYII="
+      },
+      "order_by": "position",
+      "fields": [
+        {
+          "key": "priority",
+          "name": "Priority",
+          "format": "text"
+        },
+        {
+          "key": "meaning",
+          "name": "Description",
+          "format": "text"
+        },
+        {
+          "key": "active",
+          "name": "Active",
+          "format": "boolean"
+        },
+        {
+          "key": "position",
+          "name": "Position",
+          "format": "integer"
+        },
+        {
+          "key": "color",
+          "name": "Color",
+          "format": "text",
+          "options": {
+            "isColor": true
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": 1789059037240504,
+          "priority": "urgent",
+          "meaning": "Activity requires immediate attention.",
+          "active": "1",
+          "position": "1",
+          "color": "#FF0000"
+        },
+        {
+          "id": 1789059037259344,
+          "priority": "high",
+          "meaning": "Activity is very important.",
+          "active": "1",
+          "position": "2",
+          "color": "#FDAB40"
+        },
+        {
+          "id": 1789059037275531,
+          "priority": "normal",
+          "meaning": "This is a routine activity.",
+          "active": "1",
+          "position": "3",
+          "color": "#43D682"
+        },
+        {
+          "id": 1789059037293406,
+          "priority": "low",
+          "meaning": "Activity can be deferred.",
+          "active": "1",
+          "position": "4",
+          "color": "#66C1FA"
+        },
+        {
+          "id": 1789059037310401,
+          "priority": "none",
+          "meaning": "No priority is assigned.",
+          "active": "1",
+          "position": "254",
+          "color": "#5C6275"
+        }
+      ]
+    }
+  ]
+}

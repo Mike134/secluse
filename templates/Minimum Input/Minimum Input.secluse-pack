@@ -1,0 +1,288 @@
+{
+  "secluse_pack": 1,
+  "min_app_version": "1.0.23",
+  "name": "Minimum Input",
+  "description": "The same kind of reading again and again, with almost no typing.",
+  "author": "Secluse",
+  "discussion_url": "https://github.com/Mike134/secluse/discussions/5",
+  "how_to": "Record the same kind of reading again and again with almost no typing: a weight, a meter reading, a fuel fill-up.\n\nAdd the first record by hand. Next time, open it and press Copy: the new record keeps Name, Reading, Unit, Tag, Source and Location, and takes a fresh Timestamp, your current Latitude, Longitude, Altitude, Accuracy and map location. Change whatever is different and save.\n\nThe By Name list groups records by Name, newest first.\n\nThe Update Last Modified script stamps Last Modified each time a record is saved. It arrives turned off: read it, then turn its event on in Settings, Automation, Manage events.",
+  "created": "2026-11-29T17:53:49.254212Z",
+  "tables": [
+    {
+      "key": "mininput",
+      "name": "Minimum Input",
+      "description": "Minimum Input is designed for rapid repetitive data entry.",
+      "icon": "image:_table_icons/mininput/icon/icon_1789161310329.png",
+      "icon_picture": {
+        "file": "icon_1789161310329.png",
+        "data": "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"
+      },
+      "order_by": "name",
+      "calendar_field": "{\"mode\":\"single\",\"field\":\"timestamp\"}",
+      "fields": [
+        {
+          "key": "name",
+          "name": "Name",
+          "format": "text",
+          "required": true
+        },
+        {
+          "key": "timestamp",
+          "name": "Timestamp",
+          "format": "dateTime",
+          "options": {
+            "carryForward": false
+          },
+          "default": "Now"
+        },
+        {
+          "key": "reading",
+          "name": "Reading",
+          "format": "text"
+        },
+        {
+          "key": "unit",
+          "name": "Unit",
+          "format": "text"
+        },
+        {
+          "key": "tag",
+          "name": "Tag",
+          "format": "text"
+        },
+        {
+          "key": "source",
+          "name": "Source",
+          "format": "text"
+        },
+        {
+          "key": "location",
+          "name": "Location",
+          "format": "text"
+        },
+        {
+          "key": "latitude_2",
+          "name": "Latitude",
+          "format": "real",
+          "options": {
+            "decimals": 5,
+            "carryForward": false,
+            "captureOnNew": true,
+            "role": "location.latitude"
+          }
+        },
+        {
+          "key": "longitude_2",
+          "name": "Longitude",
+          "format": "real",
+          "options": {
+            "decimals": 5,
+            "carryForward": false,
+            "role": "location.longitude"
+          }
+        },
+        {
+          "key": "altitude",
+          "name": "Altitude",
+          "format": "real",
+          "options": {
+            "carryForward": false,
+            "role": "location.altitude"
+          }
+        },
+        {
+          "key": "accuracy",
+          "name": "Accuracy",
+          "format": "real",
+          "options": {
+            "carryForward": false,
+            "role": "location.accuracy"
+          }
+        },
+        {
+          "key": "map_location",
+          "name": "Map Location",
+          "format": "text",
+          "options": {
+            "autocomplete": false,
+            "carryForward": false,
+            "role": "location.map"
+          }
+        },
+        {
+          "key": "note",
+          "name": "Note",
+          "format": "text",
+          "options": {
+            "autocomplete": false,
+            "carryForward": false
+          }
+        },
+        {
+          "key": "image",
+          "name": "Image",
+          "format": "image",
+          "options": {
+            "carryForward": false
+          }
+        },
+        {
+          "key": "last_modified",
+          "name": "Last Modified",
+          "format": "dateTime",
+          "options": {
+            "carryForward": false
+          },
+          "default": "Now"
+        }
+      ],
+      "forms": [
+        {
+          "key": 1795967721646201,
+          "type": "form",
+          "name": "Form",
+          "config": {
+            "items": [
+              {
+                "type": "field",
+                "column": "name"
+              },
+              {
+                "type": "field",
+                "column": "timestamp"
+              },
+              {
+                "type": "field",
+                "column": "reading",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "unit",
+                "width": 50
+              },
+              {
+                "type": "field",
+                "column": "tag"
+              },
+              {
+                "type": "field",
+                "column": "source"
+              },
+              {
+                "type": "field",
+                "column": "location"
+              },
+              {
+                "type": "field",
+                "column": "latitude_2",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "longitude_2",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "altitude",
+                "width": 33
+              },
+              {
+                "type": "field",
+                "column": "accuracy"
+              },
+              {
+                "type": "field",
+                "column": "map_location"
+              },
+              {
+                "type": "field",
+                "column": "note"
+              },
+              {
+                "type": "field",
+                "column": "image"
+              },
+              {
+                "type": "field",
+                "column": "last_modified"
+              }
+            ]
+          }
+        }
+      ],
+      "views": [
+        {
+          "key": 1788177603914279,
+          "type": "list",
+          "name": "By Name",
+          "config": {
+            "primary_field": "name",
+            "primary_sort_dir": "asc",
+            "secondary_field": "timestamp",
+            "secondary_sort_dir": "desc",
+            "extra_line2_fields": [
+              "reading",
+              "unit",
+              "tag"
+            ],
+            "grouped": true,
+            "group_by_date_only": false,
+            "filter_view_id": null
+          }
+        }
+      ],
+      "records": [
+        {
+          "id": 1800000000000001,
+          "name": "Weight",
+          "timestamp": "2026-12-01 07:05:00",
+          "reading": "172.4",
+          "unit": "lb",
+          "tag": "morning",
+          "source": "bathroom scale",
+          "last_modified": "2026-12-01 07:05:00",
+          "note": "A sample record: delete it when you add your own."
+        },
+        {
+          "id": 1800000000000002,
+          "name": "Weight",
+          "timestamp": "2026-12-02 07:02:00",
+          "reading": "171.8",
+          "unit": "lb",
+          "tag": "morning",
+          "source": "bathroom scale",
+          "last_modified": "2026-12-02 07:02:00",
+          "note": "A sample record: delete it when you add your own."
+        },
+        {
+          "id": 1800000000000003,
+          "name": "Odometer",
+          "timestamp": "2026-12-02 17:40:00",
+          "reading": "45210",
+          "unit": "mi",
+          "tag": "fuel",
+          "source": "car",
+          "last_modified": "2026-12-02 17:40:00",
+          "note": "A sample record: delete it when you add your own."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "key": 1791200719523438,
+      "name": "Update Last Modified",
+      "description": "Updates the last modified field if there is one.",
+      "code": "record.set('Last Modified', localTime.iso());\r\nrecord.save();"
+    }
+  ],
+  "events": [
+    {
+      "script": 1791200719523438,
+      "type": "record_saved",
+      "table": "mininput"
+    }
+  ]
+}
