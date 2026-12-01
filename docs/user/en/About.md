@@ -23,7 +23,7 @@ Agenda, without having to find and install a new app on Windows and Android each
 
 ## How it was built
 
-Secluse was built by Mike Nichols, a retired global information technologist, together with
+Secluse was built by Mike Nichols, an Information Technologist, together with
 Claude (Anthropic), using the Claude desktop app and Claude Code. Mike set the direction, made
 the decisions and tested every release; Claude wrote most of the code and the first drafts of
 this guide.

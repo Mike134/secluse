@@ -80,7 +80,7 @@ It's never expected, and it doesn't change what you get.
 
 ## About
 
-Secluse was built by Mike Nichols, a retired global information technologist, in
+Secluse was built by Mike Nichols, an Information Technologist, in
 collaboration with Claude (Anthropic). It is written in Flutter and Dart, with one code
 base for Windows and Android. It is not available for Apple devices.
 
