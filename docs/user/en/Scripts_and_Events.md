@@ -200,6 +200,23 @@ if (reply.indexOf('<<') === 0) {
 }
 ```
 
+**Example:** a button that sends a record's reading to a service that collects them, and keeps
+the number the service gives it back:
+
+```javascript
+var reply = httpPost('https://readings.example.com/add?key=abc', {
+  sensor: record.get('Sensor'),
+  reading: record.get('Reading'),
+  taken: record.get('Date')
+});
+if (reply.indexOf('<<') === 0) {
+  notify('Not sent: ' + reply);
+} else {
+  record.set('Receipt', JSON.parse(reply).id);
+  record.save();
+}
+```
+
 ## Binding a script
 In Settings → Automation
 - **Manage events**: for one table. Choose the table, then the
