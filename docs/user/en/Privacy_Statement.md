@@ -1,5 +1,5 @@
 # Secluse Privacy Statement
-Last Reviewed: 2026-11-29
+Last Reviewed: 2026-12-01
 
 Secluse is built so that your data is yours alone.
 
@@ -40,8 +40,8 @@ paired.
   location is allowed in Windows Settings. No street address is looked up on Windows.
 - **Scripts you write, if you allow it.** With *Allow scripts to use the internet on this
   device* turned on (Settings → Automation; it's off until you turn it on), a script on that
-  device can request web addresses written in it, when it runs. Those requests go only where
-  the script says and carry only what the script puts in them, such as a stock symbol or a
+  device can request web addresses written in it, or send them data, when it runs. Those
+  requests go only where the script says and carry only what the script puts in them, such as a stock symbol or a
   key you got from the service. Secluse adds nothing about you, your devices or your data.
 
 **If you email Secluse.** A message to contact@secluse.app is read by Mike and used only to

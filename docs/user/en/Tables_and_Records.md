@@ -26,7 +26,9 @@ Tables and their fields are managed in **Settings → Tables and fields**.
 
 - **Start from a template:** pick one, confirm its name, and the table is created straight away
   with the template's fields (see [Templates](Templates.md)). Add a description and icon
-  afterwards in **Manage tables**.
+  afterwards in **Manage tables**. Right under it, **Browse template packs** opens the catalog
+  of packs other people have shared, and **Import a pack…** adds a pack file (see
+  [Template packs](Templates.md#template-packs)).
 
 - **Build it yourself:**
   - **Table name.**

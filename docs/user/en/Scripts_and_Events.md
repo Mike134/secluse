@@ -1,5 +1,5 @@
 # Scripts and Events
-Last Reviewed: 2026-10-26
+Last Reviewed: 2026-12-01
 
 Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.
@@ -74,6 +74,8 @@ writeFile('C:\\some\\path.txt', 'one\ntwo')      // replace a file's contents
 
 httpGet('https://example.com/data')              // a web page or service's reply, as text
 httpGet(url, {headers: {Authorization: 'Token abc'}})  // with request headers
+httpPost(url, {reading: 21.5})                   // send data (an object goes as JSON); the reply, as text
+httpPost(url, 'a=1&b=2', {headers: {'Content-Type': 'application/x-www-form-urlencoded'}})
 ```
 
 ### Tables and fields by name
@@ -156,21 +158,31 @@ the same permissions as any other program there.
 `httpGet` asks a web address for its reply, for example a price service for today's stock
 prices, and gives the script the reply as text (use `JSON.parse` on a JSON reply).
 
+`httpPost` sends data to a web address and gives back its reply the same way, for services
+that only take a POST, or to send a reading somewhere:
+
+- `httpPost(url, body)` or `httpPost(url, body, {headers: {…}})`.
+- **An object or array body** is sent as JSON, with `Content-Type: application/json`.
+  **Text** is sent as it is, as `text/plain`. A `Content-Type` in the headers replaces either.
+- **A body of at most 1 MB.** A redirect isn't followed: it comes back as
+  `<<HTTP 302: redirected to …>>`, so you can see where the service wanted to send it.
+- Everything else below applies to both.
+
 - **Off until you allow it, on each device:** **Settings → Automation → Allow scripts to use
   the internet on this device.** Scripts and their bindings reach every device, but the
   switch doesn't, so a script can use the internet only where you've turned it on. With it
-  off, `httpGet` returns `<<Scripts can't use the internet on this device: …>>`.
+  off, `httpGet` and `httpPost` return `<<Scripts can't use the internet on this device: …>>`.
 - **Only where the script says:** Secluse requests exactly the address written, with the
-  headers given, and adds nothing about you or your data. A redirect is followed only to the
-  same site. `http://` and `https://` addresses work; with `http://`, anything in the request
+  headers and body given, and adds nothing about you or your data. A redirect is followed only
+  to the same site (`httpGet` only). `http://` and `https://` addresses work; with `http://`, anything in the request
   (a key, say) crosses the internet unencrypted, so use `https://` when the service has it.
 - **Errors come back as text,** like the file commands: `<<HTTP 401 Unauthorized: …>>` (the
   service's own explanation follows the colon), `<<Timed out after 20 seconds>>`, or the
   network's error. Check `result.startsWith('<<')`.
 - **Waiting doesn't count** toward the 5 seconds: a script waits for each reply as long as it
   takes, up to the limits below.
-- **Limits, per run of a script:** each request 20 seconds, 25 requests and 60 seconds of
-  waiting in all, and a reply of at most 2 MB.
+- **Limits, per run of a script:** each request 20 seconds, 25 requests (`httpGet` and
+  `httpPost` together) and 60 seconds of waiting in all, and a reply of at most 2 MB.
 - **A key from a service** (most price services give one free) can go in the address or a
   header, as the service says. It's part of the script, so it reaches every device with it.
 - **Scheduled scripts** can use it too, on devices with the switch on. On Android, a request

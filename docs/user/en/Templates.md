@@ -64,6 +64,11 @@ someone else: one or more tables with their fields, form layouts, views and Filt
 if the person who made it chose, some records and scripts. Packs are how Secluse tables travel
 between people; your own devices already share everything through the hub.
 
+**Finding packs:** **Browse template packs**, in **New table** right under **Start from a
+template** (and on the welcome card), opens the [template pack catalog](../../../templates/README.md)
+in your browser: the packs reviewed and listed so far, each with a page showing what's in it and
+a download.
+
 ### Exporting a pack
 
 In **Manage tables**, choose **Export template pack** next to a table.
@@ -93,7 +98,8 @@ anything about your devices or your hub.
 
 ### Importing a pack
 
-In **Manage tables**, choose **Import template pack** (the download button at the top), then
+In **New table**, choose **Import a pack…** (right under **Start from a template**), or in
+**Manage tables**, **Import template pack** (the download button at the top). Then
 **Choose a pack file…** or **Paste a pack…**. Nothing is added until you've seen everything in
 the pack:
 

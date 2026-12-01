@@ -128,7 +128,8 @@ standard size instead. Each table also remembers its own window size (see
 2. **Create it:** **Settings → Tables and fields → New table**. Give it a name, add fields,
    and choose a field type for each: text, date, number, dropdown, a parent record and so
    on (see [Field Types](Field_Types.md)). Or choose **Start from a template** for a
-   ready-made table such as Contacts, Books or Expenses (see [Templates](Templates.md)).
+   ready-made table such as Contacts, Books or Expenses (see [Templates](Templates.md)), or
+   **Browse template packs** for packs other people have shared.
    Fields can be added, renamed and reordered later.
 3. **Add records.** Pick the table in the sidebar (Windows) or the drawer (Android), then
    **Add Record** (`+`). Records can be edited in the form or directly in the grid. Then try
