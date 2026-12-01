@@ -37,5 +37,8 @@ The **User Guide** button in **Settings → General → About and updates** open
 | [Templates](Templates.md)                                   | The built-in templates, your own, and sharing template packs|
 | [Advanced Topics](Advanced_Topics.md)                       | Less common setups|
 | [Known Limitations](Known_Limitations.md)                   | What Secluse doesn't do (yet)|
+| [Support](Support.md)                                       | Getting help, reporting a bug or idea, and how issues are tracked           |
+| [Privacy Statement](Privacy_Statement.md)                   | How Secluse keeps your data private                                         |
+| [Security Policy](Security_Policy.md)                       | Reporting a security problem privately                                      |
 | [About](About.md)   | About Secluse |
 | [README](README.md) | Readme file|
