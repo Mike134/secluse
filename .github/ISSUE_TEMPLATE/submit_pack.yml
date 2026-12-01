@@ -1,7 +1,7 @@
 name: Submit a template pack
 description: Share a template pack so it can be reviewed and listed in the catalog.
 title: "[Pack] "
-labels: ["pack: submitted"]
+type: Pack
 assignees: ["Mike134"]
 body:
   - type: markdown

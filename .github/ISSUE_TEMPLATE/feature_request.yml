@@ -1,7 +1,7 @@
 name: Feature request
 description: Suggest something Secluse could do, or do better.
 title: "[Idea] "
-labels: ["feature"]
+type: Feature
 body:
   - type: markdown
     attributes:

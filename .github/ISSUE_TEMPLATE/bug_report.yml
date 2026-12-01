@@ -1,7 +1,7 @@
 name: Bug report
 description: Something in Secluse or Secluse Hub doesn't work the way it should.
 title: "[Bug] "
-labels: ["bug"]
+type: Bug
 assignees: ["Mike134"]
 body:
   - type: markdown

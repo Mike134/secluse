@@ -31,21 +31,38 @@ Not every idea will be built. Secluse aims to stay simple, private and local, so
 Problems caused by editing Secluse's data files outside the app can't be supported. The fix is to restore an unmodified backup, or **Settings → Backup and restore → Take the hub's data…**.
 
 ---
-## Labels you'll see
+## How an issue is tracked
 
-| Label                   | Meaning                                                                                                   |
-| ----------------------- | --------------------------------------------------------------------------------------------------------- |
-| `bug`                   | Something doesn't work as it should.                                                                      |
-| `feature`               | A suggestion for something new or better.                                                                 |
-| `question`              | A question about how to use Secluse.                                                                      |
-| `documentation`         | A mistake or gap in the User Guide.                                                                       |
-| `accessibility`         | Hard to use with a screen reader, the keyboard or larger text.                                            |
-| `needs-info`            | More detail is needed from you before it can go further. Issues left like this for 30 days may be closed. |
-| `planned`               | Accepted, and planned for a future release.                                                               |
-| `fixed-in-next-release` | Fixed. The fix ships in the next release.                                                                 |
-| `duplicate`             | Already reported in another issue, which is linked.                                                       |
-| `wontfix`               | Not going to be done; the reason is given in the issue.                                                   |
-| `pack: submitted`       | A template pack sent in for the catalog, waiting for review.                                              |
-| `pack: reviewed`        | Reviewed and added to the catalog.                                                                        |
+Each issue has a **type**, a **status** and a few labels, shown beside it on GitHub.
+
+| Type      | Meaning                                                    |
+| --------- | ---------------------------------------------------------- |
+| Bug       | Something doesn't work as it should.                       |
+| Feature   | A suggestion for something new or better.                  |
+| Task      | Work on Secluse itself, such as publishing it somewhere.   |
+| Pack      | A template pack sent in for the catalog.                   |
+
+| Status      | Meaning                                                                  |
+| ----------- | ------------------------------------------------------------------------ |
+| Backlog     | Accepted, not yet planned for a release.                                 |
+| Todo        | Planned for the release named in its milestone.                          |
+| In progress | Being worked on now.                                                     |
+| In review   | Done, and ships in the next release.                                     |
+| Done        | Shipped: the closing comment names the release.                          |
+| Not planned | Not going to be done; the reason is given in the issue.                  |
+| Duplicate   | Already reported in another issue, which is linked.                      |
+
+| Label            | Meaning                                                                                                   |
+| ---------------- | --------------------------------------------------------------------------------------------------------- |
+| `P1`             | Fixed first, in a release of its own: lost or damaged data, sync broken, or Secluse unusable.            |
+| `P2`             | Planned for the next release.                                                                             |
+| `P3`             | Nice to have, some day.                                                                                   |
+| `documentation`  | A mistake or gap in the User Guide.                                                                       |
+| `accessibility`  | Hard to use with a screen reader, the keyboard or larger text.                                            |
+| `needs-info`     | More detail is needed from you before it can go further. Issues left like this for 30 days may be closed. |
+| `pack: reviewed` | A pack reviewed and added to the catalog.                                                                 |
+
+Questions belong in [Discussions](https://github.com/Mike134/secluse/discussions); an issue that turns
+out to be a question is moved there.
 
 ---
