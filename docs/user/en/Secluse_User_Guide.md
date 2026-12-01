@@ -18,6 +18,9 @@ The **User Guide** button in **Settings → General → About and updates** open
 | Page                                                        | What it covers                                                              |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [Getting Started](Getting_Started.md)                       | Installing, the first screen, sample data, a first table                    |
+| [Support](Support.md)                                       | Getting help, reporting a bug or idea, and how issues are tracked           |
+| [Privacy Statement](Privacy_Statement.md)                   | How Secluse keeps your data private                                         |
+| [Security Policy](Security_Policy.md)                       | Reporting a security problem privately                                      |
 | [Tables and Records](Tables_and_Records.md)                 | Adding, changing, relating and deleting tables and records                  |
 | [Forms](Forms.md)                                           | A record's form: saving, Cancel, deleting, every kind of field, form layouts |
 | [Field Types](Field_Types.md)                               | Every kind of field and its options                                         |
@@ -37,8 +40,5 @@ The **User Guide** button in **Settings → General → About and updates** open
 | [Templates](Templates.md)                                   | The built-in templates, your own, and sharing template packs|
 | [Advanced Topics](Advanced_Topics.md)                       | Less common setups|
 | [Known Limitations](Known_Limitations.md)                   | What Secluse doesn't do (yet)|
-| [Support](Support.md)                                       | Getting help, reporting a bug or idea, and how issues are tracked           |
-| [Privacy Statement](Privacy_Statement.md)                   | How Secluse keeps your data private                                         |
-| [Security Policy](Security_Policy.md)                       | Reporting a security problem privately                                      |
 | [About](About.md)   | About Secluse |
 | [README](README.md) | Readme file|
