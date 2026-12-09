@@ -2,7 +2,7 @@
 
 A project and the tasks that make it up, with estimated and actual minutes, and photos.
 
-- **Download:** [Projects.secluse-pack](Projects.secluse-pack?raw=true)
+- **Download:** [Projects.secluse-pack](https://secluse.app/packs/Projects/Projects.secluse-pack)
 - **Made by:** Secluse
 - **Reviewed:** 2026-11-30
 - **Rate it:** [discussion](https://github.com/Mike134/secluse/discussions/2)

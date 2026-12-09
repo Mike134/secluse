@@ -2,7 +2,7 @@
 
 Tasks, appointments, occasions and holidays, with reminders, repeats, a timer, and Today, Next 7, Overdue and Calendar views.
 
-- **Download:** [Agenda.secluse-pack](Agenda.secluse-pack?raw=true)
+- **Download:** [Agenda.secluse-pack](https://secluse.app/packs/Agenda/Agenda.secluse-pack)
 - **Made by:** Secluse
 - **Reviewed:** 2026-11-30
 - **Rate it:** [discussion](https://github.com/Mike134/secluse/discussions/1)

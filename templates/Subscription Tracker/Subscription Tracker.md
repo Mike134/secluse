@@ -2,7 +2,7 @@
 
 Every repeating cost, what it adds up to in a year, and what to keep or cancel.
 
-- **Download:** [Subscription Tracker.secluse-pack](Subscription%20Tracker.secluse-pack?raw=true)
+- **Download:** [Subscription Tracker.secluse-pack](https://secluse.app/packs/Subscription%20Tracker/Subscription%20Tracker.secluse-pack)
 - **Made by:** Secluse
 - **Reviewed:** 2026-11-30
 - **Rate it:** [discussion](https://github.com/Mike134/secluse/discussions/3)

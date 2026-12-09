@@ -2,7 +2,7 @@
 
 Stock symbols you've heard about, with their prices since.
 
-- **Download:** [Market Recommendations.secluse-pack](Market%20Recommendations.secluse-pack?raw=true)
+- **Download:** [Market Recommendations.secluse-pack](https://secluse.app/packs/Market%20Recommendations/Market%20Recommendations.secluse-pack)
 - **Made by:** Secluse
 - **Reviewed:** 2026-11-30
 - **Rate it:** [discussion](https://github.com/Mike134/secluse/discussions/6)

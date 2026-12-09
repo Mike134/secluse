@@ -2,7 +2,7 @@
 
 The same kind of reading again and again, with almost no typing.
 
-- **Download:** [Minimum Input.secluse-pack](Minimum%20Input.secluse-pack?raw=true)
+- **Download:** [Minimum Input.secluse-pack](https://secluse.app/packs/Minimum%20Input/Minimum%20Input.secluse-pack)
 - **Made by:** Secluse
 - **Reviewed:** 2026-11-30
 - **Rate it:** [discussion](https://github.com/Mike134/secluse/discussions/5)

@@ -2,7 +2,7 @@
 
 Orders on their way, from purchase to delivery, with links to each carrier's tracking page.
 
-- **Download:** [Shipment.secluse-pack](Shipment.secluse-pack?raw=true)
+- **Download:** [Shipment.secluse-pack](https://secluse.app/packs/Shipment/Shipment.secluse-pack)
 - **Made by:** Secluse
 - **Reviewed:** 2026-11-30
 - **Rate it:** [discussion](https://github.com/Mike134/secluse/discussions/4)
