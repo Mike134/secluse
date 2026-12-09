@@ -31,6 +31,7 @@ the data.
 | Link to a file | **Browse** and **Open** buttons on the form. **Open** opens the file with its usual app, or a link such as `obsidian://…` in the app it belongs to. |
 | Image | A picture: camera or gallery on Android, drag-and-drop or browse on Windows, with a preview. See [Hub and Sync](Hub_and_Sync.md#images) for how pictures reach other devices. |
 | Color | A color, with a swatch and a picker. |
+| Tags | Any number of tags, shown as chips. Type a tag and press **Enter**, space or comma to add it; the form suggests tags already used in the table. A tag can have subtags, written with **/** (`finance/bank`). Capitals don't matter when matching. A [Tree view](Views.md#tree) can build its tree from tags, and the **Has tag** filter finds a tag and its subtags (see [Filters](Filters.md)). |
 | Barcode / QR code | Text, with a camera **Scan** button on the Android form. |
 | Calculated (formula) | Read-only: calculated from other fields. See [Formulas](#formulas). |
 | Button (runs a script) | A button in the form and the grid that runs a script. See [Scripts and Events](Scripts_and_Events.md). |

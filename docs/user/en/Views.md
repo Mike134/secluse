@@ -2,21 +2,21 @@
 Last Reviewed: 2026-11-29
 
 Views provide different ways of looking at a table's records. Every table has a **Grid**; you can add
-**List** and **Kanban** views to any table, and the **Calendar** shows records from several
+**List**, **Kanban** and **Tree** views to any table, and the **Calendar** shows records from several
 tables at once. Views reach every device. To show only some records in a view, use
 [Filters](Filters.md).
 
 ## The View Bar
 
-The bar above a table shows **Grid**, its List and Kanban views, its script buttons, and its
+The bar above a table shows **Grid**, its List, Kanban and Tree views, its script buttons, and its
 Filter Sets, in that order.
 
 - **New view** <img src="../images/icons/New_View.png" alt="" width="22" align="absmiddle"> (after the view
-  buttons) adds a List or Kanban view.
+  buttons) adds a List, Kanban or Tree view.
 - **Right-click** (Windows) or **long-press** (Android) a View or Filter Set button for
   **Rename** and **Delete** options.
 - **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> provides reorder, rename, delete and restore options for views and, in their own section, Filter Sets.
-- **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List and Kanban, next to Manage views) sets the open view's fields, sorting, grouping, Filter and Form, and for a List view its **Style** (see [Styles](Styles.md)).
+- **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List, Kanban and Tree, next to Manage views) sets the open view's fields, sorting, grouping, Filter and Form, and for a List view its **Style** (see [Styles](Styles.md)).
 - **Script buttons** run a script on the records the open view shows. They're made in
   **Manage events** with the **View bar button** event, and appear in every view of the table:
   see [View bar buttons](Scripts_and_Events.md#view-bar-buttons). Right-click or long-press one
@@ -96,13 +96,56 @@ is hidden.
 - **Style** in **Configure view**: how the cards and columns look. **Table's style** uses the
   table's. See [Styles](Styles.md#kanban).
 
-## Filters in List and Kanban views
+## Tree
+
+Records as leaves under branches you can open and close, with a count beside each branch.
+**Groups** and **Tags** at the top switch how the tree is built:
+
+- **Groups:** up to four levels, each a field, chosen in **Configure view**: *Country*, then
+  *State*, then *City*; or a date *by year*, then the same date *by month*. A level can be a
+  Text, Fixed list of options, dropdown lookup, Belongs to, True/False, Rating, Date or Date &
+  time field. Records with no value at a level go under **(None)**.
+- **Tags:** one branch per tag of a [Tags field](Field_Types.md#the-field-types), with subtags
+  under their tag (`finance/bank` under `finance`). A record with several tags appears under
+  each of them, and records with none go under **(No tags)**.
+
+**On Windows** the tree is on the left, and the right side shows a record or a grid:
+
+- **Record:** clicking a record opens its form, ready to edit; clicking a branch opens its first
+  record. Choosing another record saves the one you were editing, as leaving a form always does.
+- **Grid:** clicking a branch shows every record in it and in the branches below it. Click a row
+  to open its form; the back arrow returns to the grid.
+- The **Record / Grid** switch above the right side is remembered by the view. **A branch
+  opens** in **Configure view** sets it too.
+
+**On Android** the tree fills the screen: tap a record to open its form, or a branch's grid
+button to see its records as a grid. Back returns to the tree.
+
+- **Search:** the box above the tree narrows it to the records with a match in any field, with
+  their branches open.
+- **Moving a record:** on Windows, drag it onto another branch; on Android, long-press it and
+  choose **Move to…**. In Groups, that sets each level's field down to that branch and leaves
+  the levels below as they were. In Tags, the record swaps the tag it was under for the
+  branch's tag (dropped on **(No tags)**, it loses that tag). A record can't be moved into a
+  date branch: change its date instead.
+- **Renaming a branch** (right-click, or long-press on Android, then **Rename…**) changes that
+  value only in the records under that branch: renaming *TX* under *USA* leaves another
+  country's *TX* alone. Only Text levels and tags can be renamed. A Fixed list branch is renamed
+  by editing the field's options, and a dropdown or Belongs to branch by editing the record it
+  shows. Renaming a tag renames the tags under it too.
+- **Colours** (right-click or long-press, then **Colours…**) give a branch its own text and
+  background colour. Branches below take them unless they have their own. They are kept with
+  the view on every device.
+- **Configure view** also sets the **Title field** each record shows as, its sort order, the
+  **Filter** and the **Form**.
+
+## Filters in List, Kanban and Tree views
 
 **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> has a **Filter** choice once the table has a Filter Set:
 **None**, or one of the table's Filter Sets, kept with the view on every device. See
 [Filter Sets](Filters.md#filter-sets).
 
-## Forms in List, Kanban and Calendar views
+## Forms in List, Kanban, Tree and Calendar views
 
 When a table has [more than one form](Forms.md#several-forms), **Configure view** has a **Form**
 choice: the default form, or another, used when this view adds or opens a record. It's kept

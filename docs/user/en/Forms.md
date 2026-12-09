@@ -262,8 +262,8 @@ A table can have **more than one form**, for example *Full* and *Quick add*. The
 - **Delete this form** (or **Use today's form**, for the table's only one, which goes back to
   the form without a layout).
 
-With more than one, a **Form** choice at the top of the editor switches between them. Each List
-and Kanban view can choose its form in **Configure view**, and the Calendar per table in its
+With more than one, a **Form** choice at the top of the editor switches between them. Each List,
+Kanban and Tree view can choose its form in **Configure view**, and the Calendar per table in its
 **Lists** panel (see [Views](Views.md)). A view whose form is deleted uses the default.
 
 ## New records and copies

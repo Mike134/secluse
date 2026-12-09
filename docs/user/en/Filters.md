@@ -3,7 +3,7 @@ Last Reviewed: 2026-10-03
 
 Filters show only the records you want to see: *Status* is *open*, *Due date* is in the next 7
 days, and so on. You build them in the grid, and save them as **Filter Sets** to use in List,
-Kanban and Calendar views too (see [Views](Views.md)).
+Kanban, Tree and Calendar views too (see [Views](Views.md)).
 
 ## Filtering the grid
 
@@ -18,6 +18,9 @@ Open **Filters** from a column's menu. Build one or more conditions with **Add F
   don't matter). An unticked box is false, so **Is Empty** never matches one: use **Equals
   false**.
 - **Not equals** is right after Equals in the type list.
+- **Has tag** is for a [Tags field](Field_Types.md#the-field-types): **Has tag** *finance*
+  matches a record tagged *finance* or any tag under it, such as *finance/bank*. Capitals don't
+  matter.
 - **Is Empty** and **Is Not Empty** need no value: leave the value box blank. For example,
   *Received Date* **Is Empty** shows only the records with no received date yet.
 - A column with a filter shows a small filter icon <img src="../images/icons/Filter_Set.png" alt="" width="22" align="absmiddle"> next to its title. It's only an indicator;
@@ -39,7 +42,7 @@ days*, *Last 3 days*). Buttons under the filter fill them in for you.
 ## Filter Sets
 
 **Save as Filter Set…** names and saves the current conditions. Each Filter Set becomes a
-button on the view bar above the grid, and can be used by List, Kanban and Calendar views
+button on the view bar above the grid, and can be used by List, Kanban, Tree and Calendar views
 (see [Views](Views.md)).
 
 **To change a Filter Set:** press its button to load its conditions, change them in
@@ -49,7 +52,7 @@ updated in place, and every view using it follows. A different name creates a ne
 **To reorder, rename or delete Filter Sets:** use **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> on the view bar. Filter Sets have their own section there; drag them into the order you want their buttons to appear.
 
 **Using a Filter Set in other views:**
-- **List and Kanban:** once a table has at least one Filter Set, **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> has a **Filter** choice: **None** (every record) or one of the table's Filter Sets. The
+- **List, Kanban and Tree:** once a table has at least one Filter Set, **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> has a **Filter** choice: **None** (every record) or one of the table's Filter Sets. The
   choice belongs to the view and reaches every device, so an *Active items* view and an *All
   items* view of the same table each keep their own filter.
 - **Calendar:** under each table in **Lists**, choose **None** or a Filter Set; this is kept *per
