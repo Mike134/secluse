@@ -1,5 +1,5 @@
 # Backup and Restore
-Last Reviewed: 2026-10-04
+Last Reviewed: 2026-12-09
 
 ## Who backs up
 
@@ -106,7 +106,11 @@ The last 3 are kept.
 - **Secluse Hub:** `%LOCALAPPDATA%\Secluse Hub`: the hub's database `hub.db`, its certificate,
   the paired devices, its settings and its log.
 - **Android:** Secluse's private app storage. No other app can see it, and Secluse needs no
-  storage permission. Uninstalling the app deletes it, so make a backup first.
+  storage permission. Uninstalling the app deletes it, so make a backup first. Android's Google
+  backup and its copy to a new phone during setup are turned off for Secluse (since 1.2.1), so
+  to move to a new phone, use the Hub or **Backup and restore**. Earlier versions may have left
+  a copy in Google's backup: Google deletes it after about two months, or delete it now in
+  Google One → **Backups**.
 
 **Don't open, edit, copy or delete the files in these folders, even while Secluse and the Hub
 are closed.** They're a synced database: every record carries hidden version stamps that
