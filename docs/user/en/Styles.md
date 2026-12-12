@@ -1,5 +1,5 @@
 # Styles
-Last Reviewed: 2026-11-22
+Updated: 2026-12-09
 
 A **style** is the look of your records: the labels and values on a form, the grid's headers,
 cells and row colors, the List view's entries and group headers, Kanban cards and columns, and

@@ -1,5 +1,5 @@
 # Templates
-Last Reviewed: 2026-11-30
+Updated: 2026-12-09
 
 A template is a ready-made table: its fields are set up for you, and you add the records.
 Choose **Start from a template** in **Settings → Tables and fields → New table**. The new table

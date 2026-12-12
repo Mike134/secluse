@@ -1,5 +1,5 @@
 # Reminders and Timers
-Last Reviewed: 2026-10-04
+Updated: 2026-12-09
 
 ## Recurring reminders
 
@@ -90,6 +90,8 @@ the 1st of every month.
 
 Reminders use the same background mechanism as scheduled scripts, which needs a one-time setup
 on each device: see [Scripts and Events](Scripts_and_Events.md#running-in-the-background).
+With [encryption](Security.md#reminders-and-scheduled-scripts) on, Secluse hands them to
+Windows or Android ahead of time instead, so they still come while it's locked.
 
 ## Creating the next occurrence as its own record
 

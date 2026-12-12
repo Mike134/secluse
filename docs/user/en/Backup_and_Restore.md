@@ -1,5 +1,5 @@
 # Backup and Restore
-Last Reviewed: 2026-12-09
+Updated: 2026-12-09
 
 ## Who backs up
 
@@ -9,6 +9,46 @@ Last Reviewed: 2026-12-09
   restores happen on the Hub"*, and **Take the hub's data…** is offered instead.
 - **A device on its own** (no hub) makes its own backups and restores with the controls below.
 Every backup is a complete copy of the data, not just the changes, so restoring only ever needs one file. *There are no incremental backups.* To save part of your data, use [Export to CSV](Import_and_Export.md#export-to-csv): it saves one table, as the grid shows it, and isn't a backup (bring it back with Import from CSV).
+
+## The backup password
+
+**Backups are encrypted with a backup password,** so nobody who gets hold of a backup file can
+read it without the password. The data on the device itself isn't changed.
+
+- **You choose it** when you first choose a backup folder (or make a manual backup): at least
+  12 characters, typed twice. A few words together are easy to remember, and a bar shows how
+  strong it looks.
+- **The device remembers it,** so daily backups need nothing from you. On Windows only your
+  Windows account can read it back; on Android it's kept in the phone's secure key store. It
+  never syncs to your other devices.
+- **You need it to restore a backup on another device,** or after reinstalling. Keep it
+  somewhere safe, such as a password manager. **Show backup password…** (in Settings →
+  [Security](Security.md)) shows it again on the device that remembers it.
+- **Change backup password…** (in Settings → Security) sets a new one and re-encrypts the
+  automatic backups in the backup folder. Backups saved anywhere else (manual backups, copies)
+  keep the password they were made with.
+- **With [encryption](Security.md) on,** backups are encrypted with your data's key instead, and
+  the backup password isn't used. A small file, `secluse_backup_key_….json`, is saved beside
+  them: it lets your **passphrase or recovery key** open them on any device, even if this one is
+  lost. It's useless without one of those; leave it with the backups. When you restore, type
+  the backup password, your passphrase or your recovery key, whichever the backup was made
+  with.
+- **The Hub has its own backup password,** set in its **Hub backups** card, because it's a
+  separate program. Restoring a hub backup asks for that one.
+- **With encryption on for your devices,** the hub's backups are encrypted with your data's
+  key too, and its backup password isn't used. Turning encryption on re-encrypts the hub
+  backups already in its folder. Restoring a hub backup then asks for your passphrase or
+  recovery key.
+- **Backups made before Secluse 2.0 aren't encrypted,** and still restore. A device or Hub that
+  was already making backups keeps making them, unencrypted, until a password is set: Secluse
+  asks once when it starts, and Settings and Health say *"Backups are not encrypted"* until
+  then. When you set the first password, Secluse offers to encrypt the automatic backups
+  already in the folder.
+- **Forgotten it?** If the device still remembers it, **Show backup password…** shows it.
+  Otherwise a backup can't be opened without it: nobody, not even Secluse's maker, can recover
+  it. Set a new password so that new backups use one you know.
+
+To open a backup with another tool, see [Advanced Topics](Advanced_Topics.md).
 
 ## Backups on the Hub
 
@@ -23,6 +63,8 @@ In the Hub's **Hub backups** card:
   fails. An encrypted, synced folder such as a Cryptomator vault works too: see
   [Advanced Topics](Advanced_Topics.md).
 - **Check a backup file…** tests a backup without changing anything.
+- **Set backup password…** (later **Change backup password…** and **Show backup password…**):
+  see [The backup password](#the-backup-password).
 
 ## Backups on a device on its own
 
@@ -32,7 +74,8 @@ In **Settings → Backup and restore**:
   closed that day), into a folder you choose on that device. Files are named
   `secluse_db_backup_YYYY-MM-DD_HHMMSS.db`. The last 5 are kept (**Keep the last**: 3, 5, 7, 10,
   14 or 30), and older ones are deleted; only files with that name are ever deleted.
-  **Back up now** makes one straight away.
+  **Back up now** makes one straight away. Backups are encrypted with the
+  [backup password](#the-backup-password).
 - The card shows the folder, the last backup, how many are kept, the oldest, and any error
   from the last attempt (for example, the folder is missing).
 - **Until a folder is chosen,** a red card says the device's data is unprotected, and a
@@ -48,7 +91,8 @@ In **Settings → Backup and restore**:
 
 **Check a backup file…** (on a device on its own, and on the Hub) opens a backup read-only and
 tells you whether it's a complete, undamaged backup that this version of Secluse can restore.
-Nothing is changed, so it's the way to test a backup.
+Nothing is changed, so it's the way to test a backup. For an encrypted backup it tries the
+remembered backup password first, and asks only if that doesn't open it.
 
 ## Restoring
 
@@ -59,7 +103,8 @@ device with the backup. Afterward the device is back at the backup's moment: any
 changed since is gone from it.
 
 1. **Choose the file.** Secluse checks it first: it must be an undamaged Secluse backup, and
-   it can't be the live database itself.
+   it can't be the live database itself. An encrypted backup needs its backup password:
+   Secluse tries the one it remembers, and asks if that doesn't open it.
 2. **Confirm.** The restore happens the next time Secluse starts: press **Close Secluse** (or
    close it yourself) and open it again. Until then, **Cancel the pending restore** undoes the
    choice.

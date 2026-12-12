@@ -1,5 +1,5 @@
 # Known Limitations
-Last Reviewed: 2026-11-30
+Updated: 2026-12-09
 
 Things Secluse doesn't do, or does differently, so you know before you look for them.
 

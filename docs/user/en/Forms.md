@@ -1,5 +1,5 @@
 # Forms
-Last Reviewed: 2026-10-03
+Updated: 2026-12-09
 
 Every record has a **form**: one page showing all of that record's fields, where you read,
 fill in and change it. The grid is quicker for small edits to many records; the form is where

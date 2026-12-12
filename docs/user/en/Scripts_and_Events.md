@@ -1,5 +1,5 @@
 # Scripts and Events
-Last Reviewed: 2026-12-01
+Updated: 2026-12-09
 
 Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.

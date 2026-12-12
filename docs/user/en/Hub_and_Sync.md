@@ -1,5 +1,5 @@
 # Hub and Sync
-Last Reviewed: 2026-10-04
+Updated: 2026-12-11
 
 Keeping several devices in sync takes two programs:
 - **Secluse**, the app you use on each device (Windows and Android).
@@ -59,6 +59,9 @@ While it's on:
 - Android shows a quiet **Secluse** notification, *Connected to the Hub*, with no sound. Android
   requires it for an app that stays connected. To hide it, long-press it and turn off **Hub
   connection** (Secluse keeps working).
+- Allow notifications when Secluse asks. Without them Android hides this notification and the
+  reminders from your other devices. If you said no, turn them on in Android's Settings →
+  Apps → Secluse → Notifications.
 - After a restart or an update, Secluse reconnects by itself, without being opened.
 - Allow Secluse to ignore battery optimization when the card asks, or Android may stop the
   connection.
@@ -70,6 +73,13 @@ Less often saves battery, but if the connection drops without warning, for examp
 PC goes to sleep, the phone notices later, up to twice the time you chose. A reminder set on
 another device in that gap reaches the phone once it reconnects. On screen, Secluse always
 checks every 20 seconds.
+
+**With [encryption](Security.md#with-a-hub) on,** a locked or closed Secluse can't read your
+data. On Android it still syncs, in short visits at the **Check in** interval: each time, the hub
+lends the phone your data's key, Secluse syncs, updates the reminders and runs any scheduled
+scripts that are due, then forgets the key. The lock screen stays up, and the notification says
+when it last synced. On Windows the hidden process stays off while Secluse is locked, unless
+**Let Windows hold the key for background tasks** is on.
 
 ### Images
 
@@ -140,9 +150,12 @@ the **hub server**, the background process devices actually connect to.
 - **Status:** whether the hub server is running, its port, how long it's been up, the size of
   its data and its **Restore ID**, with **Start**, **Stop** and **Restart**. **Change port**
   moves it from the default 1340; Windows Firewall must allow the new port, and paired devices
-  need **Pair again** afterwards.
+  need **Pair again** afterwards. With [encryption](Security.md#with-a-hub) on, it says the
+  hub's data is encrypted, or *Locked: waiting for a device* after a restart until a device
+  unlocks it.
 - **Paired devices:** every device allowed to sync, when it was paired and last connected, and
-  **Pair a device**. **Remove** stops that device syncing at once, until it's paired again.
+  **Pair a device**. **Remove** stops that device syncing at once, until it's paired again. A
+  device that pairs again replaces its earlier entry, matched by its name.
 - **Connected devices:** who is connected right now, by name.
 - **Log:** the hub's own log.
 - **Hub backups** and **Restore:** see [Backup and Restore](Backup_and_Restore.md).

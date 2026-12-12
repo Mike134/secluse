@@ -1,5 +1,5 @@
 # Tables and Records
-Last Reviewed: 2026-11-30
+Updated: 2026-12-09
 
 *The team recommends that before starting to create a table in Secluse you take a moment to work  out any connections the new table will have to other tables, to make sure they exist.*
 

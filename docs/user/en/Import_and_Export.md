@@ -1,5 +1,5 @@
 # Import and Export
-Last Reviewed: 2026-10-04
+Updated: 2026-12-09
 
 Export to CSV <img src="../images/icons/Export_to_CSV.png" alt="" width="22" align="absmiddle"> and Import from CSV <img src="../images/icons/Import_from_CSV.png" alt="" width="22" align="absmiddle"> are on the toolbar of a table's grid.
 

@@ -1,5 +1,5 @@
 # Views
-Last Reviewed: 2026-11-29
+Updated: 2026-12-09
 
 Views provide different ways of looking at a table's records. Every table has a **Grid**; you can add
 **List**, **Kanban** and **Tree** views to any table, and the **Calendar** shows records from several

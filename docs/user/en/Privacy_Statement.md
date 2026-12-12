@@ -1,5 +1,5 @@
 # Secluse Privacy Statement
-Last Reviewed: 2026-12-09
+Updated: 2026-12-09
 
 Secluse is built so that your data is yours alone.
 

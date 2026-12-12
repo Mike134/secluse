@@ -1,5 +1,5 @@
 # Filters
-Last Reviewed: 2026-10-03
+Updated: 2026-12-09
 
 Filters show only the records you want to see: *Status* is *open*, *Due date* is in the next 7
 days, and so on. You build them in the grid, and save them as **Filter Sets** to use in List,

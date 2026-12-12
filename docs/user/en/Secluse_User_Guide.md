@@ -1,5 +1,5 @@
 # Secluse User Guide
-Last Reviewed: 2026-11-30
+Updated: 2026-12-12
 
 <img src="../images/secluse_icon_flat.png" alt="" width="22"> Secluse is a local-first database app for Windows and Android: you design your own tables, views and scripts, and your devices sync in real time over your home network through a small hub on your own PC.
 
@@ -34,6 +34,7 @@ The **User Guide** button in **Settings → General → About and updates** open
 | [What Is Shared and What Is Not](What_Is_Shared.md)         | What reaches every device, and what stays on one                            |
 | [Backup and Restore](Backup_and_Restore.md)                 | Who backs up, checking a backup, restoring and rolling back                 |
 | [Settings](Settings.md)                                     | Every Settings category                                                     |
+| [Security](Security.md)                                     | Encryption, the passphrase and recovery key, fingerprint and Windows Hello, locking, the backup password |
 | [Styles](Styles.md)                                         | The look of forms, the grid and lists, saved and reused                     |
 | [Health and Troubleshooting](Health_and_Troubleshooting.md) | The Health screen and fixing problems                                       |
 | [Keyboard Shortcuts](Keyboard_Shortcuts.md)                 | Shortcuts on Windows                                                        |

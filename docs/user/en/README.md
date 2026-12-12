@@ -2,7 +2,7 @@
 
 # Secluse
 
-Last Reviewed: 2026-10-01
+Updated: 2026-12-09
 
 **Secluse is a database app that runs only on your devices.** Build tables your way (contacts, books, expenses, appointments, anything), view them as a grid, list, Kanban board or calendar,
 and keep them in sync across your Windows PCs and Android phones, **without any cloud

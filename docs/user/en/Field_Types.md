@@ -1,5 +1,5 @@
 # Field Types
-Last Reviewed: 2026-10-03
+Updated: 2026-12-09
 
 A field's **type** is chosen when you add it (**Settings → Tables and fields → Manage fields →
 Add a field**, or during **New table** creation) and can be changed later in **Manage fields**. The field

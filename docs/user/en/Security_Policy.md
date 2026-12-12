@@ -1,15 +1,17 @@
 # Secluse Security Policy
-Last Reviewed: 2026-11-29
+Updated: 2026-12-09
 
 Secluse is built to keep your data on your own devices. If you find a way that it could be
 read, changed or stolen by someone who shouldn't have it, please report it **privately**.
 
 ## What Secluse does and doesn't protect
 
-**Secluse is not a vault.** It has no password or PIN of its own, and it doesn't encrypt your
-data on the device or in backups. Anyone who can use your device, sign in to your Windows
-account, or open one of your backup files can read what's in Secluse. Your Secluse data is
-only as safe as the device it's on.
+**Secluse is not a vault unless you turn encryption on.** To begin with it has no password of
+its own, and anyone who can use your device or sign in to your Windows account can read what's
+in Secluse. With [encryption](Security.md) on (from Secluse 2.0), the data on the device is
+encrypted and opens only with your passphrase or recovery key. Backups are encrypted either
+way (from Secluse 2.0): with a backup password, or with encryption's key. Backups made before
+2.0 aren't.
 
 - **Don't use Secluse as a password manager,** and don't store highly sensitive information
   in it: bank or card numbers, Social Security or other government ID numbers, passwords or
@@ -20,8 +22,8 @@ only as safe as the device it's on.
 - **What Secluse does protect:** data travelling between your devices and the hub is
   encrypted, and the hub only accepts devices you've paired with it.
 
-*So "someone with my unlocked device, my Windows account or a backup file can read my Secluse*
-*data" isn't a security flaw in Secluse, and isn't something to report.*
+*So "someone with my unlocked device or my Windows account can read my Secluse data" isn't a*
+*security flaw in Secluse, and isn't something to report.*
 
 ## How to report
 
@@ -64,5 +66,5 @@ updates** tells you if you're behind.
 
 - Problems that arise from someone else who has access to your device or device account;
 - The security of your own network, devices, or the folders you choose for backups;
-- Reading Secluse's data from a device, account or backup file someone already has access to
-  (Secluse doesn't encrypt stored data; see above).
+- Reading Secluse's data from a device, account or backup file someone already has access to,
+  when encryption is off, or while Secluse is unlocked (see above).

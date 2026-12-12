@@ -1,5 +1,5 @@
 # Settings
-Last Reviewed: 2026-11-22
+Updated: 2026-12-09
 
 Settings is divided into categories. On Windows they're listed on the left, and the chosen one
 shows on the right. On Android the list comes first: tap a category to open it, and Back
@@ -14,6 +14,7 @@ returns to the list. The **Search settings** box narrows the list as you type ("
 | **Automation** | **Manage events**, **Scheduled events**, **Background processes**, and **Allow scripts to use the internet on this device** (off until you turn it on; see [Scripts and Events](Scripts_and_Events.md#web-requests)) |
 | **Hub and sync** | Pairing with a hub, leaving it, pairing again (see [Hub and Sync](Hub_and_Sync.md)) |
 | **Backup and restore** | Automatic and manual backups, checking a backup, restoring, taking the hub's data (see [Backup and Restore](Backup_and_Restore.md)) |
+| **Security** | Turning encryption on and off, **Lock now**, **Lock after**, **Change passphrase…**, **Show backup key…**, and the backup password (see [Security](Security.md)) |
 | **Maintenance** | **Rebuild search index** and **Data maintenance** (see [Hub and Sync](Hub_and_Sync.md#data-maintenance)) |
 
 ## Appearance

@@ -1,5 +1,5 @@
 # Keyboard Shortcuts
-Last Reviewed: 2026-10-04
+Updated: 2026-12-09
 
 ## In the grid (Windows)
 
