@@ -1,7 +1,7 @@
 # Settings
-Updated: 2026-12-09
+Updated: 2026-12-14
 
-Settings is divided into categories. On Windows they're listed on the left, and the chosen one
+Settings is divided into categories. On Windows and Linux they're listed on the left, and the chosen one
 shows on the right. On Android the list comes first: tap a category to open it, and Back
 returns to the list. The **Search settings** box narrows the list as you type ("font",
 "backup", "hub", "calendar"…).
@@ -12,7 +12,7 @@ returns to the list. The **Search settings** box narrows the list as you type ("
 | **Appearance** | Theme, accent color, fonts, colors, row heights, the sidebar, **Styles** and the Calendar's text |
 | **Tables and fields** | **New table**, **Manage tables**, **Manage fields** (see [Tables and Records](Tables_and_Records.md#tables)) |
 | **Automation** | **Manage events**, **Scheduled events**, **Background processes**, and **Allow scripts to use the internet on this device** (off until you turn it on; see [Scripts and Events](Scripts_and_Events.md#web-requests)) |
-| **Hub and sync** | Pairing with a hub, leaving it, pairing again (see [Hub and Sync](Hub_and_Sync.md)) |
+| **Hub and sync** | Pairing with a hub, leaving it, pairing again, and **Hub settings…**: the hub's own settings, backups and devices (see [Hub and Sync](Hub_and_Sync.md)) |
 | **Backup and restore** | Automatic and manual backups, checking a backup, restoring, taking the hub's data (see [Backup and Restore](Backup_and_Restore.md)) |
 | **Security** | Turning encryption on and off, **Lock now**, **Lock after**, **Change passphrase…**, **Show backup key…**, and the backup password (see [Security](Security.md)) |
 | **Maintenance** | **Rebuild search index** and **Data maintenance** (see [Hub and Sync](Hub_and_Sync.md#data-maintenance)) |
@@ -40,11 +40,11 @@ returns to the list. The **Search settings** box narrows the list as you type ("
     handy for scripts).
   - **Your fonts**: fonts you add with **Add a font file…** (a `.ttf` or `.otf` file). An
     added font reaches your other devices through the hub, and can be removed again.
-  - **Installed on this PC** (Windows): every font installed in Windows. Your other devices use
+  - **Installed on this PC** (Windows and Linux): every font installed on the computer. Your other devices use
     one of these only if it's installed there too; Android uses the default font instead.
 - **Font size:** per device, so a phone and a large monitor can differ.
 - **Row heights** for the grid, for rows without and with wrapped text (per device).
-- **Sidebar color:** the background of the sidebar (Windows) or the drawer (Android). Its text
+- **Sidebar color:** the background of the sidebar (Windows and Linux) or the drawer (Android). Its text
   and icons turn light or dark by themselves, so they stay readable.
 - **Sidebar group headers:** the text size of the group names in the sidebar (per device).
 - **Sidebar dividers:** the height and thickness of the bar between your tables and **Search**,

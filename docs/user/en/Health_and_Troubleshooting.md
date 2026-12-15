@@ -1,5 +1,5 @@
 # Health and Troubleshooting
-Updated: 2026-12-09
+Updated: 2026-12-13
 
 ## The Health screen
 
@@ -72,8 +72,11 @@ arriving from devices.
   - **Its network may now be Public.** Windows often treats a new router as a new network.
     The Hub's **Windows setup** card then says the network is Public: set it to *Private* in
     Windows Settings, and sync resumes by itself.
-  - **Its address may have changed.** Compare the address in the Hub's **Pair a device**
-    window with the one in **Settings → Hub and sync** on a device. If they differ, the
+  - **Its address may have changed.** From Secluse 2.2 each device finds its hub again by
+    itself, within a few minutes (see
+    [Finding the hub on the network](Hub_and_Sync.md#finding-the-hub-on-the-network)). If one
+    doesn't, compare the address in the Hub's **Pair a device** window with the one in
+    **Settings → Hub and sync** on a device. If they differ, the
     simplest fix is to give the Hub PC its old address again in the router's settings (often
     called a *DHCP reservation*): every device then syncs as before, changes made while apart
     included. Otherwise, on each device choose **Leave this hub** and

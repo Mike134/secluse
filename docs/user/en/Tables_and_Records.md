@@ -1,5 +1,5 @@
 # Tables and Records
-Updated: 2026-12-09
+Updated: 2026-12-14
 
 *The team recommends that before starting to create a table in Secluse you take a moment to work  out any connections the new table will have to other tables, to make sure they exist.*
 
@@ -58,7 +58,7 @@ Selecting a table opens the Edit "<table name>" dialogue where you can:
 - Change its **Icon**.
 - Choose its **Style**: how its records look on forms, in the grid and in List views.
   **Default** unless you pick another. See [Styles](Styles.md).
-- **Remember the window size for this table** (Windows only, on unless you untick it): see
+- **Remember the window size for this table** (Windows and Linux, on unless you untick it): see
   [A table's own window size](#a-tables-own-window-size).
 
 - **Sort by:** the field that orders this table's records wherever they're offered in a
@@ -93,19 +93,19 @@ The buttons below sit beside each table in **Manage tables**; on a phone they're
 ### A table's own window size
 
 Some tables work best in a narrow window (a List view such as an agenda), others in a wide
-one (a grid with many columns). On Windows, each table remembers its own window size: the
-window takes the size it last had for that table each time you open it.
+one (a grid with many columns). On Windows and Linux, each table remembers its own window
+size: the window takes the size it last had for that table each time you open it.
 
 - **The size kept** is the one the window has when you resize it while the table is open, or
   when you switch to another table. A table left maximized opens maximized. A table you've never
-  opened on this PC keeps whatever size the window has.
-- **Only the size changes,** not the position. If the size would run off the screen, the window
-  moves just enough to stay on it.
+  opened on this computer keeps whatever size the window has.
+- **Only the size changes,** not the position. The window never grows past the screen; on
+  Windows it moves just enough to stay on it.
 - **To turn it off for a table,** untick **Remember the window size for this table** in its
   Edit dialogue. That table then leaves the window as it is. Ticking it again keeps the size
   the window has at that moment.
-- **Per PC:** each PC keeps its own setting and sizes, since screens differ; nothing syncs. On
-  Android, the window always fills the screen, so the setting isn't shown.
+- **Per computer:** each computer keeps its own setting and sizes, since screens differ; nothing
+  syncs. On Android, the window always fills the screen, so the setting isn't shown.
 
 ### Duplicating a table
 
@@ -130,7 +130,7 @@ A copy is a good starting point for a variation, a test table, or an example to 
 ### Table icons
 
 In **New table** (Change button) or **Manage tables** (selecting a table), **Change** offers a built-in icon or **Upload image**
-(camera or gallery on Android, Browse on Windows).
+(camera or gallery on Android, Browse on Windows and Linux).
 
 **Remove icon** goes back
 to the plain default. An uploaded icon's picture reaches other devices the first time they

@@ -1,5 +1,5 @@
 # Reminders and Timers
-Updated: 2026-12-09
+Updated: 2026-12-14
 
 ## Recurring reminders
 
@@ -44,6 +44,8 @@ a device was off for several occurrences, it shows the current one instead of al
 ones. Click or tap the notification to open the record.
 
 - **On Windows** a reminder stays on screen until you close it, snooze it or click it.
+- **On Linux** a reminder is an urgent desktop notification, with **Snooze**; most desktops keep
+  it on screen until you close it.
 - **On Android** reminders pop up on screen, and have their own **Reminders** notification
   setting, separate from script notifications.
   - Secluse asks for permission to show notifications the first time a reminder is due. If you
@@ -91,7 +93,9 @@ the 1st of every month.
 Reminders use the same background mechanism as scheduled scripts, which needs a one-time setup
 on each device: see [Scripts and Events](Scripts_and_Events.md#running-in-the-background).
 With [encryption](Security.md#reminders-and-scheduled-scripts) on, Secluse hands them to
-Windows or Android ahead of time instead, so they still come while it's locked.
+Windows or Android ahead of time instead, so they still come while it's locked. Linux takes
+none ahead: there, reminders come while Secluse is open and unlocked, or with **Let the keyring
+hold the key for background tasks** on.
 
 ## Creating the next occurrence as its own record
 

@@ -2,13 +2,13 @@
 
 # Secluse
 
-Updated: 2026-12-09
+Updated: 2026-12-14
 
 **Secluse is a database app that runs only on your devices.** Build tables your way (contacts, books, expenses, appointments, anything), view them as a grid, list, Kanban board or calendar,
 and keep them in sync across your Windows PCs and Android phones, **without any cloud
 service**.
 
-**[⬇ Download Secluse](https://github.com/Mike134/secluse/releases/latest)**: Windows 11 installer and Android app, free.
+**[⬇ Download Secluse](https://github.com/Mike134/secluse/releases/latest)**: Windows 11 installer, Linux app and Android app, free.
 
 *Secluse* is pronounced seh-KLOOS.
 
@@ -33,6 +33,7 @@ Get the newest version from **[Releases](https://github.com/Mike134/secluse/rele
 | ----------------------------- | ------------------------------------------------------------------- |
 | `Secluse-Setup-<version>.exe` | Windows 11 (64-bit). Installs Secluse and, optionally, Secluse Hub. |
 | `Secluse-<version>.apk`       | Android 10 or later.                                                |
+| `Secluse-<version>-x86_64.AppImage` | Linux (64-bit Intel and AMD). A Flatpak on Flathub will follow. |
 | `SHA256SUMS.txt`              | Checksums, to confirm a download is intact.                         |
 
 On the download page, pick the file for your device from **Assets**. Ignore **Source code
@@ -82,7 +83,7 @@ It's never expected, and it doesn't change what you get.
 
 Secluse was built by Mike Nichols, an Information Technologist, in
 collaboration with Claude (Anthropic). It is written in Flutter and Dart, with one code
-base for Windows and Android. It is not available for Apple devices.
+base for Windows, Linux and Android. It is not available for Apple devices.
 
 This repository holds releases and documentation only.
 

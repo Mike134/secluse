@@ -1,5 +1,5 @@
 # Secluse Security Policy
-Updated: 2026-12-09
+Updated: 2026-12-14
 
 Secluse is built to keep your data on your own devices. If you find a way that it could be
 read, changed or stolen by someone who shouldn't have it, please report it **privately**.
@@ -17,7 +17,7 @@ way (from Secluse 2.0): with a backup password, or with encryption's key. Backup
   in it: bank or card numbers, Social Security or other government ID numbers, passwords or
   PINs. Use a dedicated password manager for those.
 - **Protecting your devices is up to you:** a screen lock or Windows sign-in, drive
-  encryption (BitLocker on Windows; Android encrypts storage when a screen lock is set), and
+  encryption (BitLocker on Windows; disk encryption on Linux; Android encrypts storage when a screen lock is set), and
   care over where your backups are kept.
 - **What Secluse does protect:** data travelling between your devices and the hub is
   encrypted, and the hub only accepts devices you've paired with it.
@@ -58,7 +58,7 @@ updates** tells you if you're behind.
 
 ## What's in scope
 
-- **The Secluse app** (Windows and Android) and **Secluse Hub**.
+- **The Secluse app** (Windows, Linux and Android) and **Secluse Hub**.
 - **Pairing, and the encrypted connection between devices and the hub.**
 - **Backups, restores and the data files Secluse keeps.**
 

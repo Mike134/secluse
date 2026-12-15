@@ -1,5 +1,5 @@
 # Scripts and Events
-Updated: 2026-12-09
+Updated: 2026-12-14
 
 Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.
@@ -298,9 +298,16 @@ isn't open. That needs a one-time setup on each device:
   Secluse is closed.** It creates a Windows scheduled task, for your account only, that checks
   every minute, so a Windows event can be up to about a minute late. If Secluse is moved or
   updated to another folder, it points the task at the new copy by itself (or shows **Fix**).
+- **Linux:** the same switch. A hidden Secluse process, started each time you sign in, checks
+  every minute, as on Windows. The AppImage adds a start-up entry for it, **Secluse background**,
+  which your desktop's Startup Applications lists; turning it off there turns this switch off.
+  The entry follows the file if you move or update it. The Flatpak asks your desktop for
+  permission to run in the background; the desktop then writes the start-up entry itself, so
+  Startup Applications may list it only as **app.secluse.Secluse**. To stop it, turn this switch
+  off in Secluse. Reminders show as desktop notifications.
 - **With a hub:** **Stay connected to the Hub** (on the same screen) keeps the device in sync
-  with Secluse closed, so a reminder set on another device fires on time. On Windows it needs the
-  background task above. See
+  with Secluse closed, so a reminder set on another device fires on time. On Windows and Linux
+  it needs the background setting above. See
   [Hub and Sync](Hub_and_Sync.md#staying-connected-with-secluse-closed).
 - **Alerts:** with a hub, the Hub shows a Windows notification when a device's background
   checks fail twice or more in a row (see the Hub's **Alerts** card). Without a hub, look at

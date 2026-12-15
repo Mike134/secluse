@@ -1,7 +1,7 @@
 # Keyboard Shortcuts
-Updated: 2026-12-09
+Updated: 2026-12-14
 
-## In the grid (Windows)
+## In the grid (Windows and Linux)
 
 | Key | Does |
 |---|---|

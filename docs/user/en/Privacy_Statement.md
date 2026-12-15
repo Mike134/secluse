@@ -1,5 +1,5 @@
 # Secluse Privacy Statement
-Updated: 2026-12-09
+Updated: 2026-12-14
 
 Secluse is built so that your data is yours alone.
 
@@ -12,6 +12,9 @@ Secluse is built so that your data is yours alone.
 **Where your data lives.** Your data is stored only on the devices where you install
 Secluse and, if you use one, on the PC running the Secluse Hub:
 - Windows: `%LOCALAPPDATA%\Secluse`, and `%LOCALAPPDATA%\Secluse Hub` on the hub PC.
+- Linux: `~/.local/share/Secluse`, or `~/.var/app/app.secluse.Secluse/data/Secluse` for the
+  Flatpak, readable only by your account; and the hub's own folder on a Linux hub computer (see
+  [Hub on Linux](Hub_on_Linux.md)).
 - Android: Secluse's private app storage. Android's own Google backup and its copy to a new
   phone are turned off for Secluse, so none of it goes to Google Drive.
 
@@ -20,7 +23,9 @@ paste it, and holds records only for the tables you tick.
 
 **How it travels.** Devices sync only with a Secluse Hub they have been paired with on your
 own network, over an encrypted connection. The hub accepts no device that hasn't been
-paired.
+paired. So devices can find it, the hub announces itself on your home network (never beyond
+it) with its computer's name, its version and its certificate's fingerprint; nothing about
+your data.
 
 **When Secluse uses the internet.** Only when you ask it to:
 
@@ -55,5 +60,5 @@ or added to any list. Ask, and they're deleted.
 - notifications (reminders and scheduled scripts);
 - exact alarms on Android (on-time reminders).
 
-**Under Your control.** Everything Secluse stores is in the folders mentioned above. Uninstalling Secluse keeps your data on Windows, so you don't lose it by accident; delete those folders to
+**Under Your control.** Everything Secluse stores is in the folders mentioned above. Uninstalling Secluse keeps your data on Windows and Linux, so you don't lose it by accident; delete those folders to
 remove it. On Android, uninstalling deletes it, so back it up first.

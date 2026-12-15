@@ -1,21 +1,31 @@
 # Getting Started with Secluse
-Updated: 2026-12-09
+Updated: 2026-12-14
+
+**First, choose your setup:** Secluse on one device, or several devices syncing through a hub
+on a Windows PC or a Linux computer, or everything on Linux. [Choosing your setup](Choosing_Your_Setup.md) helps you
+pick, then takes you through it step by step. This page has the details for each step.
 
 ## System Requirements
 
 ##### Secluse App
 - Windows 11 x64
 - Android 10 or later
+- Linux x64 with a desktop: Ubuntu 24.04, Linux Mint 22 or later, and other current
+  distributions (see [Installing on Linux](#installing-on-linux))
 ##### Secluse Hub
-- Windows 11 x64
+- Windows 11 x64, or
+- Linux on x64 or ARM64: with systemd (Ubuntu, Debian, Raspberry Pi OS, Fedora and most others),
+  or in Docker (see [Hub on Linux](Hub_on_Linux.md))
 
 *Secluse Hub is not designed to run on any version of Android.*
 
 ## Downloading
 
 Download Secluse from its [latest release](https://github.com/Mike134/secluse/releases/latest),
-under **Assets**: `Secluse-Setup-<version>.exe` for Windows, `Secluse-<version>.apk` for Android.
-Both are free. The Windows setup also installs Secluse Hub.
+under **Assets**: `Secluse-Setup-<version>.exe` for Windows, `Secluse-<version>.apk` for Android,
+`Secluse-<version>-x86_64.AppImage` for Linux. All are free. The Windows setup also installs
+Secluse Hub. On Linux, Secluse will also be on Flathub (see
+[Installing on Linux](#installing-on-linux)).
 
 ## Installing on Windows
 
@@ -43,6 +53,37 @@ Run `Secluse-Setup-<version>.exe`. It installs for your Windows account only, in
   publisher is unknown. Choose **More info → Run anyway** if you downloaded Secluse from its
   release page.
 
+## Installing on Linux
+
+There are two ways. Both install for your account only and need no administrator password.
+
+- **From Flathub (the Flatpak),** once it's there (it will follow), the easiest: open your Software Manager (Linux Mint) or
+  Software (Ubuntu), search for **Secluse**, and choose **Install**. Updates then come through
+  the Software Manager like any other app's. If your system doesn't show Flathub apps, see
+  [flathub.org/setup](https://flathub.org/setup). Its data is in
+  `~/.var/app/app.secluse.Secluse/data/Secluse`.
+- **The AppImage:** a single file that runs as it is. Download
+  `Secluse-<version>-x86_64.AppImage`, put it where you keep programs (a folder such as
+  `~/Applications`), then allow it to run: right-click it → **Properties → Permissions →
+  Allow executing file as program**. Open it to start Secluse. The first time, Secluse offers
+  to add itself to your app menu (also in **Settings → General → Show Secluse in the app
+  menu**). Its data is in `~/.local/share/Secluse`.
+
+Use one or the other on a computer, not both: each keeps its own data.
+
+**Your keyring.** Secluse keeps a few secrets in your desktop's keyring (GNOME Keyring or
+KWallet), unlocked when you sign in: your backup password, and with encryption the copies of
+its key for **Unlock with fingerprint** and **Let the keyring hold the key for background
+tasks**. If your computer signs you in automatically, without your password, the keyring stays
+locked. The AppImage then asks for your password to unlock it; the Flatpak can't, so Secluse
+can't remember your backup password or use those options. To avoid that, sign in with your
+password.
+
+**While Secluse is closed,** reminders and scheduled scripts need **Settings → Automation →
+Background processes → Run scheduled events while Secluse is closed** (see
+[Scripts and Events](Scripts_and_Events.md#running-in-the-background)). The Flatpak asks your
+desktop for permission to run in the background.
+
 ## Installing on Android
 
 Install `Secluse-<version>.apk`. Android asks you to allow installing apps from the browser
@@ -54,7 +95,7 @@ release page, it's safe to install when the scan finishes.
 
 **Android only?** Secluse works fully on a single phone or tablet. But two or more Android
 devices can't share data with each other on their own: syncing always goes through
-**Secluse Hub**, and the Hub runs only on a Windows PC.
+**Secluse Hub**, which runs on a Windows PC or a Linux computer.
 
 ## Updating
 
@@ -71,6 +112,12 @@ compares it with the newest published release. Secluse Hub has the same card.
   running, updates them, and leaves your data alone.
 - **Android:** open the downloaded app file. It installs over the old version and keeps your
   data.
+- **Linux, the Flatpak:** your Software Manager updates it, with your other apps. The
+  **Download** button isn't shown.
+- **Linux, the AppImage:** allow the downloaded file to run as a program (its Properties →
+  Permissions), open it, then delete the old file. Your data stays where it was. If Secluse is
+  in your app menu (**Settings → General → Show Secluse in the app menu**, also offered the
+  first time you open the AppImage), the menu starts the new file from then on.
 - **After a change to how devices sync,** a device and the Hub may both need the new version
   before they sync again. Secluse says which one to update. See
   [Health and Troubleshooting](Health_and_Troubleshooting.md#versions-and-updates).
@@ -84,6 +131,12 @@ task, its remembered window size and the Hub's start-with-Windows setting, but *
 firewall rule.
 
 **Android:** uninstalling the app deletes its data, so make a backup first.
+
+**Linux:** first turn off **Run scheduled events while Secluse is closed** and **Show Secluse
+in the app menu** (AppImage), so nothing is left starting Secluse. Then remove the Flatpak in
+your Software Manager, or delete the AppImage file. Your data is **kept**, in
+`~/.var/app/app.secluse.Secluse/data/Secluse` (Flatpak) or `~/.local/share/Secluse` (AppImage);
+delete that folder yourself if you don't need the data.
 
 ## The first screen
 
@@ -115,9 +168,10 @@ A new install opens to the **welcome card** (so does any device with no tables y
 - **Connect to a hub…:** join devices you already keep in sync.
 - **Restore from a backup file…:** bring back data you backed up earlier.
 
-**On Windows, Secluse remembers its window:** it opens at the size and position it had when
-you last closed it, maximized if it was. If that screen is no longer connected, it opens at the
-standard size instead. Each table also remembers its own window size (see
+**On Windows and Linux, Secluse remembers its window:** it opens at the size and position it had
+when you last closed it, maximized if it was. If that screen is no longer connected, it opens at
+the standard size instead. On Linux desktops that use Wayland, the desktop chooses where it
+opens; the size is still kept. Each table also remembers its own window size (see
 [A table's own window size](Tables_and_Records.md#a-tables-own-window-size)).
 
 ## Your first table
@@ -137,16 +191,10 @@ standard size instead. Each table also remembers its own window size (see
 
 ## Adding more devices (optional)
 
-1. On one Windows PC that is usually on, install **Secluse Hub**. On the installer's options
-   page, tick **Start Secluse Hub when you sign in to Windows** and **Allow Secluse Hub through
-   Windows Firewall on private networks**.
-2. In the Hub window, choose **Pair a device**. It shows a code, an address and a QR code.
-3. On your first device: **Settings → Hub and sync → Pair with a hub…**, and enter them (or
-   scan the QR code on Android). Its data becomes the hub's starting data.
-4. On each other device, do the same, and choose **Use the hub's data** to get a copy of
-   everything.
-
-Details are in [Hub and Sync](Hub_and_Sync.md#pairing-a-device).
+Devices sync through a hub, on a Windows PC or a Linux computer. [Choosing your
+setup](Choosing_Your_Setup.md) takes you through setting one up and pairing your devices:
+the device with your data first, so its data becomes the hub's, then the others, which take a
+copy. Details are in [Hub and Sync](Hub_and_Sync.md#pairing-a-device).
 
 ## Protecting your data
 

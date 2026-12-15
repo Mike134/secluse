@@ -1,5 +1,5 @@
 # Field Types
-Updated: 2026-12-09
+Updated: 2026-12-14
 
 A field's **type** is chosen when you add it (**Settings → Tables and fields → Manage fields →
 Add a field**, or during **New table** creation) and can be changed later in **Manage fields**. The field
@@ -29,7 +29,7 @@ the data.
 | Rating | Stars you tap, with a maximum you choose. |
 | Link (URL) | A web address you can click. |
 | Link to a file | **Browse** and **Open** buttons on the form. **Open** opens the file with its usual app, or a link such as `obsidian://…` in the app it belongs to. |
-| Image | A picture: camera or gallery on Android, drag-and-drop or browse on Windows, with a preview. See [Hub and Sync](Hub_and_Sync.md#images) for how pictures reach other devices. |
+| Image | A picture: camera or gallery on Android, drag-and-drop or browse on Windows and Linux, with a preview. See [Hub and Sync](Hub_and_Sync.md#images) for how pictures reach other devices. |
 | Color | A color, with a swatch and a picker. |
 | Tags | Any number of tags, shown as chips. Type a tag and press **Enter**, space or comma to add it; the form suggests tags already used in the table. A tag can have subtags, written with **/** (`finance/bank`). Capitals don't matter when matching. A [Tree view](Views.md#tree) can build its tree from tags, and the **Has tag** filter finds a tag and its subtags (see [Filters](Filters.md)). |
 | Barcode / QR code | Text, with a camera **Scan** button on the Android form. |
@@ -110,6 +110,7 @@ them. Which fields they are is set in **Manage tables → Location fields**, so 
 them, or use decimal fields you already have.
 
 - **On Android,** it fills all four from the phone's GPS.
+- **On Linux** the button is greyed out: there's no location service to ask.
 - **On Windows,** it fills them from the **Windows location service**, which works out where
   the PC is from the Wi-Fi networks it can see (or, without Wi-Fi, from its internet
   connection), so no GPS is needed. It's less exact than a phone: **Accuracy** (in meters)

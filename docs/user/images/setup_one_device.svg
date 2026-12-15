@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" width="440" height="170" font-family="Calibri, 'Segoe UI', Arial, sans-serif" font-size="15">
+<rect width="440" height="170" fill="#ffffff"/>
+<rect x="30" y="40" width="170" height="80" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="115.0" y="64" text-anchor="middle">Secluse App</text>
+<text x="115.0" y="33" text-anchor="middle">One computer or phone</text>
+<rect x="270" y="48" width="140" height="64" fill="none" stroke="#000" stroke-width="1.5"/>
+<text x="340.0" y="72" text-anchor="middle">Backups</text>
+<text x="340.0" y="92" text-anchor="middle" font-size="12" fill="#555">a folder you choose,</text>
+<text x="340" y="106" text-anchor="middle" font-size="12" fill="#555">best on another disk</text>
+<line x1="200" y1="80" x2="262" y2="80" stroke="#1F6B7A" stroke-width="2"/>
+<polygon points="262,74 270,80 262,86" fill="#1F6B7A"/>
+<text x="235" y="72" text-anchor="middle" font-size="12" fill="#555">daily</text>
+<text x="220" y="155" text-anchor="middle" font-size="13" fill="#555">No hub: the device keeps your data, and its backups are your second copy.</text>
+</svg>

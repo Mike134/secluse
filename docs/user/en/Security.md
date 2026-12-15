@@ -1,12 +1,12 @@
 # Security
-Updated: 2026-12-11
+Updated: 2026-12-14
 
 Settings → **Security** holds encryption and the backup password.
 
 ## Encryption
 
 **Encryption is off to begin with.** Your data is then stored as ordinary files, protected by
-your Windows or Android account: anyone who can sign in as you, or who takes the disk out, can
+your Windows, Linux or Android account: anyone who can sign in as you, or who takes the disk out, can
 read it. Turn encryption on to protect it with a passphrase of its own.
 
 **With encryption on,** everything Secluse keeps on the device is encrypted: your records,
@@ -41,9 +41,10 @@ says so.
   next time it connects: it asks for the passphrase (or the recovery key, then a new
   passphrase), encrypts itself, and syncs again. **Not now** leaves it unsynced until you do:
   Settings → **Hub connection** and Health show why, with an **Encrypt this device…** button.
-- **The hub never stores the key.** When the hub PC restarts, the hub is locked: it holds your
-  data encrypted and syncs nothing. The first device you unlock unlocks it too. Secluse Hub
-  shows *Locked: waiting for a device* until then.
+- **The hub never stores the key.** When the hub's computer restarts (or the hub does), the
+  hub is locked: it holds your data encrypted and syncs nothing. The first device you unlock
+  unlocks it too. Secluse Hub shows *Locked: waiting for a device* until then, and so does
+  **Hub settings…** on a device (a [Linux hub](Hub_on_Linux.md) has only that).
 - **An Android phone keeps syncing while it's locked,** with **Stay connected to the Hub** on.
   When you unlock it, the phone registers a key with the hub. That key is kept in the Android key
   store, where other apps can't use it and it can't be copied off the phone. While the phone is
@@ -52,8 +53,8 @@ says so.
   while the hub is locked. The hub's **Paired devices** list marks such a phone *syncs while
   locked*, and **Remove** ends it.
 - **While the hub is unlocked,** your data's key is in the hub server's memory. A program
-  running as your Windows account on the hub PC could read it with effort, just as it could on
-  an unlocked device.
+  running as your Windows account on the hub PC (on Linux, as the hub's user or root) could
+  read it with effort, just as it could on an unlocked device.
 - **Changing the passphrase** on one device changes it on all of them. A device that was off
   takes the new one the next time it connects. If it's locked with the old passphrase still on
   it, type the new one: Secluse fetches it from the hub.
@@ -97,6 +98,11 @@ Windows Hello**). Turning it on asks for your passphrase, then for your fingerpr
 - **Turning encryption off** turns this off too.
 - **The Settings switch is greyed** until a fingerprint or Windows Hello is set up in Android's
   or Windows' own settings.
+- **On Linux** it's your fingerprint, on a computer with a fingerprint reader and a finger
+  added in your desktop's user settings. Secluse shows its own prompt: touch the reader, or
+  press **Use passphrase**. Linux can only say whether a finger matched, so your keyring keeps
+  the key and gives it to Secluse after a match: this is as safe as your sign-in to the
+  computer, not more. Three wrong fingers in a row and Secluse asks for the passphrase.
 
 ### Locking
 
@@ -104,7 +110,7 @@ Windows Hello**). Turning it on asks for your passphrase, then for your fingerpr
 - **Lock after** sets how long Secluse waits without use before it locks: 15 minutes unless you
   change it. *Only when Secluse closes* never locks while it's open. On Android, time with
   Secluse in the background counts, so leaving it for that long locks it.
-- **Closing Secluse** locks it on Windows. On Android, closing its window doesn't lock it: only
+- **Closing Secluse** locks it on Windows and Linux. On Android, closing its window doesn't lock it: only
   the *Lock after* time or **Lock now** does. Secluse keeps the key only in memory, though, so
   after the phone restarts, or if Android stops Secluse completely, it asks for the passphrase,
   or your fingerprint if you've turned that on.
@@ -123,13 +129,24 @@ Reminders still come (see below).
 - **Show reminder titles:** off, reminders say *"Secluse reminder"*; on, they show the record,
   as with encryption off. Windows or Android keeps the text of the reminders handed to it
   outside the encryption, which is why it's off unless you turn it on.
+- **On Linux,** nothing is handed to the system ahead of time, so there's no **Show reminder
+  titles**: reminders come while Secluse is open and unlocked, or, with Secluse locked or
+  closed, only with **Let the keyring hold the key for background tasks** (below).
 - **Scheduled scripts run only while Secluse is open and unlocked,** once a minute. Settings →
   Automation → **Background processes** says so.
 - **Let Windows hold the key for background tasks** (Windows only, off unless you turn it on,
   after your passphrase). Windows keeps a copy of your data's key that only your Windows account
   can read, so reminders and scheduled scripts run with Secluse closed, as with encryption off.
   The cost: your data is then protected from someone who takes the disk, but not from someone
-  signed in to Windows as you. Turning encryption off deletes the copy.
+  signed in to Windows as you. Turning it on also turns on **Run scheduled events while Secluse
+  is closed** (Settings → Automation → **Background processes**), which uses the copy. Turning
+  encryption off deletes the copy.
+- **Let the keyring hold the key for background tasks** (Linux): the same, with your desktop's
+  keyring (GNOME Keyring or KWallet) keeping the copy. It's unlocked when you sign in, so your
+  data is protected from someone who takes the disk, but not from someone signed in as you.
+  If your computer signs you in automatically, the keyring may stay locked, and background
+  tasks are skipped until it's unlocked. A keyring with no password of its own opens without
+  one, but then it doesn't protect the copy on the disk either.
 
 ### Change passphrase…
 
@@ -153,8 +170,8 @@ backup password, which Secluse asks you to set.
 
 - **Old copies on the disk.** Turning encryption on deletes the readable files, but on an SSD
   their contents can stay on the disk until it's reused. For full protection, also turn on the
-  device's own encryption: BitLocker on Windows; Android encrypts storage when a screen lock is
-  set.
+  device's own encryption: BitLocker on Windows; on Linux, disk encryption chosen when the
+  system was installed; Android encrypts storage when a screen lock is set.
 - **Secluse's logs** stay readable. They hold no record contents, only what happened.
 - **While Secluse is unlocked,** anyone using the device can see your data, as before.
 - **File names** of pictures show the table and field they belong to, not their contents.

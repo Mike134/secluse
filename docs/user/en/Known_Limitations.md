@@ -1,5 +1,5 @@
 # Known Limitations
-Updated: 2026-12-09
+Updated: 2026-12-14
 
 Things Secluse doesn't do, or does differently, so you know before you look for them.
 
@@ -19,9 +19,13 @@ Things Secluse doesn't do, or does differently, so you know before you look for 
 - **Sync happens on your home network.** Away from home, a device's changes wait, and go
   through when it's back on your home network (or on a VPN that reaches it). See
   [Hub and Sync](Hub_and_Sync.md).
-- **One hub per group of devices, on a Windows PC.** Android can't run the hub.
-- **Windows 11 and Android 10 or later only.** There's no version for Windows 10, Apple
-  devices or a web browser.
+- **One hub per group of devices,** on a Windows PC or a Linux computer. Android can't run the
+  hub.
+- **Windows 11, Linux (x64) and Android 10 or later only.** There's no version for Windows 10,
+  Apple devices or a web browser, and the Linux app is for 64-bit Intel and AMD computers
+  only (the Linux hub also runs on ARM).
+- **On Linux,** **Capture current location** is greyed out, and on desktops that use Wayland
+  the desktop, not Secluse, chooses where the window opens.
 
 ## Fields
 
@@ -37,7 +41,7 @@ Things Secluse doesn't do, or does differently, so you know before you look for 
 
 ## Scripts
 
-- **On Windows, a scheduled script can run up to about a minute late;** Android runs them to the
+- **On Windows and Linux, a scheduled script can run up to about a minute late;** Android runs them to the
   second.
 - **The script editor colors your code but doesn't suggest Secluse's commands;** this guide is
   the reference.
