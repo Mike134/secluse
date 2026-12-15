@@ -1,7 +1,11 @@
 # Tables and Records
 Updated: 2026-12-15
 
-*The team recommends that before starting to create a table in Secluse you take a moment to work  out any connections the new table will have to other tables, to make sure they exist.*
+**New to this?** [Build your first tables](Build_Your_First_Tables.md) goes through it all once, with
+a real example. This page is the reference.
+
+*Before you create a table, work out which other tables it will connect to, and make those first: a
+field can only point at a table that already exists.*
 
 A **table** holds one kind of thing (tasks, contacts, recipes) and a **record** is one of them.
 A table's **fields** are the pieces of information each record has. Changes to tables, fields
@@ -223,7 +227,7 @@ several records* fields.
 **Setting it up, with Agenda's Event Type as the example:**
 1. **Give the list a way to tell current from retired.** Event Type has an **Active** field
    (True/False); tick it for current types and untick it for retired ones.
-2. **Save a Filter Set on the list's own grid.** Open **Event Type**, open **Filters** from the
+2. **Save a Filter Set on the list's own grid.** Open **Event Type**, choose **Set filter** in the
    Active column's menu, add *Active* **Equals** `true`, and **Save as Filter Set…** with the
    name *Active* (see [Filter Sets](Filters.md#filter-sets)). A list can have several Filter
    Sets for different needs, such as *Active* or *Holidays only*.

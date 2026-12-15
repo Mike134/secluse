@@ -1,5 +1,5 @@
 # Scripts and Events
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.
@@ -11,6 +11,37 @@ is saved, a button is pressed, a schedule comes round.
 - **Running them:** bind a script to an event in **Settings → Automation** (see
   [Binding a script](#binding-a-script)).
 - Scripts and their bindings reach every device.
+
+## Your first script
+
+A button that marks a task as finished and stamps the date. It needs a *Tasks* table with a
+**Done** field (*True/False*) and a **Finished** field (*Date*).
+
+1. **Add the button:** in **Settings → Tables and fields → Manage fields**, choose *Tasks* and
+   **Add a field**. Name it `Finish`, choose **Button (runs a script)**, type a **Button label**
+   such as `Mark finished`, and press **Add Field**.
+2. **Write the script:** open **Scripts** in the sidebar and press **+**. Name it `Finish a task`,
+   and type this in the large box:
+
+   ```javascript
+   record.set('Done', true);
+   record.set('Finished', localTime.iso().substring(0, 10));
+   record.save();
+   notify('Finished: ' + record.get('Task'));
+   ```
+
+   Change `'Task'` to your own field's name. Leave with the back arrow: that saves it.
+3. **Connect them:** **Settings → Automation → Manage events**. Choose the table, press **Add
+   binding**, and choose the **Event** (*Button clicked*), the **Field** (*Finish*) and the
+   **Script** (*Finish a task*). Press **Add**.
+4. **Try it:** open a task and press the button.
+
+**A script does nothing until it's connected to an event,** so step 3 is the one to check when
+nothing happens. If a message shows an error instead, a name in the script probably doesn't match
+the table's.
+
+[Build your first tables](Build_Your_First_Tables.md#part-8-a-button-that-does-the-work-optional)
+has another, which also adds a record to a second table.
 
 ## The language
 
@@ -96,8 +127,16 @@ httpPost(url, 'a=1&b=2', {headers: {'Content-Type': 'application/x-www-form-urle
 - **Calculated fields** (formulas, values shown from a linked record, totals from child or
   linked records) read the same as in the grid, and `find()` can match them. A script can't
   set one: Secluse works it out. After `record.set()`, reading a formula gives the new result.
-- **Fields that link to other records** (*Belongs to*, *Link to several records*) hold the
-  linked record's `id` (or a list of them).
+- **Fields that link to other records** (*Belongs to*, *Link to several records*) hold a list of
+  the linked records' `id`s, even when there's only one. (A dropdown doesn't: see above.)
+  - **To link a record you create or update,** put the `id` in square brackets:
+    `table('Payments').create({Member: [record.get('id')], Amount: 60})`. Without the brackets,
+    the record is saved but linked to nothing.
+  - **To set a link with `record.set`,** give the list as text:
+    `record.set('Member', JSON.stringify([id]))`.
+  - **Reading one gives text,** such as `'[123]'`. To get the `id` out:
+    `JSON.parse(record.get('Member'))[0]`. If the field may be empty, check it first:
+    `if (record.get('Member')) { … }`.
 - **A name that doesn't exist** stops the script with *"This table has no field called …"*
   (or *"No table named … found"*). Names are unique within a table and among tables, so a
   name always means one thing. If two devices create the same name while apart, the script
@@ -218,9 +257,11 @@ if (reply.indexOf('<<') === 0) {
 ```
 
 ## Binding a script
-In Settings → Automation
-- **Manage events**: for one table. Choose the table, then the
-  event; for **Field changed** also the field, for **Button clicked** the button field, and for
+
+In **Settings → Automation**:
+
+- **Manage events**: for one table. Choose the table, press **Add binding**, then choose the
+  event and the script, and press **Add**. The switch beside a binding turns it off and on; for **Field changed** also the field, for **Button clicked** the button field, and for
   **Timer started** or **Timer stopped** the Timer field. For a **View bar button**, a label
   and an optional icon (see [View bar buttons](#view-bar-buttons)).
 - **Scheduled events**: not tied to a table.

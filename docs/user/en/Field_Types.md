@@ -1,5 +1,5 @@
 # Field Types
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 A field's **type** is chosen when you add it (**Settings → Tables and fields → Manage fields →
 Add a field**, or during **New table** creation) and can be changed later in **Manage fields**. The field
@@ -42,6 +42,54 @@ the data.
 parent is deleted**): **Block** stops the deletion while something still points to it;
 **Cascade** deletes the records pointing to it too; **Ignore** keeps them, with the link cleared.
 See [When a parent is deleted](Tables_and_Records.md#when-a-parent-is-deleted).
+
+## Setting up a list to choose from
+
+There are two ways to let someone pick a value instead of typing it:
+
+| | **Fixed list of options** | **Choose one (dropdown lookup)** |
+|---|---|---|
+| **Use it for** | A short list that rarely changes: Low / Medium / High | A list that grows, is shared by several tables, or has details of its own, such as a fee or a color |
+| **Where the list is** | In the field itself | In another table, one record per choice |
+| **To add a choice later** | Edit the field in **Manage fields** | Add a record to that table |
+
+**A fixed list:**
+
+1. In **Manage fields**, choose the table and press **Add a field**. Type the **Field name** and
+   choose **Fixed list of options**. (It isn't offered while making a new table: create the table
+   first.)
+2. Press **Add option** for each choice, and fill in **both boxes**: **Stored value** is what's kept
+   in the record, **Shown as** is what you see. Use the same word in both unless you have a reason
+   not to. An option with only one box filled in isn't kept.
+3. Drag the options into the order you want, then press **Add Field**.
+
+For a **Default**, type the option's *Stored value*. To reword a choice later, change only its
+**Shown as**: records that use it then show the new wording.
+
+**A dropdown lookup:**
+
+1. Make the list's table first, for example *Categories* with a **Name** field, and add a record
+   for each choice.
+2. In the other table, add a field of type **Choose one (dropdown lookup)**.
+3. **Linked to table:** your list. **Which field to show:** its *Name* (*(row id)* would show
+   numbers). **When the linked record is deleted:** leave it at **Block** if you're not sure.
+
+The choices are in alphabetical order. To set your own, see **Sort by** in
+[Modifying a table](Tables_and_Records.md#modifying-a-table).
+
+## Showing and totaling linked records
+
+Three field types read from records you've linked. The link comes first; then add one of these in
+**Manage fields**:
+
+| You want | Add this field | To this table | Then choose |
+|---|---|---|---|
+| A member's fee, kept in their Membership Type | **Show a value from a linked record** | The one that has the link (*Members*) | **Which link field** (*Membership*), then **Which field on the linked table** (*Yearly Fee*) |
+| All a member has paid | **Calculate from child records** | The parent (*Members*) | **Which children** (*Payments*), **Aggregate** (*Sum*), **Which of the children's fields** (*Amount*) |
+| The total across a *Link to several records* field | **Calculate from linked records** | The one that has the link | **Which link field**, **Aggregate**, then the field |
+
+**Aggregate** is *Sum*, *Average*, *Minimum*, *Maximum* or *Count*. *Count* needs no field; for the
+others, when the records have any number fields, only those are offered.
 
 ## Field options
 
@@ -86,7 +134,26 @@ A **Calculated (formula)** field works out its value from other fields.
   `IF({Quantity} = 0, 0, ROUND({Total} / {Quantity}, 2))`. Renaming a field later doesn't
   break the formula: it shows the new name the next time you open it. A name the table doesn't
   have is pointed out as you type.
-- **Result type:** Number or Text. A number result has a decimal-places setting.
+- **Result type:** Number or Text. A number result has a decimal-places setting. Choose **Text**
+  when the answer is words.
+
+**To add one:** in **Manage fields**, choose the table, press **Add a field**, and choose
+**Calculated (formula)**. Type the formula, or build it by tapping fields under **Insert a field**.
+
+| To get | Formula | Result type |
+|---|---|---|
+| A line's total | `{Quantity} * {Price}` | Number |
+| A price with 8% tax | `ROUND({Price} * 1.08, 2)` | Number |
+| A full name | `{First Name} \|\| ' ' \|\| {Last Name}` | Text |
+| A word that depends on a number | `IF({Quantity} < 5, 'Order more', 'OK')` | Text |
+| What's still owed, counting an empty Paid as 0 | `{Price} - COALESCE({Paid}, 0)` | Number |
+| Days between two dates | `ELAPSED({Start}, {End}, 'days')` | Number |
+
+Words go in single quotes; field names go in braces.
+
+**What formulas can't do:** they don't know today's date, and can't add days to a date. To find
+what's due or overdue, use a filter with a [date word](Filters.md#date-words). To set a date from
+another one, use a [script](Scripts_and_Events.md).
 
 `WEEKDAY({Start})` gives the day of the week of a date: `Mon` by default, or the full name with
 `WEEKDAY({Start}, 'dddd')` (`Monday`).

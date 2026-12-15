@@ -182,6 +182,9 @@ opens; the size is still kept. Each table also remembers its own window size (se
 
 ## Your first table
 
+**The easiest way to learn is to build one:** [Build your first tables](Build_Your_First_Tables.md)
+takes you through a small club's membership tracker, button by button. In short:
+
 1. **Plan it.** Think about which other tables your new one belongs to (for example, a
    *Tasks* table whose tasks each belong to a project in a *Projects* table), and create those
    first (see [Relating tables](Tables_and_Records.md#relating-tables-parents-and-children)).
@@ -192,8 +195,8 @@ opens; the size is still kept. Each table also remembers its own window size (se
    **Browse template packs** for packs other people have shared. To add a pack file you have,
    choose **Import template pack**, next to **New table**.
    Fields can be added, renamed and reordered later.
-3. **Add records.** Pick the table in the sidebar (Windows) or the drawer (Android), then
-   **Add Record** (`+`). Records can be edited in the form or directly in the grid. Then try
+3. **Add records.** Pick the table in the sidebar (Windows and Linux) or the drawer (Android), then
+   **Add Record** <img src="../images/new_record.png" alt="" width="22" align="absmiddle"> in the title bar. Records can be edited in the form or directly in the grid. Then try
    the other views, such as List, Kanban and Calendar (see [Views](Views.md)).
 
 ## Adding more devices (optional)

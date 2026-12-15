@@ -1,5 +1,5 @@
 # Views
-Updated: 2026-12-09
+Updated: 2026-12-15
 
 Views provide different ways of looking at a table's records. Every table has a **Grid**; you can add
 **List**, **Kanban** and **Tree** views to any table, and the **Calendar** shows records from several
@@ -13,7 +13,7 @@ Filter Sets, in that order.
 
 - **New view** <img src="../images/icons/New_View.png" alt="" width="22" align="absmiddle"> (after the view
   buttons) adds a List, Kanban or Tree view.
-- **Right-click** (Windows) or **long-press** (Android) a View or Filter Set button for
+- **Right-click** (Windows and Linux) or **long-press** (Android) a View or Filter Set button for
   **Rename** and **Delete** options.
 - **Manage views** <img src="../images/icons/Manage_Views.png" alt="" width="22" align="absmiddle"> provides reorder, rename, delete and restore options for views and, in their own section, Filter Sets.
 - **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> (List, Kanban and Tree, next to Manage views) sets the open view's fields, sorting, grouping, Filter and Form, and for a List view its **Style** (see [Styles](Styles.md)).
@@ -23,6 +23,24 @@ Filter Sets, in that order.
   to open **Manage events**.
 - When there are more buttons than fit, the bar shows a scrollbar you can drag (on Android you
   can also swipe).
+
+## Adding a view
+
+1. Open the table and press **New view** <img src="../images/icons/New_View.png" alt="" width="22" align="absmiddle"> in the View Bar.
+2. Choose **List**, **Kanban** or **Tree**, type a **View name**, and press **Create**.
+3. The new view has nothing to show until you say which fields to use. Press **Configure view**:
+
+   | View | Choose at least | Also useful |
+   |---|---|---|
+   | **List** | **Primary field (Line 1)** | **Group by primary field**; a **Secondary field (Line 2)** and more fields for the second line |
+   | **Kanban** | **Group field (columns)**, a *Fixed list of options* or *dropdown lookup* field, and **Primary field (card title)** | A **Secondary field (subtitle)**, more card fields, and **Card color** |
+   | **Tree** | Its levels, or a Tags field | The **Title field** |
+
+4. Press **Save**. Press **Configure view** <img src="../images/icons/Configure_View.png" alt="" width="22" align="absmiddle"> at any time to change it.
+
+A view is only a way of looking: every view of a table shows the same records, and deleting a view
+deletes none of them. The **Calendar** isn't added here; it's in the sidebar (see
+[Calendar](#calendar)).
 
 ## Grid
 
@@ -70,6 +88,14 @@ phone. Keyboard shortcuts for the grid are in
 
 Records in a list, grouped by one field, with two levels of sorting, an optional extra line
 under each record, and groups you can expand or collapse.
+
+- **Primary field (Line 1)** is the field the list is sorted by first, and each record's first line.
+  With **Group by primary field** ticked, each of its values is also a heading with its records
+  under it.
+- **Secondary field (Line 2)** sorts the records after that, and shows with any **Additional Line 2
+  fields**.
+- For example, a list of tasks under each status: Primary field *Status*, **Group by primary
+  field** ticked, Secondary field *Task*.
 
 - **Group by date only** (in **Configure view**, when grouping by a date-and-time field)
   groups records by day instead of by exact time. Within a day, records stay in time order.

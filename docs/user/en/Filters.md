@@ -1,13 +1,36 @@
 # Filters
-Updated: 2026-12-09
+Updated: 2026-12-15
 
 Filters show only the records you want to see: *Status* is *open*, *Due date* is in the next 7
 days, and so on. You build them in the grid, and save them as **Filter Sets** to use in List,
 Kanban, Tree and Calendar views too (see [Views](Views.md)).
 
+## Your first filter
+
+For example, to see only the tasks due in the next 7 days:
+
+1. Open the table in **Grid**. Open the column menu <img src="../images/icons/Column_Menu.png" alt="" width="22" align="absmiddle"> at the right of the **Due date** title, and
+   choose **Set filter**.
+2. Press **Add Filter**. A condition has three boxes: the **field**, the **comparison** (it starts
+   as *Contains*; click it to choose *Equals*, *Greater than* and so on), and the **value**.
+3. For a date, press one of the buttons under the boxes, such as **Next n days**, and change the
+   number if you like. For anything else, type the value.
+4. Press **Close** to apply it. To keep it as a button above the grid, first press **Save as Filter
+   Set...** and name it.
+
+**To see everything again:** **Set filter**, **Clear Filters**, then **Close**.
+
+| To see | Field | Comparison | Value |
+|---|---|---|---|
+| Open tasks | Status | Equals | `open` |
+| Overdue | Due date | Less than | `Today` |
+| Not paid yet | Paid | Equals | `false` |
+| No date given | Due date | Is Empty | *(leave blank)* |
+| Over 100 | Amount | Greater than | `100` |
+
 ## Filtering the grid
 
-Open **Filters** from a column's menu. Build one or more conditions with **Add Filter**,
+Choose **Set filter** in a column's menu to open **Filters**. Build one or more conditions with **Add Filter**,
 **Remove Filter** and **Clear Filters**, then **Close** to apply them.
 
 - **Every condition must be true** (they're combined with AND), even two on the same column.
