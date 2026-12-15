@@ -1,5 +1,5 @@
 # Reminders and Timers
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 ## Recurring reminders
 
@@ -15,9 +15,9 @@ doesn't matter); a table that hasn't had them chosen uses the fields with exactl
 - **Notify** (True/False): a record only reminds you when this is on.
 - **When** (Text, optional): the pattern within the timeframe. The form shows a picker for it:
   - **Repeat every** (1 to 30), for *every 2 days*, *every 2 weeks*, *every 3 months* and so on;
-  - **Weekly** also needs a weekday;
-  - **Monthly** also needs a day of the month, the last day of the month, or a position like
-    *2nd Tuesday*;
+  - **Weekly** also has a weekday, which is Start's own until you choose another;
+  - **Monthly** also has a day of the month (Start's own until you choose another), the last
+    day of the month, or a position like *2nd Tuesday*;
   - **Skip missed occurrences** (on unless you turn it off), for every timeframe but Once: see
     [Creating the next occurrence](#creating-the-next-occurrence-as-its-own-record).
 

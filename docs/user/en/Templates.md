@@ -1,5 +1,5 @@
 # Templates
-Updated: 2026-12-09
+Updated: 2026-12-15
 
 A template is a ready-made table: its fields are set up for you, and you add the records.
 Choose **Start from a template** in **Settings → Tables and fields → New table**. The new table
@@ -39,8 +39,8 @@ choose it.
 Packs share lists: import Agenda, then Projects, and Projects can use the *Status*, *Priority*
 and *Domain* tables Agenda made, with **Use mine** (see [Importing a pack](#importing-a-pack)).
 
-There's no Passwords template on purpose: Secluse doesn't encrypt your data, so it isn't a
-safe place for passwords (see [Known Limitations](Known_Limitations.md)).
+There's no Passwords template on purpose: encryption is off until you turn it on, and until then
+Secluse isn't a safe place for passwords (see [Known Limitations](Known_Limitations.md)).
 
 ## Your own templates
 
@@ -98,10 +98,10 @@ anything about your devices or your hub.
 
 ### Importing a pack
 
-In **New table**, choose **Import a pack…** (right under **Start from a template**), or in
-**Manage tables**, **Import template pack** (the download button at the top). Then
-**Choose a pack file…** or **Paste a pack…**. Nothing is added until you've seen everything in
-the pack:
+Choose **Settings → Tables and fields → Import template pack**. It's also in **New table**, as
+**Import a pack…** (right under **Start from a template**), and in **Manage tables** (the
+download button at the top). Then **Choose a pack file…** or **Paste a pack…**. Nothing is added
+until you've seen everything in the pack:
 
 - its name, description, who made it, and **How to use it**;
 - each table, with how many fields and records it has;

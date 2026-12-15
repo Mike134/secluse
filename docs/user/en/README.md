@@ -33,7 +33,8 @@ Get the newest version from **[Releases](https://github.com/Mike134/secluse/rele
 | ----------------------------- | ------------------------------------------------------------------- |
 | `Secluse-Setup-<version>.exe` | Windows 11 (64-bit). Installs Secluse and, optionally, Secluse Hub. |
 | `Secluse-<version>.apk`       | Android 10 or later.                                                |
-| `Secluse-<version>-x86_64.AppImage` | Linux (64-bit Intel and AMD). A Flatpak on Flathub will follow. |
+| `Secluse-<version>-x86_64.AppImage` | Linux (64-bit Intel and AMD).                                       |
+| `Secluse-<version>-x86_64.flatpak`  | Linux, the same app as a Flatpak, for those who prefer it.          |
 | `SHA256SUMS.txt`              | Checksums, to confirm a download is intact.                         |
 
 On the download page, pick the file for your device from **Assets**. Ignore **Source code

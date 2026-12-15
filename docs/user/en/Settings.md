@@ -1,5 +1,5 @@
 # Settings
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 Settings is divided into categories. On Windows and Linux they're listed on the left, and the chosen one
 shows on the right. On Android the list comes first: tap a category to open it, and Back
@@ -10,7 +10,7 @@ returns to the list. The **Search settings** box narrows the list as you type ("
 |---|---|
 | **General** | **Health**, and **About and updates**: the version, **Check for updates**, the User Guide and the open-source licences (see [Health and Troubleshooting](Health_and_Troubleshooting.md)).
 | **Appearance** | Theme, accent color, fonts, colors, row heights, the sidebar, **Styles** and the Calendar's text |
-| **Tables and fields** | **New table**, **Manage tables**, **Manage fields** (see [Tables and Records](Tables_and_Records.md#tables)) |
+| **Tables and fields** | **New table**, **Import template pack**, **Manage tables**, **Manage fields** (see [Tables and Records](Tables_and_Records.md#tables)) |
 | **Automation** | **Manage events**, **Scheduled events**, **Background processes**, and **Allow scripts to use the internet on this device** (off until you turn it on; see [Scripts and Events](Scripts_and_Events.md#web-requests)) |
 | **Hub and sync** | Pairing with a hub, leaving it, pairing again, and **Hub settings…**: the hub's own settings, backups and devices (see [Hub and Sync](Hub_and_Sync.md)) |
 | **Backup and restore** | Automatic and manual backups, checking a backup, restoring, taking the hub's data (see [Backup and Restore](Backup_and_Restore.md)) |

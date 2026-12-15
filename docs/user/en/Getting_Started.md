@@ -1,5 +1,5 @@
 # Getting Started with Secluse
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 **First, choose your setup:** Secluse on one device, or several devices syncing through a hub
 on a Windows PC or a Linux computer, or everything on Linux. [Choosing your setup](Choosing_Your_Setup.md) helps you
@@ -23,9 +23,9 @@ pick, then takes you through it step by step. This page has the details for each
 
 Download Secluse from its [latest release](https://github.com/Mike134/secluse/releases/latest),
 under **Assets**: `Secluse-Setup-<version>.exe` for Windows, `Secluse-<version>.apk` for Android,
-`Secluse-<version>-x86_64.AppImage` for Linux. All are free. The Windows setup also installs
-Secluse Hub. On Linux, Secluse will also be on Flathub (see
-[Installing on Linux](#installing-on-linux)).
+`Secluse-<version>-x86_64.AppImage` or `Secluse-<version>-x86_64.flatpak` for Linux (see
+[Installing on Linux](#installing-on-linux)). All are free. The Windows setup also installs
+Secluse Hub.
 
 ## Installing on Windows
 
@@ -55,19 +55,23 @@ Run `Secluse-Setup-<version>.exe`. It installs for your Windows account only, in
 
 ## Installing on Linux
 
-There are two ways. Both install for your account only and need no administrator password.
+There are two ways; choose the AppImage if you're not sure. Secluse isn't in Flathub or your
+Software Manager's list: both files come from the release page.
 
-- **From Flathub (the Flatpak),** once it's there (it will follow), the easiest: open your Software Manager (Linux Mint) or
-  Software (Ubuntu), search for **Secluse**, and choose **Install**. Updates then come through
-  the Software Manager like any other app's. If your system doesn't show Flathub apps, see
-  [flathub.org/setup](https://flathub.org/setup). Its data is in
-  `~/.var/app/app.secluse.Secluse/data/Secluse`.
 - **The AppImage:** a single file that runs as it is. Download
   `Secluse-<version>-x86_64.AppImage`, put it where you keep programs (a folder such as
   `~/Applications`), then allow it to run: right-click it → **Properties → Permissions →
   Allow executing file as program**. Open it to start Secluse. The first time, Secluse offers
   to add itself to your app menu (also in **Settings → General → Show Secluse in the app
   menu**). Its data is in `~/.local/share/Secluse`.
+- **The Flatpak:** Secluse in Flatpak's sandbox, for those who prefer it. Download
+  `Secluse-<version>-x86_64.flatpak`, then install it from a terminal, in the folder you
+  downloaded it to: `flatpak install --user Secluse-<version>-x86_64.flatpak`. (Double-clicking
+  the file usually doesn't install it: software managers such as Linux Mint's open Flatpak
+  links, not files.) Ubuntu doesn't include Flatpak: install it once first with
+  `sudo apt install flatpak`. The first time, it also downloads the GNOME runtime it runs on,
+  from Flathub. Secluse is then in your app menu. Its data is in
+  `~/.var/app/app.secluse.Secluse/data/Secluse`.
 
 Use one or the other on a computer, not both: each keeps its own data.
 
@@ -112,8 +116,10 @@ compares it with the newest published release. Secluse Hub has the same card.
   running, updates them, and leaves your data alone.
 - **Android:** open the downloaded app file. It installs over the old version and keeps your
   data.
-- **Linux, the Flatpak:** your Software Manager updates it, with your other apps. The
-  **Download** button isn't shown.
+- **Linux, the Flatpak:** close Secluse, then install the downloaded file as you did the first
+  time: `flatpak install --user Secluse-<version>-x86_64.flatpak`. It installs over the old
+  version and keeps your data. Reminders while Secluse is closed run on the old version until
+  you next sign in.
 - **Linux, the AppImage:** allow the downloaded file to run as a program (its Properties →
   Permissions), open it, then delete the old file. Your data stays where it was. If Secluse is
   in your app menu (**Settings → General → Show Secluse in the app menu**, also offered the
@@ -183,7 +189,8 @@ opens; the size is still kept. Each table also remembers its own window size (se
    and choose a field type for each: text, date, number, dropdown, a parent record and so
    on (see [Field Types](Field_Types.md)). Or choose **Start from a template** for a
    ready-made table such as Contacts, Books or Expenses (see [Templates](Templates.md)), or
-   **Browse template packs** for packs other people have shared.
+   **Browse template packs** for packs other people have shared. To add a pack file you have,
+   choose **Import template pack**, next to **New table**.
    Fields can be added, renamed and reordered later.
 3. **Add records.** Pick the table in the sidebar (Windows) or the drawer (Android), then
    **Add Record** (`+`). Records can be edited in the form or directly in the grid. Then try

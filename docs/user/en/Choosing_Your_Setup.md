@@ -122,7 +122,7 @@ you have one, otherwise your main Linux desktop.
 1. **Set up the hub** as in [setup 3](#setup-3-hub-on-a-linux-computer-or-nas), steps 1 to 3.
    On a desktop computer, the plain download is the simplest: it starts with the computer, with
    no window.
-2. **Install Secluse on each Linux computer,** as the AppImage, or from Flathub once it's there (see
+2. **Install Secluse on each Linux computer,** as the AppImage or the Flatpak (see
    [Installing on Linux](Getting_Started.md#installing-on-linux)). It can run on the hub's
    computer too. Install the Android app on your phones.
 3. **Pair the first device,** the one with your data, then **pair each other one** from a

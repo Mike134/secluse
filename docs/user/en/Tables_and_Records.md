@@ -1,5 +1,5 @@
 # Tables and Records
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 *The team recommends that before starting to create a table in Secluse you take a moment to work  out any connections the new table will have to other tables, to make sure they exist.*
 
@@ -27,7 +27,8 @@ Tables and their fields are managed in **Settings → Tables and fields**.
 - **Start from a template:** pick one, confirm its name, and the table is created straight away
   with the template's fields (see [Templates](Templates.md)). Add a description and icon
   afterwards in **Manage tables**. Right under it, **Browse template packs** opens the catalog
-  of packs other people have shared, and **Import a pack…** adds a pack file (see
+  of packs other people have shared, and **Import a pack…** adds a pack file, as
+  **Import template pack** does next to **New table** in Settings (see
   [Template packs](Templates.md#template-packs)).
 
 - **Build it yourself:**
