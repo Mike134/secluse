@@ -1,5 +1,5 @@
 # Hub and Sync
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 Keeping several devices in sync takes two programs:
 - **Secluse**, the app you use on each device (Windows, Linux and Android).
@@ -23,9 +23,11 @@ A single device doesn't need a hub.
 
 ### How sync behaves
 
-- **Changes merge field by field.** Two devices changing *different* fields of the same record,
-  even while offline, merge cleanly.
-- **The same field changed on two offline devices:** the later change wins, without asking.
+- **Changes merge record by record.** Changes to different records always merge cleanly, even
+  when made offline.
+- **The same record changed on two devices while apart:** the later change to that record
+  wins, without asking, including any fields only the other device changed. If you edit a
+  record on a device that's offline, sync it before editing that record somewhere else.
 - **A device catches up as soon as it can reach the hub:** Wi-Fi back, Secluse reopened, a VPN
   turned off.
 - **With Secluse closed,** a phone (on Wi-Fi) or a PC stays connected, so changes from your

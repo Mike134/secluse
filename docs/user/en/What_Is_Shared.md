@@ -1,5 +1,5 @@
 # What Is Shared and What Is Not
-Updated: 2026-12-09
+Updated: 2026-12-15
 
 With a hub, some things you set up reach all your devices, and some stay on the device where you
 set them. **Rule of thumb:** anything about *your data and how it's organised* is shared;
@@ -8,7 +8,7 @@ anything about *how this screen looks or what this device does* stays on the dev
 
 | What | Shared or per device | Notes |
 |---|---|---|
-| **Your records** | Shared | Merged field by field, so two devices can change the same record. |
+| **Your records** | Shared | Merged record by record: if two devices change the same record while apart, the later change wins. |
 | Pictures in Image fields | Shared | Each device downloads a picture the first time it shows it. |
 | **Tables and fields** | Shared | Including field types, defaults, required and hidden fields, and links between tables. |
 | Table names, descriptions and icons | Shared | Manage tables. An uploaded icon's picture travels like a record's picture. |

@@ -1,5 +1,5 @@
 # About Secluse
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 ## Why Secluse exists
 
@@ -34,7 +34,7 @@ on his Windows PCs and Android phone before it's published.
 ## Built with
 
 - **Flutter and Dart:** one code base for Windows, Linux and Android.
-- **SQLite** stores your data, with a sync layer that merges changes field by field.
+- **SQLite** stores your data, with a sync layer that merges changes record by record.
 - **QuickJS** runs scripts, **TrinaGrid** draws the grid, and **Inno Setup** builds the
   Windows installer.
 
