@@ -1,5 +1,5 @@
 # Secluse Security Policy
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 Secluse is built to keep your data on your own devices. If you find a way that it could be
 read, changed or stolen by someone who shouldn't have it, please report it **privately**.
@@ -7,15 +7,17 @@ read, changed or stolen by someone who shouldn't have it, please report it **pri
 ## What Secluse does and doesn't protect
 
 **Secluse is not a vault unless you turn encryption on.** To begin with it has no password of
-its own, and anyone who can use your device or sign in to your Windows account can read what's
+its own, and anyone who can use your device or sign in to your Windows or Linux account can read what's
 in Secluse. With [encryption](Security.md) on (from Secluse 2.0), the data on the device is
 encrypted and opens only with your passphrase or recovery key. Backups are encrypted either
 way (from Secluse 2.0): with a backup password, or with encryption's key. Backups made before
 2.0 aren't.
 
-- **Don't use Secluse as a password manager,** and don't store highly sensitive information
-  in it: bank or card numbers, Social Security or other government ID numbers, passwords or
-  PINs. Use a dedicated password manager for those.
+- **Turn encryption on before storing sensitive information** such as passwords, PINs, bank
+  or card numbers, or Social Security and other government ID numbers. Without it, anyone who
+  can use your device or sign in to your account can read them. With it on, they're encrypted
+  with the rest of your data, and Secluse locks again after the **Lock after** time when you're
+  not using it.
 - **Protecting your devices is up to you:** a screen lock or Windows sign-in, drive
   encryption (BitLocker on Windows; disk encryption on Linux; Android encrypts storage when a screen lock is set), and
   care over where your backups are kept.

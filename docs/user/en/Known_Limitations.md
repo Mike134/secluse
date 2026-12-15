@@ -1,14 +1,15 @@
 # Known Limitations
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 Things Secluse doesn't do, or does differently, so you know before you look for them.
 
 ## Privacy and security
 
-- **No password, and stored data isn't encrypted.** Secluse has no password of its own, and
-  your data and backups aren't encrypted, so they're only as safe as the device they're on.
-  Don't use Secluse for passwords, bank or card numbers, or government ID numbers. See the
-  [Security Policy](Security_Policy.md).
+- **Turn encryption on before you store sensitive information.** Encryption is off unless you
+  turn it on (Settings → [Security](Security.md), with a passphrase of your own). Until you do,
+  your data is only as safe as the device it's on, so keep passwords, bank or card numbers and
+  government ID numbers out of Secluse. With encryption on, they're protected like everything
+  else in it. See the [Security Policy](Security_Policy.md).
 - **Every paired device sees all the data.** There are no separate users or per-person
   tables: anyone with a device paired to your hub can see and change everything.
 
