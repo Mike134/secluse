@@ -129,14 +129,14 @@ httpPost(url, 'a=1&b=2', {headers: {'Content-Type': 'application/x-www-form-urle
   set one: Secluse works it out. After `record.set()`, reading a formula gives the new result.
 - **Fields that link to other records** (*Belongs to*, *Link to several records*) hold a list of
   the linked records' `id`s, even when there's only one. (A dropdown doesn't: see above.)
-  - **To link a record you create or update,** put the `id` in square brackets:
-    `table('Payments').create({Member: [record.get('id')], Amount: 60})`. Without the brackets,
-    the record is saved but linked to nothing.
-  - **To set a link with `record.set`,** give the list as text:
-    `record.set('Member', JSON.stringify([id]))`.
+  - **To set one,** give the `id`: `record.set('Member', id)`, or
+    `table('Payments').create({Member: record.get('id'), Amount: 60})`. For several, give a list:
+    `[id1, id2]`. Anything that isn't a record's `id` stops the script with a message.
+  - **To find the records linked to one,** give its `id`:
+    `table('Payments').find({Member: record.get('id')})`.
   - **Reading one gives text,** such as `'[123]'`. To get the `id` out:
-    `JSON.parse(record.get('Member'))[0]`. If the field may be empty, check it first:
-    `if (record.get('Member')) { … }`.
+    `var id = JSON.parse(record.get('Member') || '[]')[0];`. If nothing is linked, there's no `id`,
+    so check it before you use it: `if (id) { … }`.
 - **A name that doesn't exist** stops the script with *"This table has no field called …"*
   (or *"No table named … found"*). Names are unique within a table and among tables, so a
   name always means one thing. If two devices create the same name while apart, the script

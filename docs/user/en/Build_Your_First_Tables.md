@@ -102,16 +102,8 @@ Dropdowns such as Membership can't be imported, so choose those afterwards.
 - **Fill in today's date by itself:** click **Date** in the list. In **Default (optional)**, type
   `Today`, then **Save**.
 - **Add how it was paid:** press **Add a field**. **Field name:** `Method`. **Field type:** *Fixed
-  list of options*. Press **Add option** three times and fill in **both boxes** of each, with the
-  same word:
-
-  | Stored value | Shown as |
-  |---|---|
-  | Cash | Cash |
-  | Check | Check |
-  | Card | Card |
-
-  Then press **Add Field**. (An option with only one box filled in isn't kept.)
+  list of options*. Press **Add option** three times, and type `Cash`, `Check` and `Card` in the
+  **Shown as** boxes. Leave **Stored value** empty: it uses the same word. Then press **Add Field**.
 
 Open **Payments** and add a payment or two.
 
@@ -199,7 +191,7 @@ var until = (Number(from.substring(0, 4)) + 1) + from.substring(4);
 record.set('Paid Until', until.replace('-02-29', '-02-28'));
 record.save();
 table('Payments').create({
-  Member: [record.get('id')],
+  Member: record.get('id'),
   Date: today,
   Amount: record.get('Yearly Fee')
 });

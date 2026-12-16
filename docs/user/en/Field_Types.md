@@ -58,9 +58,9 @@ There are two ways to let someone pick a value instead of typing it:
 1. In **Manage fields**, choose the table and press **Add a field**. Type the **Field name** and
    choose **Fixed list of options**. (It isn't offered while making a new table: create the table
    first.)
-2. Press **Add option** for each choice, and fill in **both boxes**: **Stored value** is what's kept
-   in the record, **Shown as** is what you see. Use the same word in both unless you have a reason
-   not to. An option with only one box filled in isn't kept.
+2. Press **Add option** for each choice and type it in one of the two boxes. **Stored value** is
+   what's kept in the record, **Shown as** is what you see. Leave the other box empty to use the
+   same word for both; fill in both only if you want them to differ.
 3. Drag the options into the order you want, then press **Add Field**.
 
 For a **Default**, type the option's *Stored value*. To reword a choice later, change only its
