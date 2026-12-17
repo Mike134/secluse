@@ -1,5 +1,5 @@
 # Getting Started with Secluse
-Updated: 2026-12-15
+Updated: 2026-12-16
 
 **First, choose your setup:** Secluse on one device, or several devices syncing through a hub
 on a Windows PC or a Linux computer, or everything on Linux. [Choosing your setup](Choosing_Your_Setup.md) helps you
@@ -75,6 +75,10 @@ Software Manager's list: both files come from the release page.
 
 Use one or the other on a computer, not both: each keeps its own data.
 
+**On Ubuntu, and others with the GNOME desktop,** an app pinned to the Dock isn't repeated in
+**Show Apps**. If Secluse seems to be missing there, look in the Dock, or type its name in the
+search box.
+
 **Your keyring.** Secluse keeps a few secrets in your desktop's keyring (GNOME Keyring or
 KWallet), unlocked when you sign in: your backup password, and with encryption the copies of
 its key for **Unlock with fingerprint** and **Let the keyring hold the key for background
@@ -82,6 +86,12 @@ tasks**. If your computer signs you in automatically, without your password, the
 locked. The AppImage then asks for your password to unlock it; the Flatpak can't, so Secluse
 can't remember your backup password or use those options. To avoid that, sign in with your
 password.
+
+**On a tablet or touchscreen,** the desktop's on-screen keyboard opens over the bottom of the
+window. When you tap a text box with a finger, Secluse leaves that part free and moves what
+you're typing above it. Secluse works best maximized there: double-tap its title bar. If your
+touchscreen computer has a real keyboard, turn this off in **Settings → General → Make room for
+the on-screen keyboard**.
 
 **While Secluse is closed,** reminders and scheduled scripts need **Settings → Automation →
 Background processes → Run scheduled events while Secluse is closed** (see

@@ -4,9 +4,9 @@ Tasks, appointments, occasions and holidays, with reminders, repeats, a timer, a
 
 - **Download:** [Agenda.secluse-pack](https://secluse.app/packs/Agenda/Agenda.secluse-pack)
 - **Made by:** Secluse
-- **Reviewed:** 2026-11-30
+- **Reviewed:** 2026-12-17 (version 2)
 - **Rate it:** [discussion](https://github.com/Mike134/secluse/discussions/1)
-- **Pack hash (SHA-256):** `4db793e978d860895483787428922bd7ad99d71851a0e3b02f17a883171fefd5`
+- **Pack hash (SHA-256):** `1f066b6512c7cbf23e3c64114e06a41a409b6f81c82295f2e35df58e0c826631`
 
 ## How to use
 

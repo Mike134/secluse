@@ -1,5 +1,5 @@
 # Reminders and Timers
-Updated: 2026-12-15
+Updated: 2026-12-16
 
 ## Recurring reminders
 
@@ -56,7 +56,8 @@ ones. Click or tap the notification to open the record.
     [Hub and Sync](Hub_and_Sync.md#staying-connected-with-secluse-closed)). The same goes for a
     PC.
 
-Each occurrence reminds once on each device. If you change Remind, Remind Unit or Remind Time
+Each occurrence reminds once on each device. A newly paired device doesn't repeat reminders that
+were due before it joined. If you change Remind, Remind Unit or Remind Time
 after it has reminded you, it reminds you again at the new time, as long as that is later than
 when it reminded you: change *Remind 10 Day(s)* to *5 Day(s)* and it comes back 5 days before.
 

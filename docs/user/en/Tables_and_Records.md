@@ -1,5 +1,5 @@
 # Tables and Records
-Updated: 2026-12-15
+Updated: 2026-12-16
 
 **New to this?** [Build your first tables](Build_Your_First_Tables.md) goes through it all once, with
 a real example. This page is the reference.
@@ -42,8 +42,9 @@ Tables and their fields are managed in **Settings → Tables and fields**.
   - **Initial fields** (optional): type a field's name, choose its field type (see
     [Field Types](Field_Types.md)), and press **+**. For a parent, choose **Belongs to (parent
     record)** and pick the parent table (see [Relating tables](#relating-tables-parents-and-children)).
-    Formulas, fixed lists, *Show a value*, *Calculate from…* and timers are added afterwards in
-    **Manage fields**, since they need the table or other fields to exist first.
+    Formulas, *Show a value* and *Calculate from…* are added afterwards in **Manage fields**, since
+    they need other fields to exist first. So are the Geo Location fields, and a field's own
+    settings, such as a **Default** or **Required**.
   - **Create Table.** A field you typed but didn't add with **+** is added for you.
 
 The new table appears in the sidebar, and on your other devices as they sync.

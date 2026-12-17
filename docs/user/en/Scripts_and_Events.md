@@ -1,5 +1,5 @@
 # Scripts and Events
-Updated: 2026-12-15
+Updated: 2026-12-16
 
 Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.
@@ -40,7 +40,7 @@ A button that marks a task as finished and stamps the date. It needs a *Tasks* t
 nothing happens. If a message shows an error instead, a name in the script probably doesn't match
 the table's.
 
-[Build your first tables](Build_Your_First_Tables.md#part-8-a-button-that-does-the-work-optional)
+[Build your first tables](Build_Your_First_Tables.md#part-9-a-button-that-does-the-work-optional)
 has another, which also adds a record to a second table.
 
 ## The language

@@ -1,5 +1,5 @@
 # Security
-Updated: 2026-12-14
+Updated: 2026-12-16
 
 Settings → **Security** holds encryption and the backup password.
 
@@ -130,7 +130,7 @@ Reminders still come (see below).
   as with encryption off. Windows or Android keeps the text of the reminders handed to it
   outside the encryption, which is why it's off unless you turn it on.
 - **On Linux,** nothing is handed to the system ahead of time, so there's no **Show reminder
-  titles**: reminders come while Secluse is open and unlocked, or, with Secluse locked or
+  titles**: they always show the record, and come while Secluse is open and unlocked, or, with Secluse locked or
   closed, only with **Let the keyring hold the key for background tasks** (below).
 - **Scheduled scripts run only while Secluse is open and unlocked,** once a minute. Settings →
   Automation → **Background processes** says so.

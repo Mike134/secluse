@@ -1,5 +1,5 @@
 # Field Types
-Updated: 2026-12-15
+Updated: 2026-12-16
 
 A field's **type** is chosen when you add it (**Settings → Tables and fields → Manage fields →
 Add a field**, or during **New table** creation) and can be changed later in **Manage fields**. The field
@@ -13,29 +13,29 @@ the data.
 | Text | Plain text. As you type, it suggests values already used in the same column; type **.** alone or tap **▾** to list them all (turn *Autocomplete suggestions* off per field). |
 | Whole number | A number without decimals. |
 | Decimal number | A number with decimals, with an optional number of decimal places. |
-| True/False | A checkbox in the grid and the form. Wherever you type its value (a default, a filter) it's **true** or **false**, or **1** or **0**; an unticked box is false. Scripts get a real `true` or `false`. |
+| Currency | A number shown with a currency symbol and decimal places you choose. |
+| Percentage | Typed and shown as a percentage (15), kept as a fraction (0.15) so calculations work. |
 | Date | A date, with a calendar picker and a **Today** button on the form. |
 | Date & time | A date and time, with pickers and a **Now** button on the form. |
 | Time (24-hour) | `HH:MM`, with a 24-hour clock picker. `9:5` becomes `09:05`, and `0630` or `630` becomes `06:30`. |
-| Choose one (dropdown lookup) | Picks one record from another table. You choose the table, the field to show, and what happens when that record is deleted (see below). |
+| True/False | A checkbox in the grid and the form. Wherever you type its value (a default, a filter) it's **true** or **false**, or **1** or **0**; an unticked box is false. Scripts get a real `true` or `false`. |
+| Tags | Any number of tags, shown as chips. Type a tag and press **Enter**, space or comma to add it; the form suggests tags already used in the table. A tag can have subtags, written with **/** (`finance/bank`). Capitals don't matter when matching. A [Tree view](Views.md#tree) can build its tree from tags, and the **Has tag** filter finds a tag and its subtags (see [Filters](Filters.md)). |
+| Link (URL) | A web address you can click. |
+| Link to a file | **Browse** and **Open** buttons on the form. **Open** opens the file with its usual app, or a link such as `obsidian://…` in the app it belongs to. |
 | Fixed list of options | A dropdown with a short list you type in yourself, such as Low / Medium / High. |
+| Choose one (dropdown lookup) | Picks one record from another table. You choose the table, the field to show, and what happens when that record is deleted (see below). |
 | Belongs to (parent record) | Goes in a **child** table and picks its one parent record in another table: each Task belongs to one Project. The main way to relate tables; see [Relating tables](Tables_and_Records.md#relating-tables-parents-and-children). A link icon and picker in the grid, a dropdown in the form. |
 | Show a value from a linked record | Read-only: shows a field from the record a *Belongs to*, *Link to several records* or linked dropdown (*Choose one*) field points to, for example the Project's due date on each Task, or the Per Year of the chosen Period. |
 | Calculate from child records | Read-only, on the **parent**: the sum, average, minimum, maximum or count of a field across its children, for example a Project's total hours. |
+| Calculated (formula) | Read-only: calculated from other fields. See [Formulas](#formulas). |
+| Image | A picture: camera or gallery on Android, drag-and-drop or browse on Windows and Linux, with a preview. See [Hub and Sync](Hub_and_Sync.md#images) for how pictures reach other devices. |
+| Rating | Stars you tap, with a maximum you choose. |
+| Color | A color, with a swatch and a picker. |
+| Barcode / QR code | Text, with a camera **Scan** button on the Android form. |
+| Timer (Start/Stop) | A running total of time spent. See [Reminders and Timers](Reminders_and_Timers.md#timer-field). |
+| Button (runs a script) | A button in the form and the grid that runs a script. See [Scripts and Events](Scripts_and_Events.md). |
 | Link to several records (advanced) | Links a record to several records in another table, each of which can be linked from other records too (many-to-many). A link icon and picker in the grid, a checkbox list in the form. |
 | Calculate from linked records (advanced) | Read-only: the sum, average, minimum, maximum or count of a field across the records a *Link to several records* field points to. |
-| Currency | A number shown with a currency symbol and decimal places you choose. |
-| Percentage | Typed and shown as a percentage (15), kept as a fraction (0.15) so calculations work. |
-| Rating | Stars you tap, with a maximum you choose. |
-| Link (URL) | A web address you can click. |
-| Link to a file | **Browse** and **Open** buttons on the form. **Open** opens the file with its usual app, or a link such as `obsidian://…` in the app it belongs to. |
-| Image | A picture: camera or gallery on Android, drag-and-drop or browse on Windows and Linux, with a preview. See [Hub and Sync](Hub_and_Sync.md#images) for how pictures reach other devices. |
-| Color | A color, with a swatch and a picker. |
-| Tags | Any number of tags, shown as chips. Type a tag and press **Enter**, space or comma to add it; the form suggests tags already used in the table. A tag can have subtags, written with **/** (`finance/bank`). Capitals don't matter when matching. A [Tree view](Views.md#tree) can build its tree from tags, and the **Has tag** filter finds a tag and its subtags (see [Filters](Filters.md)). |
-| Barcode / QR code | Text, with a camera **Scan** button on the Android form. |
-| Calculated (formula) | Read-only: calculated from other fields. See [Formulas](#formulas). |
-| Button (runs a script) | A button in the form and the grid that runs a script. See [Scripts and Events](Scripts_and_Events.md). |
-| Timer (Start/Stop) | A running total of time spent. See [Reminders and Timers](Reminders_and_Timers.md#timer-field). |
 | Geo Location | Not a field type itself: it adds four decimal fields at once, Latitude, Longitude, Altitude and Accuracy. See [Location capture](#location-capture). |
 
 **When the linked record is deleted** (dropdown lookups and links; for *Belongs to*, **when a
@@ -55,13 +55,13 @@ There are two ways to let someone pick a value instead of typing it:
 
 **A fixed list:**
 
-1. In **Manage fields**, choose the table and press **Add a field**. Type the **Field name** and
-   choose **Fixed list of options**. (It isn't offered while making a new table: create the table
-   first.)
+1. While making a new table, or in **Manage fields → Add a field** for one you have, type the
+   **Field name** and choose **Fixed list of options**.
 2. Press **Add option** for each choice and type it in one of the two boxes. **Stored value** is
    what's kept in the record, **Shown as** is what you see. Leave the other box empty to use the
    same word for both; fill in both only if you want them to differ.
-3. Drag the options into the order you want, then press **Add Field**.
+3. Drag the options into the order you want, then press **Add Field** (the large **+** while making a
+   new table).
 
 For a **Default**, type the option's *Stored value*. To reword a choice later, change only its
 **Shown as**: records that use it then show the new wording.
