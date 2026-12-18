@@ -4,9 +4,9 @@ Tasks, appointments, occasions and holidays, with reminders, repeats, a timer, a
 
 - **Download:** [Agenda.secluse-pack](https://secluse.app/packs/Agenda/Agenda.secluse-pack)
 - **Made by:** Secluse
-- **Reviewed:** 2026-12-17 (version 2)
+- **Reviewed:** 2026-12-17 (version 3)
 - **Rate it:** [discussion](https://github.com/Mike134/secluse/discussions/1)
-- **Pack hash (SHA-256):** `1f066b6512c7cbf23e3c64114e06a41a409b6f81c82295f2e35df58e0c826631`
+- **Pack hash (SHA-256):** `756e218dd35c819061569216680671da8ec1ab0d04d4a07783412673f5c7916b`
 
 ## How to use
 
@@ -14,7 +14,7 @@ Keep tasks, appointments, occasions and holidays in one place. An entry has a St
 
 Filter Sets do most of the work: Calendar, Today, Tomorrow, Next 7, Overdue and Not Closed. Apply any of them in the Grid. Calendar chooses what the Calendar shows. Today, Next 7 and Not Closed are also List views, grouped by date and in time order. All but Calendar leave out entries that are closed or cancelled, so you see what's still to do. Two Kanban views arrange entries by Priority and by Status; drag a column's title to put them in your order.
 
-For an entry that repeats, set its When. Next Occurrence creates the next entry straight away; otherwise it's created when you set the Status to closed. Secluse never makes the same entry twice. Occurrences you missed are skipped: a daily entry for the 18th closed on the 20th creates the 20th, not the 19th. To create every missed one, turn off Skip missed occurrences in the entry's When.
+For an entry that repeats, set its When. Next Occurrence creates the next entry straight away; otherwise it's created when you set the Status to closed. Secluse never makes the same entry twice. Occurrences you missed are skipped: a daily entry for the 18th closed on the 20th creates the 20th, not the 19th. To change that, use "If finished late, the next one is" in the entry's When: choose After today for a chore whose late finish also counts for today, or The next one missed to get every one.
 
 Setting the Status to cancelled works like closed: the timer stops and keeps its time, the reminder stops and the form closes. For an entry that repeats, Secluse asks whether to cancel the series or just this one.
 

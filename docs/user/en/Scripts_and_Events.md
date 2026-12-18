@@ -1,5 +1,5 @@
 # Scripts and Events
-Updated: 2026-12-16
+Updated: 2026-12-17
 
 Scripts are small pieces of JavaScript that run when something happens in Secluse: a record
 is saved, a button is pressed, a schedule comes round.
@@ -74,7 +74,8 @@ record.nextOccurrence('Start', 'Timeframe', 'When', 'End')
                                 // {start, end} of the next occurrence, or null if there isn't one;
                                 //   the End field is optional (see Reminders and Timers);
                                 //   skips missed occurrences unless the record's When says not to,
-                                //   or you add {skipMissed: false} (or true) as the last argument
+                                //   or you add {skipMissed: false} (or true) as the last argument;
+                                //   {skipToday: true} skips today's too
 
 // Any table, by the name shown in the sidebar.
 table('Table Name').all()                // every record, as objects

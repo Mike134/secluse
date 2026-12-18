@@ -1,5 +1,5 @@
 # Styles
-Updated: 2026-12-09
+Updated: 2026-12-17
 
 A **style** is the look of your records: the labels and values on a form, the grid's headers,
 cells and row colors, the List view's entries and group headers, Kanban cards and columns, and
@@ -60,7 +60,7 @@ every setting of that item.
 
 | Item | What it is |
 |---|---|
-| **Labels** | Every field name on the form, including the text beside a switch or a checkbox (such as **Skip missed occurrences**). A field with a problem still shows its label in red. |
+| **Labels** | Every field name on the form, including the text beside a switch or a checkbox (such as **Notify**). A field with a problem still shows its label in red. |
 | **Values** | What's typed or chosen in a field. |
 | **Read-only values** | Fields that can't be changed, such as **ID** and formulas. They start from the normal look, not from **Values**. |
 | **Section headings** | A form layout's section headings and tab titles. |

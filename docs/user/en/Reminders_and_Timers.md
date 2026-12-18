@@ -1,5 +1,5 @@
 # Reminders and Timers
-Updated: 2026-12-16
+Updated: 2026-12-17
 
 ## Recurring reminders
 
@@ -18,10 +18,11 @@ doesn't matter); a table that hasn't had them chosen uses the fields with exactl
   - **Weekly** also has a weekday, which is Start's own until you choose another;
   - **Monthly** also has a day of the month (Start's own until you choose another), the last
     day of the month, or a position like *2nd Tuesday*;
-  - **Skip missed occurrences** (on unless you turn it off), for every timeframe but Once: see
-    [Creating the next occurrence](#creating-the-next-occurrence-as-its-own-record).
+  - **If finished late, the next one is**, for every timeframe but Once: which occurrence
+    follows an entry you finish late. See
+    [When you finish one late](#when-you-finish-one-late).
 
-  Hourly, Quarterly and Biannual have no pattern, only *Skip missed occurrences*. Once uses no
+  Hourly, Quarterly and Biannual have no pattern, only *If finished late, the next one is*. Once uses no
   When at all. **For every other Friday:**
   Timeframe *Weekly*, Repeat every *2 weeks*, weekday *Friday*. Without a When field, each
   occurrence falls on Start's own weekday or day of the month.
@@ -147,21 +148,49 @@ every copy you have made, every day.
 Pressing the button:
 - creates a new record with Start (and End, if there is one) moved to the next occurrence,
   using the same rules as the reminders;
-- skips the occurrences you missed, if the record's When has **Skip missed occurrences** on
-  (it is unless you turn it off). An entry for the 18th that repeats daily, completed on the
-  20th, creates the 20th, not the 19th. The new record keeps the record's own time of day and
-  its own rhythm: *every 3 days* from the 18th, completed on the 20th, creates the 21st. For
-  Hourly it creates this hour's occurrence. Completing an entry on its day or early always
-  creates the next one;
+- skips the occurrences you missed, unless the record's When says otherwise (see
+  [When you finish one late](#when-you-finish-one-late)). Completing an entry on its day or
+  early always creates the next one;
 - sets its Status to "none", so the new occurrence starts fresh;
 - does nothing if that occurrence already exists, and says so;
 - turns Notify off on the original record and otherwise leaves it as it is. Keeping or
   deleting old records is up to you.
 
-With *Skip missed occurrences* off, the new record is the next occurrence after the
-original, even if that's in the past; the When column then shows *keeps missed*. A script can
-decide for itself with an extra option, whatever the record says:
-`record.nextOccurrence('Start', 'Timeframe', 'When', 'End', {skipMissed: false})`.
+### When you finish one late
+
+**If finished late, the next one is** in a record's When decides which occurrence follows:
+
+- **Today or later** (the usual choice): the ones you missed are skipped. If the entry also falls
+  on today, you still get today's. Good for a medicine.
+- **After today:** the ones you missed are skipped, and finishing late counts for today too. Good
+  for a chore: yesterday's dishes, done this morning, don't come back until tomorrow.
+- **The next one missed:** nothing is skipped. You get the occurrence right after the record's
+  own, even if that's in the past.
+
+For example, finished on Friday the 18th:
+
+| Record | Today or later | After today | The next one missed |
+|---|---|---|---|
+| Daily, for Wednesday the 16th | Friday the 18th | Saturday the 19th | Thursday the 17th |
+| Every 3 days, for Tuesday the 15th | Friday the 18th | Monday the 21st | Friday the 18th |
+| Every Friday, for the 11th | Friday the 18th | Friday the 25th | Friday the 18th |
+| Every Monday, for the 7th | Monday the 21st | Monday the 21st | Monday the 14th |
+
+The first two differ only when the record also falls on the day you finish it. Each keeps the
+record's own time of day and its own rhythm. Hourly records go by the hour instead: **This hour or
+later** and **After this hour**.
+
+The choice is copied to each new record, so you set it once for a series. The When column shows
+*after today* or *keeps missed* when it isn't the usual one. Up to version 2.2.3 this was a
+checkbox, **Skip missed occurrences**: records that had it on say *Today or later*, and those that
+had it off say *The next one missed*. Update Secluse on all your devices before choosing *After
+today*: changing a record's When on an older version loses the choice.
+
+A script can decide for itself with an extra option, whatever the record says: `{skipToday: true}`
+for *After today*, or `{skipMissed: false}` for *The next one missed*. For example:
+`record.nextOccurrence('Start', 'Timeframe', 'When', 'End', {skipToday: true})`.
+
+### Doing more with a script
 
 Fields with **Carry value forward when copying** turned off start empty in the new record
 (see [Field Types](Field_Types.md#field-options)).

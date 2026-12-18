@@ -5,9 +5,9 @@
       "name": "Agenda",
       "description": "Tasks, appointments, occasions and holidays, with reminders, repeats, a timer, and Today, Next 7, Overdue and Calendar views.",
       "author": "Secluse",
-      "version": 2,
+      "version": 3,
       "file": "Agenda/Agenda.secluse-pack",
-      "sha256": "1f066b6512c7cbf23e3c64114e06a41a409b6f81c82295f2e35df58e0c826631",
+      "sha256": "756e218dd35c819061569216680671da8ec1ab0d04d4a07783412673f5c7916b",
       "reviewed": "2026-12-17",
       "discussion": "https://github.com/Mike134/secluse/discussions/1"
     },
